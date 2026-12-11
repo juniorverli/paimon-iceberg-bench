@@ -53,12 +53,16 @@ def bootstrap() -> None:
     """Create the benchmark catalog and grant the root principal content management."""
     tok = token()
     h = _headers(tok)
-    r = requests.post(f"{config.POLARIS_URL}/api/management/v1/catalogs", json=catalog_payload(), headers=h, timeout=20)
+    r = requests.post(
+        f"{config.POLARIS_URL}/api/management/v1/catalogs", json=catalog_payload(), headers=h, timeout=20
+    )
     if r.status_code not in (201, 409):
         raise RuntimeError(f"creating Polaris catalog failed: HTTP {r.status_code} {r.text}")
     g = requests.put(
         f"{config.POLARIS_URL}/api/management/v1/catalogs/{config.POLARIS_CATALOG}/catalog-roles/catalog_admin/grants",
-        json={"type": "catalog", "privilege": "CATALOG_MANAGE_CONTENT"}, headers=h, timeout=20,
+        json={"type": "catalog", "privilege": "CATALOG_MANAGE_CONTENT"},
+        headers=h,
+        timeout=20,
     )
     if g.status_code not in (200, 201):
         raise RuntimeError(f"granting CATALOG_MANAGE_CONTENT failed: HTTP {g.status_code} {g.text}")
@@ -77,7 +81,10 @@ def list_tables(namespace: str) -> list[str]:
 
 
 def namespace_exists(namespace: str) -> bool:
-    return requests.get(_api(f"/namespaces/{namespace}"), headers=_headers(token()), timeout=20).status_code == 200
+    return (
+        requests.get(_api(f"/namespaces/{namespace}"), headers=_headers(token()), timeout=20).status_code
+        == 200
+    )
 
 
 def load_table(namespace: str, table: str) -> dict | None:

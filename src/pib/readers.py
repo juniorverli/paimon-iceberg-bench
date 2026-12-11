@@ -59,7 +59,9 @@ class DuckReader:
             meta = catalog.load_table(spec.namespace, t)
             if meta is not None:
                 self.locations[t] = meta["metadata-location"]
-                self.con.execute(f"CREATE OR REPLACE VIEW {t} AS SELECT * FROM iceberg_scan('{self.locations[t]}')")
+                self.con.execute(
+                    f"CREATE OR REPLACE VIEW {t} AS SELECT * FROM iceberg_scan('{self.locations[t]}')"
+                )
 
     def query(self, sql: str) -> tuple[list[tuple], float]:
         t0 = time.perf_counter()

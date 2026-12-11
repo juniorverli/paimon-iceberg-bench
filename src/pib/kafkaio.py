@@ -19,8 +19,9 @@ def topic(run_tag: str, table: str) -> str:
 
 def create_topics(run_tag: str) -> None:
     admin = AdminClient({"bootstrap.servers": config.KAFKA_BOOTSTRAP})
-    fs = admin.create_topics([NewTopic(topic(run_tag, t), num_partitions=1, replication_factor=1)
-                              for t in config.STREAMED_TABLES])
+    fs = admin.create_topics(
+        [NewTopic(topic(run_tag, t), num_partitions=1, replication_factor=1) for t in config.STREAMED_TABLES]
+    )
     for f in fs.values():
         f.result(30)
 
@@ -35,9 +36,17 @@ def delete_topics(run_tag: str) -> None:
 
 
 def marker_row(seq: int) -> dict:
-    return {"o_orderkey": config.MARKER_BASE, "o_custkey": seq, "o_orderstatus": "O", "o_totalprice": "1.00",
-            "o_orderdate": "1995-01-01", "o_orderpriority": "1-MARKER", "o_clerk": "marker", "o_shippriority": 0,
-            "o_comment": f"freshness marker {seq}"}
+    return {
+        "o_orderkey": config.MARKER_BASE,
+        "o_custkey": seq,
+        "o_orderstatus": "O",
+        "o_totalprice": "1.00",
+        "o_orderdate": "1995-01-01",
+        "o_orderpriority": "1-MARKER",
+        "o_clerk": "marker",
+        "o_shippriority": 0,
+        "o_comment": f"freshness marker {seq}",
+    }
 
 
 class Replayer:
@@ -50,7 +59,9 @@ class Replayer:
     Paimon commits into its snapshots.
     """
 
-    def __init__(self, stream_dir: Path, run_tag: str, rate: float | None, n_events: int, marker_every_s: float = 5.0):
+    def __init__(
+        self, stream_dir: Path, run_tag: str, rate: float | None, n_events: int, marker_every_s: float = 5.0
+    ):
         self.stream_dir, self.run_tag, self.rate, self.n_events = stream_dir, run_tag, rate, n_events
         self.marker_every = max(1, int(marker_every_s * rate)) if rate else None
         self.markers: list[tuple[int, int]] = []
@@ -89,8 +100,14 @@ class Replayer:
             self.error = exc
 
     def _replay(self) -> None:
-        p = Producer({"bootstrap.servers": config.KAFKA_BOOTSTRAP, "linger.ms": 5, "compression.type": "lz4",
-                      "queue.buffering.max.messages": 1_000_000})
+        p = Producer(
+            {
+                "bootstrap.servers": config.KAFKA_BOOTSTRAP,
+                "linger.ms": 5,
+                "compression.type": "lz4",
+                "queue.buffering.max.messages": 1_000_000,
+            }
+        )
         topics = {t: topic(self.run_tag, t) for t in config.STREAMED_TABLES}
         t0 = time.monotonic()
         self.started_ms = int(time.time() * 1000)
@@ -109,12 +126,18 @@ class Replayer:
                         ts = int(time.time() * 1000)
                         row = marker_row(seq)
                         ev = {"op": "c" if prev is None else "u", "before": prev, "after": row}
-                        p.produce(topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts)
+                        p.produce(
+                            topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts
+                        )
                         self.markers.append((seq, ts))
                         prev = row
                 ev = json.loads(line)
                 table = ev.pop("table")
-                p.produce(topics[table], json.dumps(ev, separators=(",", ":")).encode(), timestamp=int(time.time() * 1000))
+                p.produce(
+                    topics[table],
+                    json.dumps(ev, separators=(",", ":")).encode(),
+                    timestamp=int(time.time() * 1000),
+                )
                 self.sent += 1
                 if self.sent % 500 == 0:
                     p.poll(0)
@@ -123,7 +146,9 @@ class Replayer:
 
 
 def end_offsets(run_tag: str) -> dict[str, int]:
-    c = Consumer({"bootstrap.servers": config.KAFKA_BOOTSTRAP, "group.id": "pib-probe", "enable.auto.commit": False})
+    c = Consumer(
+        {"bootstrap.servers": config.KAFKA_BOOTSTRAP, "group.id": "pib-probe", "enable.auto.commit": False}
+    )
     out = {}
     for t in config.STREAMED_TABLES:
         lo, hi = c.get_watermark_offsets(TopicPartition(topic(run_tag, t), 0), timeout=10)

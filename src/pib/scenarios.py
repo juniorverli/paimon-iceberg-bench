@@ -17,6 +17,7 @@ def log(msg: str) -> None:
 
 # ------------------------------------------------------------------ lifecycle
 
+
 def clean_run(spec: RunSpec) -> None:
     catalog.drop_namespace(spec.namespace)
     for prefix in config.table_prefixes(spec).values():
@@ -53,6 +54,7 @@ def totals(lay: dict) -> dict:
 
 # ------------------------------------------------------------------ verification
 
+
 def expected_fingerprints(sf: float, stream_dir: Path | None = None, n_events: int = 0) -> dict:
     """Fingerprints of the oracle state: initial TPC-H tables, plus the first n_events applied if given."""
     con = oracle.build(sf, stream_dir, n_events) if stream_dir else oracle.build_base(sf)
@@ -71,15 +73,20 @@ def _cmp(got: dict, exp: dict) -> dict:
 def verify(spec: RunSpec, exp: dict) -> dict:
     """Row counts and column aggregates per table, read back by Flink (Paimon/Iceberg connector) and DuckDB."""
     out = {}
-    plan = {"A": [("flink-paimon", "paimon")], "B": [("duckdb", None), ("flink-paimon", "paimon")],
-            "C": [("duckdb", None), ("flink-iceberg", "iceberg")]}[spec.variant]
+    plan = {
+        "A": [("flink-paimon", "paimon")],
+        "B": [("duckdb", None), ("flink-paimon", "paimon")],
+        "C": [("duckdb", None), ("flink-iceberg", "iceberg")],
+    }[spec.variant]
     for name, via in plan:
         try:
             if name == "duckdb":
                 rd = readers.DuckReader(spec)
                 got = {t: readers.normalize(rd.query(oracle.fingerprint_sql(t))[0]) for t in config.TABLES}
             else:
-                sets = readers.flink_fingerprints(spec, via, [oracle.fingerprint_sql(t, "flink") for t in config.TABLES])
+                sets = readers.flink_fingerprints(
+                    spec, via, [oracle.fingerprint_sql(t, "flink") for t in config.TABLES]
+                )
                 got = {t: readers.normalize(rows) for t, rows in zip(config.TABLES, sets, strict=True)}
             out[name] = _cmp(got, exp)
         except Exception as exc:  # noqa: BLE001 - recorded as a finding
@@ -91,16 +98,28 @@ def verify(spec: RunSpec, exp: dict) -> dict:
 
 # ------------------------------------------------------------------ phase 1: bulk write
 
-def bulk_run(spec: RunSpec, rep: int, out_dir: Path | None = None, verify_result: bool = True,
-             tables: list[str] | None = None) -> dict:
+
+def bulk_run(
+    spec: RunSpec,
+    rep: int,
+    out_dir: Path | None = None,
+    verify_result: bool = True,
+    tables: list[str] | None = None,
+) -> dict:
     """Create the tables, then write all TPC-H tables with Flink batch jobs, one after another.
 
     Reported from Flink: per-job and per-vertex durations and record/byte counts (REST), commit durations
     (task-manager log), and Polaris request times (access log).
     """
     sf_dir = datagen.generate_tpch(spec.sf)
-    res: dict = {"phase": "bulk", "spec": spec.__dict__, "run_id": spec.run_id, "rep": rep, "env": env.full(),
-                 "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    res: dict = {
+        "phase": "bulk",
+        "spec": spec.__dict__,
+        "run_id": spec.run_id,
+        "rep": rep,
+        "env": env.full(),
+        "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
+    }
     log(f"== bulk {spec.variant} sf={spec.sf} rep={rep}")
     clean_run(spec)
     t0 = time.time()
@@ -125,8 +144,11 @@ def bulk_run(spec: RunSpec, rep: int, out_dir: Path | None = None, verify_result
     time.sleep(1)
     commits = logparse.flink_commit_events(t_start - 2)
     polaris = logparse.polaris_commit_events(spec.namespace, t_start - 2)
-    res["commits"] = logparse.pair_paimon_publish([c for c in commits if c["type"] == "paimon_commit"], polaris) \
-        if spec.variant == "B" else commits
+    res["commits"] = (
+        logparse.pair_paimon_publish([c for c in commits if c["type"] == "paimon_commit"], polaris)
+        if spec.variant == "B"
+        else commits
+    )
     if spec.variant == "B":
         res["commits"] += [c for c in commits if c["type"] != "paimon_commit"]
     res["polaris"] = [{k: v for k, v in p.items() if not k.startswith("_")} for p in polaris]
@@ -141,8 +163,12 @@ def bulk_run(spec: RunSpec, rep: int, out_dir: Path | None = None, verify_result
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / f"bulk-sf{spec.sf}-{spec.variant}-rep{rep}.json").write_text(json.dumps(res, indent=1, default=str))
-    log(f"  insert wall {res['insert_wall_s']:.1f}s, job sum {res['job_seconds_sum']:.1f}s, makespan {res['makespan_s']:.1f}s, "
-        f"{res['layout_total']['files']} files / {res['layout_total']['bytes']/1e6:.0f} MB, interference={res['interference']}")
+        (out_dir / f"bulk-sf{spec.sf}-{spec.variant}-rep{rep}.json").write_text(
+            json.dumps(res, indent=1, default=str)
+        )
+    log(
+        f"  insert wall {res['insert_wall_s']:.1f}s, job sum {res['job_seconds_sum']:.1f}s, makespan {res['makespan_s']:.1f}s, "
+        f"{res['layout_total']['files']} files / {res['layout_total']['bytes'] / 1e6:.0f} MB, interference={res['interference']}"
+    )
     clean_run(spec)
     return res

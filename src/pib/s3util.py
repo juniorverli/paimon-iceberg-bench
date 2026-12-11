@@ -13,9 +13,13 @@ from . import config
 
 def client():
     return boto3.client(
-        "s3", endpoint_url=config.S3_ENDPOINT, aws_access_key_id=config.S3_ACCESS_KEY,
-        aws_secret_access_key=config.S3_SECRET_KEY, region_name="us-east-1",
-        config=Config(s3={"addressing_style": "path"}, retries={"max_attempts": 3}))
+        "s3",
+        endpoint_url=config.S3_ENDPOINT,
+        aws_access_key_id=config.S3_ACCESS_KEY,
+        aws_secret_access_key=config.S3_SECRET_KEY,
+        region_name="us-east-1",
+        config=Config(s3={"addressing_style": "path"}, retries={"max_attempts": 3}),
+    )
 
 
 def list_objects(prefix: str) -> list[tuple[str, int]]:
@@ -36,7 +40,11 @@ def classify(key: str) -> str:
     """Role of an object, judged from its path and name."""
     name = key.rsplit("/", 1)[-1]
     if "/metadata/" in key:
-        if name.endswith(".metadata.json") or re.fullmatch(r"v\d+\.metadata\.json", name) or name == "version-hint.text":
+        if (
+            name.endswith(".metadata.json")
+            or re.fullmatch(r"v\d+\.metadata\.json", name)
+            or name == "version-hint.text"
+        ):
             return "iceberg_metadata_json"
         if name.startswith("snap-") and name.endswith(".avro"):
             return "iceberg_manifest_list"
@@ -74,27 +82,41 @@ def delete_prefix(prefix: str) -> int:
     s3, n = client(), 0
     keys = [k for k, _ in list_objects(prefix)]
     for i in range(0, len(keys), 1000):
-        s3.delete_objects(Bucket=config.BUCKET, Delete={"Objects": [{"Key": k} for k in keys[i:i + 1000]]})
-        n += len(keys[i:i + 1000])
+        s3.delete_objects(Bucket=config.BUCKET, Delete={"Objects": [{"Key": k} for k in keys[i : i + 1000]]})
+        n += len(keys[i : i + 1000])
     return n
 
 
 def paimon_snapshots(table_prefix: str) -> list[dict]:
     """Parsed Paimon snapshot files of a table (id, commitKind, timeMillis, watermark)."""
     import json
+
     s3, out = client(), []
     for key, _ in list_objects(table_prefix + "snapshot/"):
         name = key.rsplit("/", 1)[-1]
         if name.startswith("snapshot-"):
             body = json.loads(s3.get_object(Bucket=config.BUCKET, Key=key)["Body"].read())
-            out.append({k: body.get(k) for k in ("id", "commitKind", "timeMillis", "watermark", "commitIdentifier",
-                                                  "totalRecordCount", "deltaRecordCount")})
+            out.append(
+                {
+                    k: body.get(k)
+                    for k in (
+                        "id",
+                        "commitKind",
+                        "timeMillis",
+                        "watermark",
+                        "commitIdentifier",
+                        "totalRecordCount",
+                        "deltaRecordCount",
+                    )
+                }
+            )
     return sorted(out, key=lambda s: s["id"])
 
 
 def paimon_snapshots_since(table_prefix: str, after_id: int) -> list[dict]:
     """Paimon snapshots with id > after_id (cheap: reads only new snapshot files)."""
     import json
+
     s3, out = client(), []
     for key, _ in list_objects(table_prefix + "snapshot/snapshot-"):
         sid = int(key.rsplit("-", 1)[-1])

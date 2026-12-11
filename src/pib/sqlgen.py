@@ -10,7 +10,11 @@ from __future__ import annotations
 from . import config
 from .config import RunSpec
 
-PREAMBLE = ["SET 'sql-client.execution.result-mode' = 'tableau';", "SET 'table.display.max-column-width' = '200';", "SET 'sql-client.verbose' = 'true';"]
+PREAMBLE = [
+    "SET 'sql-client.execution.result-mode' = 'tableau';",
+    "SET 'table.display.max-column-width' = '200';",
+    "SET 'sql-client.verbose' = 'true';",
+]
 
 
 def cols_ddl(table: str) -> str:
@@ -26,18 +30,22 @@ def col_list(table: str) -> str:
 
 
 def paimon_catalog(name: str = "pm") -> str:
-    return (f"CREATE CATALOG {name} WITH ('type'='paimon','warehouse'='s3://{config.BUCKET}/{config.LAKE_PREFIX}',"
-            f"'s3.endpoint'='{config.NET_S3}','s3.path.style.access'='true',"
-            f"'s3.access-key'='{config.S3_ACCESS_KEY}','s3.secret-key'='{config.S3_SECRET_KEY}');")
+    return (
+        f"CREATE CATALOG {name} WITH ('type'='paimon','warehouse'='s3://{config.BUCKET}/{config.LAKE_PREFIX}',"
+        f"'s3.endpoint'='{config.NET_S3}','s3.path.style.access'='true',"
+        f"'s3.access-key'='{config.S3_ACCESS_KEY}','s3.secret-key'='{config.S3_SECRET_KEY}');"
+    )
 
 
 def iceberg_catalog(name: str = "ice") -> str:
-    return (f"CREATE CATALOG {name} WITH ('type'='iceberg','catalog-type'='rest','uri'='{config.NET_POLARIS}',"
-            f"'warehouse'='{config.POLARIS_CATALOG}','credential'='{config.POLARIS_CLIENT_ID}:{config.POLARIS_CLIENT_SECRET}',"
-            f"'scope'='PRINCIPAL_ROLE:ALL','io-impl'='org.apache.iceberg.aws.s3.S3FileIO',"
-            f"'s3.endpoint'='{config.NET_S3}','s3.path-style-access'='true',"
-            f"'s3.access-key-id'='{config.S3_ACCESS_KEY}','s3.secret-access-key'='{config.S3_SECRET_KEY}',"
-            f"'client.region'='us-east-1');")
+    return (
+        f"CREATE CATALOG {name} WITH ('type'='iceberg','catalog-type'='rest','uri'='{config.NET_POLARIS}',"
+        f"'warehouse'='{config.POLARIS_CATALOG}','credential'='{config.POLARIS_CLIENT_ID}:{config.POLARIS_CLIENT_SECRET}',"
+        f"'scope'='PRINCIPAL_ROLE:ALL','io-impl'='org.apache.iceberg.aws.s3.S3FileIO',"
+        f"'s3.endpoint'='{config.NET_S3}','s3.path-style-access'='true',"
+        f"'s3.access-key-id'='{config.S3_ACCESS_KEY}','s3.secret-access-key'='{config.S3_SECRET_KEY}',"
+        f"'client.region'='us-east-1');"
+    )
 
 
 def paimon_table_options(spec: RunSpec, table: str) -> str:
@@ -50,13 +58,15 @@ def paimon_table_options(spec: RunSpec, table: str) -> str:
     if spec.fc_delta_commits is not None:
         opts["full-compaction.delta-commits"] = str(spec.fc_delta_commits)
     if spec.variant == "B":
-        opts.update({
-            "metadata.iceberg.storage": "rest-catalog",
-            "metadata.iceberg.rest.uri": config.NET_POLARIS,
-            "metadata.iceberg.rest.warehouse": config.POLARIS_CATALOG,
-            "metadata.iceberg.rest.credential": f"{config.POLARIS_CLIENT_ID}:{config.POLARIS_CLIENT_SECRET}",
-            "metadata.iceberg.rest.scope": "PRINCIPAL_ROLE:ALL",
-        })
+        opts.update(
+            {
+                "metadata.iceberg.storage": "rest-catalog",
+                "metadata.iceberg.rest.uri": config.NET_POLARIS,
+                "metadata.iceberg.rest.warehouse": config.POLARIS_CATALOG,
+                "metadata.iceberg.rest.credential": f"{config.POLARIS_CLIENT_ID}:{config.POLARIS_CLIENT_SECRET}",
+                "metadata.iceberg.rest.scope": "PRINCIPAL_ROLE:ALL",
+            }
+        )
     return ",".join(f"'{k}'='{v}'" for k, v in opts.items())
 
 
@@ -70,17 +80,24 @@ def create_tables(spec: RunSpec) -> list[str]:
     ns = spec.namespace
     out = [cat, f"CREATE DATABASE IF NOT EXISTS {name}.`{ns}`;"]
     for t in config.TABLES:
-        opts = (paimon_table_options(spec, t) if spec.is_paimon
-                else "'format-version'='2','write.parquet.compression-codec'='zstd'")
-        out.append(f"CREATE TABLE {name}.`{ns}`.`{t}` (\n  {cols_ddl(t)},\n  PRIMARY KEY ({pk(t)}) NOT ENFORCED\n) WITH ({opts});")
+        opts = (
+            paimon_table_options(spec, t)
+            if spec.is_paimon
+            else "'format-version'='2','write.parquet.compression-codec'='zstd'"
+        )
+        out.append(
+            f"CREATE TABLE {name}.`{ns}`.`{t}` (\n  {cols_ddl(t)},\n  PRIMARY KEY ({pk(t)}) NOT ENFORCED\n) WITH ({opts});"
+        )
     return out
 
 
 def csv_sources(sf_dir_in_container: str) -> list[str]:
     out = []
     for t in config.TABLES:
-        out.append(f"CREATE TEMPORARY TABLE src_{t} (\n  {cols_ddl(t)}\n) WITH ('connector'='filesystem',"
-                   f"'path'='{sf_dir_in_container}/csv/{t}.csv','format'='csv','csv.field-delimiter'='|');")
+        out.append(
+            f"CREATE TEMPORARY TABLE src_{t} (\n  {cols_ddl(t)}\n) WITH ('connector'='filesystem',"
+            f"'path'='{sf_dir_in_container}/csv/{t}.csv','format'='csv','csv.field-delimiter'='|');"
+        )
     return out
 
 
@@ -93,8 +110,13 @@ def insert_sql(spec: RunSpec, sf_dir_in_container: str, tables: list[str] | None
     ns = spec.namespace
     tables = tables or config.TABLES
     cat, _ = target_catalog(spec)
-    out = ["SET 'execution.runtime-mode' = 'batch';", "SET 'table.dml-sync' = 'true';",
-           "SET 'parallelism.default' = '2';", cat, *csv_sources(sf_dir_in_container)]
+    out = [
+        "SET 'execution.runtime-mode' = 'batch';",
+        "SET 'table.dml-sync' = 'true';",
+        "SET 'parallelism.default' = '2';",
+        cat,
+        *csv_sources(sf_dir_in_container),
+    ]
     for t in tables:
         out.append(f"INSERT INTO tgt.`{ns}`.`{t}` SELECT {col_list(t)} FROM src_{t};")
     return out
@@ -110,20 +132,25 @@ def kafka_sources(spec: RunSpec, run_tag: str, end_offsets: dict[str, int]) -> l
             f"'scan.bounded.mode'='specific-offsets','scan.bounded.specific-offsets'='partition:0,offset:{end_offsets[t]}',"
             f"'topic'='pib.{run_tag}.{t}','properties.bootstrap.servers'='{config.NET_KAFKA}',"
             f"'properties.group.id'='pib-{run_tag}-{t}','scan.startup.mode'='earliest-offset',"
-            f"'format'='debezium-json','debezium-json.schema-include'='false');")
+            f"'format'='debezium-json','debezium-json.schema-include'='false');"
+        )
     return out
 
 
 def stream_sql(spec: RunSpec, run_tag: str, end_offsets: dict[str, int]) -> list[str]:
     ns = spec.namespace
-    out = ["SET 'execution.runtime-mode' = 'streaming';",
-           f"SET 'execution.checkpointing.interval' = '{spec.checkpoint_s}s';",
-           "SET 'execution.checkpointing.min-pause' = '0s';",
-           "SET 'parallelism.default' = '2';",
-           "SET 'table.exec.sink.upsert-materialize' = 'NONE';",
-           f"SET 'pipeline.name' = 'pib-stream-{spec.run_id}';",
-           paimon_catalog("tgt") if spec.is_paimon else iceberg_catalog("tgt"),
-           *kafka_sources(spec, run_tag, end_offsets), "EXECUTE STATEMENT SET", "BEGIN"]
+    out = [
+        "SET 'execution.runtime-mode' = 'streaming';",
+        f"SET 'execution.checkpointing.interval' = '{spec.checkpoint_s}s';",
+        "SET 'execution.checkpointing.min-pause' = '0s';",
+        "SET 'parallelism.default' = '2';",
+        "SET 'table.exec.sink.upsert-materialize' = 'NONE';",
+        f"SET 'pipeline.name' = 'pib-stream-{spec.run_id}';",
+        paimon_catalog("tgt") if spec.is_paimon else iceberg_catalog("tgt"),
+        *kafka_sources(spec, run_tag, end_offsets),
+        "EXECUTE STATEMENT SET",
+        "BEGIN",
+    ]
     for t in config.STREAMED_TABLES:
         hint = "" if spec.is_paimon else " /*+ OPTIONS('upsert-enabled'='true') */"
         out.append(f"INSERT INTO tgt.`{ns}`.`{t}`{hint} SELECT {col_list(t)} FROM k_{t};")
@@ -133,12 +160,21 @@ def stream_sql(spec: RunSpec, run_tag: str, end_offsets: dict[str, int]) -> list
 
 def paimon_proc(spec: RunSpec, proc: str, table: str, args: str = "") -> list[str]:
     ns = spec.namespace
-    return ["SET 'execution.runtime-mode' = 'batch';", "SET 'table.dml-sync' = 'true';", paimon_catalog("tgt"),
-            f"CALL tgt.sys.{proc}(`table` => '{ns}.{table}'{', ' + args if args else ''});"]
+    return [
+        "SET 'execution.runtime-mode' = 'batch';",
+        "SET 'table.dml-sync' = 'true';",
+        paimon_catalog("tgt"),
+        f"CALL tgt.sys.{proc}(`table` => '{ns}.{table}'{', ' + args if args else ''});",
+    ]
 
 
 def read_catalog_sql(spec: RunSpec, via: str) -> list[str]:
     """Catalog statements for reading a run's tables with Flink. via: 'paimon' | 'iceberg'."""
     cat = paimon_catalog("rd") if via == "paimon" else iceberg_catalog("rd")
-    return ["SET 'execution.runtime-mode' = 'batch';", "SET 'table.dml-sync' = 'true';", cat,
-            "USE CATALOG rd;", f"USE `{spec.namespace}`;"]
+    return [
+        "SET 'execution.runtime-mode' = 'batch';",
+        "SET 'table.dml-sync' = 'true';",
+        cat,
+        "USE CATALOG rd;",
+        f"USE `{spec.namespace}`;",
+    ]

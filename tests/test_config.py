@@ -26,7 +26,16 @@ def test_no_floating_image_tags():
 
 
 def test_every_table_has_keys_in_schema():
-    assert set(config.TABLES) == {"part", "partsupp", "region", "nation", "supplier", "customer", "orders", "lineitem"}
+    assert set(config.TABLES) == {
+        "part",
+        "partsupp",
+        "region",
+        "nation",
+        "supplier",
+        "customer",
+        "orders",
+        "lineitem",
+    }
     for t, pk in config.PRIMARY_KEYS.items():
         cols = {c for c, _ in config.SCHEMAS[t]}
         assert set(pk) <= cols

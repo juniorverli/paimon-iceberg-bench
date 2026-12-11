@@ -39,11 +39,24 @@ def compose_env() -> dict[str, str]:
     return env
 
 
-def compose(*args: str, check: bool = True, capture: bool = False, input_text: str | None = None,
-            timeout: float | None = None) -> subprocess.CompletedProcess[str]:
+def compose(
+    *args: str,
+    check: bool = True,
+    capture: bool = False,
+    input_text: str | None = None,
+    timeout: float | None = None,
+) -> subprocess.CompletedProcess[str]:
     cmd = [*compose_cmd(), "-f", str(config.ROOT / "compose.yaml"), *args]
-    return subprocess.run(cmd, env=compose_env(), check=check, text=True, capture_output=capture,
-                          input=input_text, cwd=config.ROOT, timeout=timeout)
+    return subprocess.run(
+        cmd,
+        env=compose_env(),
+        check=check,
+        text=True,
+        capture_output=capture,
+        input=input_text,
+        cwd=config.ROOT,
+        timeout=timeout,
+    )
 
 
 def up(services: list[str] | None = None, build: bool = True) -> None:
@@ -61,7 +74,11 @@ def down(volumes: bool = False) -> None:
 
 def running_containers() -> list[str]:
     """Names of all running containers on the host (used to note interference)."""
-    cmd = ["docker", "ps", "--format", "{{.Names}}"] if shutil.which("docker") else ["podman", "ps", "--format", "{{.Names}}"]
+    cmd = (
+        ["docker", "ps", "--format", "{{.Names}}"]
+        if shutil.which("docker")
+        else [config.CONTAINER_CLI, "ps", "--format", "{{.Names}}"]
+    )
     out = subprocess.run(cmd, capture_output=True, text=True, env=compose_env())
     return [n for n in out.stdout.split() if n]
 

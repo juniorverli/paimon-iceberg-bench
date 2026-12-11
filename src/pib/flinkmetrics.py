@@ -22,7 +22,9 @@ def classify(name: str) -> str:
 
 
 def table_of(name: str) -> str | None:
-    m = re.search(r"(?:src_|k_|tgt\.[\w.]*?\.|Writer : |Committer : |Global Committer : )(\w+?)(?:\[|\b)", name)
+    m = re.search(
+        r"(?:src_|k_|tgt\.[\w.]*?\.|Writer : |Committer : |Global Committer : )(\w+?)(?:\[|\b)", name
+    )
     return m.group(1) if m else None
 
 
@@ -31,23 +33,49 @@ def job_vertices(job_id: str) -> list[dict]:
     out = []
     for v in d["vertices"]:
         m = v["metrics"]
-        out.append({"name": v["name"], "role": classify(v["name"]), "start_ms": v["start-time"], "end_ms": v["end-time"],
-                    "duration_ms": v["duration"], "parallelism": v["parallelism"],
-                    "read_records": m["read-records"], "write_records": m["write-records"],
-                    "read_bytes": m["read-bytes"], "write_bytes": m["write-bytes"]})
+        out.append(
+            {
+                "name": v["name"],
+                "role": classify(v["name"]),
+                "start_ms": v["start-time"],
+                "end_ms": v["end-time"],
+                "duration_ms": v["duration"],
+                "parallelism": v["parallelism"],
+                "read_records": m["read-records"],
+                "write_records": m["write-records"],
+                "read_bytes": m["read-bytes"],
+                "write_bytes": m["write-bytes"],
+            }
+        )
     return out
 
 
 def job_summary(job_id: str) -> dict:
     d = requests.get(f"{config.FLINK_REST}/jobs/{job_id}", timeout=10).json()
-    return {"job_id": job_id, "name": d["name"], "state": d["state"], "duration_ms": d["duration"],
-            "start_ms": d["start-time"], "end_ms": d["end-time"], "vertices": job_vertices(job_id)}
+    return {
+        "job_id": job_id,
+        "name": d["name"],
+        "state": d["state"],
+        "duration_ms": d["duration"],
+        "start_ms": d["start-time"],
+        "end_ms": d["end-time"],
+        "vertices": job_vertices(job_id),
+    }
 
 
 def checkpoint_history(job_id: str) -> dict:
     c = requests.get(f"{config.FLINK_REST}/jobs/{job_id}/checkpoints", timeout=10).json()
-    hist = [{"id": h["id"], "status": h["status"], "trigger_ms": h["trigger_timestamp"],
-             "e2e_ms": h["end_to_end_duration"], "state_bytes": h["state_size"], "processed_bytes": h.get("processed_data"),
-             "persisted_bytes": h.get("persisted_data"), "final": h.get("is_savepoint", False)}
-            for h in c.get("history", [])]
+    hist = [
+        {
+            "id": h["id"],
+            "status": h["status"],
+            "trigger_ms": h["trigger_timestamp"],
+            "e2e_ms": h["end_to_end_duration"],
+            "state_bytes": h["state_size"],
+            "processed_bytes": h.get("processed_data"),
+            "persisted_bytes": h.get("persisted_data"),
+            "final": h.get("is_savepoint", False),
+        }
+        for h in c.get("history", [])
+    ]
     return {"counts": c.get("counts", {}), "history": hist}

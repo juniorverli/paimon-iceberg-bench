@@ -28,9 +28,15 @@ def test_oracle_prefix_semantics(tiny_data):
     base = oracle.build_base(sf)
     zero = oracle.build(sf, stream, 0)
     for t in config.TABLES:
-        assert base.execute(oracle.fingerprint_sql(t)).fetchall() == zero.execute(oracle.fingerprint_sql(t)).fetchall()
+        assert (
+            base.execute(oracle.fingerprint_sql(t)).fetchall()
+            == zero.execute(oracle.fingerprint_sql(t)).fetchall()
+        )
     full = oracle.build(sf, stream, 400)
-    assert base.execute(oracle.fingerprint_sql("orders")).fetchall() != full.execute(oracle.fingerprint_sql("orders")).fetchall()
+    assert (
+        base.execute(oracle.fingerprint_sql("orders")).fetchall()
+        != full.execute(oracle.fingerprint_sql("orders")).fetchall()
+    )
 
 
 def test_fingerprint_dialects_differ_only_in_length_function():

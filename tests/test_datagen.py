@@ -6,6 +6,7 @@ from pib import config, datagen
 
 def test_tpch_tables_and_columns(tiny_data):
     import duckdb
+
     pq = datagen.sf_dir(0.001) / "parquet"
     con = duckdb.connect()
     for t in config.TABLES:
@@ -50,6 +51,10 @@ def test_update_events_chain_before_images(tiny_data):
 
 def test_hot_skew_concentrates_updates(tiny_data):
     hot = datagen.generate_stream(datagen.StreamParams(sf=0.001, n_events=400, seed=7, skew="hot"))
-    keys = [e["after"]["l_orderkey"] for e in datagen.load_events(hot) if e["table"] == "lineitem" and e["op"] == "u"]
+    keys = [
+        e["after"]["l_orderkey"]
+        for e in datagen.load_events(hot)
+        if e["table"] == "lineitem" and e["op"] == "u"
+    ]
     assert len(set(keys)) < len(keys)  # some keys are updated repeatedly
     assert Decimal(1) == Decimal(1)

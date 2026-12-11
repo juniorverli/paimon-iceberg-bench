@@ -16,7 +16,9 @@ def test_variant_c_is_iceberg_v2_and_stream_uses_upsert_hint():
     assert "'format-version'='2'" in ddl and "'type'='iceberg'" in ddl
     stream = "\n".join(sqlgen.stream_sql(c, "tag", {"orders": 10, "lineitem": 20}))
     assert "upsert-enabled" in stream and "offset:20" in stream
-    assert "upsert-enabled" not in "\n".join(sqlgen.stream_sql(RunSpec("A"), "tag", {"orders": 1, "lineitem": 1}))
+    assert "upsert-enabled" not in "\n".join(
+        sqlgen.stream_sql(RunSpec("A"), "tag", {"orders": 1, "lineitem": 1})
+    )
 
 
 def test_checkpoint_interval_and_no_upsert_materialize():

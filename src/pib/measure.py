@@ -44,8 +44,14 @@ def summarize(xs: list[float]) -> dict:
         return {"n": 0}
     xs = sorted(xs)
     p95 = xs[min(len(xs) - 1, int(round(0.95 * (len(xs) - 1))))]
-    return {"n": len(xs), "median": statistics.median(xs), "p95": p95, "min": xs[0], "max": xs[-1],
-            "mean": statistics.fmean(xs)}
+    return {
+        "n": len(xs),
+        "median": statistics.median(xs),
+        "p95": p95,
+        "min": xs[0],
+        "max": xs[-1],
+        "mean": statistics.fmean(xs),
+    }
 
 
 class LayoutSampler:

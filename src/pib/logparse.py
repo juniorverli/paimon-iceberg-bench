@@ -17,11 +17,26 @@ from collections import defaultdict
 from . import config
 
 _TS = r"(?P<ts>\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d{3})"
-PAIMON_READY = re.compile(_TS + r" INFO\s+org\.apache\.paimon\.operation\.FileStoreCommitImpl\s+\[\] - Ready to commit to table (?P<table>\w+), number of commit messages: (?P<n>\d+)")
-PAIMON_OK = re.compile(_TS + r" INFO\s+org\.apache\.paimon\.operation\.FileStoreCommitImpl\s+\[\] - Successfully commit snapshot (?P<id>\d+) to table (?P<table>\w+) by user \S+ with identifier (?P<ident>\d+) and kind (?P<kind>\w+)")
-ICE_START = re.compile(_TS + r" INFO\s+org\.apache\.iceberg\.flink\.sink\.IcebergFilesCommitter\s+\[\] - Committing (?P<op>\w+) for checkpoint (?P<cp>\d+) to table (?P<table>\S+) branch \S+ with summary: CommitSummary\{dataFilesCount=(?P<dfc>\d+), dataFilesRecordCount=(?P<dfr>\d+), dataFilesByteCount=(?P<dfb>\d+), deleteFilesCount=(?P<xfc>\d+), deleteFilesRecordCount=(?P<xfr>\d+), deleteFilesByteCount=(?P<xfb>\d+)\}")
-ICE_DONE = re.compile(_TS + r" INFO\s+org\.apache\.iceberg\.flink\.sink\.IcebergFilesCommitter\s+\[\] - Committed (?P<op>\w+) to table: (?P<table>\S+), branch: \S+, checkpointId (?P<cp>\d+) in (?P<ms>\d+) ms")
-POLARIS = re.compile(_TS + r" INFO .*access-log.* \"(?P<method>[A-Z]+) (?P<path>\S+) HTTP/1\.1\" (?P<status>\d+) (?P<bytes>\S+) (?P<ms>\S+)$")
+PAIMON_READY = re.compile(
+    _TS
+    + r" INFO\s+org\.apache\.paimon\.operation\.FileStoreCommitImpl\s+\[\] - Ready to commit to table (?P<table>\w+), number of commit messages: (?P<n>\d+)"
+)
+PAIMON_OK = re.compile(
+    _TS
+    + r" INFO\s+org\.apache\.paimon\.operation\.FileStoreCommitImpl\s+\[\] - Successfully commit snapshot (?P<id>\d+) to table (?P<table>\w+) by user \S+ with identifier (?P<ident>\d+) and kind (?P<kind>\w+)"
+)
+ICE_START = re.compile(
+    _TS
+    + r" INFO\s+org\.apache\.iceberg\.flink\.sink\.IcebergFilesCommitter\s+\[\] - Committing (?P<op>\w+) for checkpoint (?P<cp>\d+) to table (?P<table>\S+) branch \S+ with summary: CommitSummary\{dataFilesCount=(?P<dfc>\d+), dataFilesRecordCount=(?P<dfr>\d+), dataFilesByteCount=(?P<dfb>\d+), deleteFilesCount=(?P<xfc>\d+), deleteFilesRecordCount=(?P<xfr>\d+), deleteFilesByteCount=(?P<xfb>\d+)\}"
+)
+ICE_DONE = re.compile(
+    _TS
+    + r" INFO\s+org\.apache\.iceberg\.flink\.sink\.IcebergFilesCommitter\s+\[\] - Committed (?P<op>\w+) to table: (?P<table>\S+), branch: \S+, checkpointId (?P<cp>\d+) in (?P<ms>\d+) ms"
+)
+POLARIS = re.compile(
+    _TS
+    + r" INFO .*access-log.* \"(?P<method>[A-Z]+) (?P<path>\S+) HTTP/1\.1\" (?P<status>\d+) (?P<bytes>\S+) (?P<ms>\S+)$"
+)
 
 
 def epoch(ts: str) -> float:
@@ -30,7 +45,9 @@ def epoch(ts: str) -> float:
 
 
 def container_logs(container: str, since_epoch: float) -> list[str]:
-    r = subprocess.run(["podman", "logs", "--since", str(int(since_epoch)), container], capture_output=True, text=True)
+    r = subprocess.run(
+        [config.CONTAINER_CLI, "logs", "--since", str(int(since_epoch)), container], capture_output=True, text=True
+    )
     return (r.stdout + r.stderr).splitlines()
 
 
@@ -46,16 +63,38 @@ def flink_commit_events(since_epoch: float, containers: tuple[str, ...] | None =
         elif m := PAIMON_OK.search(ln):
             t_end = epoch(m["ts"])
             t_start = pending.pop(m["table"], t_end)
-            events.append({"type": "paimon_commit", "t": t_end, "table": m["table"], "snapshot": int(m["id"]),
-                           "kind": m["kind"], "duration_ms": (t_end - t_start) * 1000.0})
+            events.append(
+                {
+                    "type": "paimon_commit",
+                    "t": t_end,
+                    "table": m["table"],
+                    "snapshot": int(m["id"]),
+                    "kind": m["kind"],
+                    "duration_ms": (t_end - t_start) * 1000.0,
+                }
+            )
         elif m := ICE_START.search(ln):
             iceberg_pending[(m["table"], m["cp"])] = {
-                "data_files": int(m["dfc"]), "data_records": int(m["dfr"]), "data_bytes": int(m["dfb"]),
-                "delete_files": int(m["xfc"]), "delete_records": int(m["xfr"]), "delete_bytes": int(m["xfb"])}
+                "data_files": int(m["dfc"]),
+                "data_records": int(m["dfr"]),
+                "data_bytes": int(m["dfb"]),
+                "delete_files": int(m["xfc"]),
+                "delete_records": int(m["xfr"]),
+                "delete_bytes": int(m["xfb"]),
+            }
         elif m := ICE_DONE.search(ln):
             summ = iceberg_pending.pop((m["table"], m["cp"]), {})
-            events.append({"type": "iceberg_commit", "t": epoch(m["ts"]), "table": m["table"].rsplit(".", 1)[-1],
-                           "checkpoint": int(m["cp"]), "op": m["op"], "duration_ms": float(m["ms"]), **summ})
+            events.append(
+                {
+                    "type": "iceberg_commit",
+                    "t": epoch(m["ts"]),
+                    "table": m["table"].rsplit(".", 1)[-1],
+                    "checkpoint": int(m["cp"]),
+                    "op": m["op"],
+                    "duration_ms": float(m["ms"]),
+                    **summ,
+                }
+            )
     return sorted(events, key=lambda e: e["t"])
 
 
@@ -68,8 +107,15 @@ def polaris_commit_events(namespace: str, since_epoch: float) -> list[dict]:
             continue
         pm = re.search(rf"/namespaces/{re.escape(namespace)}/tables(?:/(\w+))?$", m["path"])
         if pm:
-            out.append({"type": "polaris_commit" if pm.group(1) else "polaris_create", "t": epoch(m["ts"]),
-                        "table": pm.group(1), "status": int(m["status"]), "duration_ms": float(m["ms"])})
+            out.append(
+                {
+                    "type": "polaris_commit" if pm.group(1) else "polaris_create",
+                    "t": epoch(m["ts"]),
+                    "table": pm.group(1),
+                    "status": int(m["status"]),
+                    "duration_ms": float(m["ms"]),
+                }
+            )
     return out
 
 
@@ -85,7 +131,9 @@ def pair_paimon_publish(paimon: list[dict], polaris: list[dict]) -> list[dict]:
         by_table[p["table"]].append(p)
     out = []
     for e in paimon:
-        cand = next((p for p in by_table.get(e["table"], []) if p["t"] >= e["t"] and not p.get("_used")), None)
+        cand = next(
+            (p for p in by_table.get(e["table"], []) if p["t"] >= e["t"] and not p.get("_used")), None
+        )
         if cand:
             cand["_used"] = True
             out.append({**e, "publish_ms": (cand["t"] - e["t"]) * 1000.0, "polaris_ms": cand["duration_ms"]})

@@ -23,6 +23,7 @@ x-flink-env: &flink-env
     state.backend.type: hashmap
     execution.checkpointing.dir: file:///flink-state/checkpoints
     restart-strategy.type: none
+    classloader.check-leaked-classloader: false
     execution.checkpointing.tolerable-failed-checkpoints: 0
 
 services:

@@ -27,7 +27,9 @@ def job(job_id: str) -> dict:
     return requests.get(f"{config.FLINK_REST}/jobs/{job_id}", timeout=10).json()
 
 
-def run_sql(name: str, statements: list[str], timeout: float = 1800, allow_fail: bool = False) -> tuple[str, list[dict]]:
+def run_sql(
+    name: str, statements: list[str], timeout: float = 1800, allow_fail: bool = False
+) -> tuple[str, list[dict]]:
     """Run statements with sql-client -f. Returns (stdout, jobs started by this script).
 
     sql-client exits 0 even when a statement fails, so failure is detected from stdout and
@@ -37,14 +39,26 @@ def run_sql(name: str, statements: list[str], timeout: float = 1800, allow_fail:
     before = {j["jid"] for j in jobs()}
     t0 = time.time()
     r = subprocess.run(
-        ["podman", "exec", config.FLINK_JM_CONTAINER, "/opt/flink/bin/sql-client.sh", "-f", f"/opt/pib/sql/{name}.sql"],
-        capture_output=True, text=True, timeout=timeout)
+        [
+            config.CONTAINER_CLI,
+            "exec",
+            config.FLINK_JM_CONTAINER,
+            "/opt/flink/bin/sql-client.sh",
+            "-f",
+            f"/opt/pib/sql/{name}.sql",
+        ],
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+    )
     out = r.stdout + r.stderr
     new = [j for j in jobs() if j["jid"] not in before]
     errs = re.findall(r"\[ERROR\][^\n]*", out)
     failed = [j for j in new if j["state"] in ("FAILED", "CANCELED")]
     if (errs or failed or r.returncode != 0) and not allow_fail:
-        raise RuntimeError(f"flink sql '{name}' failed ({time.time()-t0:.0f}s): {errs[:3]} failed_jobs={[j['name'] for j in failed]}\n{out[-3000:]}")
+        raise RuntimeError(
+            f"flink sql '{name}' failed ({time.time() - t0:.0f}s): {errs[:3]} failed_jobs={[j['name'] for j in failed]}\n{out[-3000:]}"
+        )
     return out, new
 
 
@@ -86,8 +100,11 @@ def wait_job(job_id: str, states: tuple[str, ...], timeout: float) -> dict:
 def stop_with_drain(job_id: str, timeout: float = 600) -> float:
     """Stop-with-savepoint --drain: flushes and commits everything. Returns seconds taken."""
     t0 = time.time()
-    r = requests.post(f"{config.FLINK_REST}/jobs/{job_id}/stop",
-                      json={"drain": True, "targetDirectory": "file:///flink-state/savepoints"}, timeout=30)
+    r = requests.post(
+        f"{config.FLINK_REST}/jobs/{job_id}/stop",
+        json={"drain": True, "targetDirectory": "file:///flink-state/savepoints"},
+        timeout=30,
+    )
     r.raise_for_status()
     wait_job(job_id, ("FINISHED",), timeout)
     return time.time() - t0
@@ -102,5 +119,9 @@ def cancel_all() -> None:
 def checkpoint_summary(job_id: str) -> dict:
     c = requests.get(f"{config.FLINK_REST}/jobs/{job_id}/checkpoints", timeout=10).json()
     counts, summ = c.get("counts", {}), c.get("summary", {})
-    return {"completed": counts.get("completed"), "failed": counts.get("failed"),
-            "e2e_duration_ms": summ.get("end_to_end_duration"), "state_size": summ.get("state_size")}
+    return {
+        "completed": counts.get("completed"),
+        "failed": counts.get("failed"),
+        "e2e_duration_ms": summ.get("end_to_end_duration"),
+        "state_size": summ.get("state_size"),
+    }

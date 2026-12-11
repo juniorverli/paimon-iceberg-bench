@@ -30,7 +30,6 @@ def build_base(sf: float) -> duckdb.DuckDBPyConnection:
 
 def build(sf: float, stream_dir: Path, n_events: int) -> duckdb.DuckDBPyConnection:
     """In-memory DuckDB holding the expected final tables after the first `n_events` events."""
-    pq = datagen.sf_dir(sf) / "parquet"
     con = build_base(sf)
     for t in config.STREAMED_TABLES:
         struct = ", ".join(f"{c} {duck_type(ty)}" for c, ty in config.SCHEMAS[t])
@@ -61,6 +60,8 @@ def fingerprint_sql(table: str, dialect: str = "ansi") -> str:
         elif t == "STRING":
             parts.append(f"sum({'char_length' if dialect == 'flink' else 'length'}({c}))")
         elif t == "DATE":
-            parts.append(f"sum(extract(year from {c}) * 372 + extract(month from {c}) * 31 + extract(day from {c}))")
+            parts.append(
+                f"sum(extract(year from {c}) * 372 + extract(month from {c}) * 31 + extract(day from {c}))"
+            )
     where = f" WHERE o_orderkey < {config.MARKER_BASE}" if table == "orders" else ""
     return f"SELECT {', '.join(parts)} FROM {table}{where}"

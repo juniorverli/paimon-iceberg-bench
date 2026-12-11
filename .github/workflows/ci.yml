@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run pytest -q
+
+  # Heavy part, on a tiny scale factor: brings up the whole stack (RustFS, Polaris, Kafka, Flink) and
+  # writes TPC-H SF 0.01 with variants A, B and C, then verifies every table by reading it back.
+  # Absolute numbers from a CI runner are meaningless; this only proves the pipeline works.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pib up
+      - run: uv run pib bulk --sf 0.01 --reps 1
+      - run: uv run pib report
+      - name: all variants verified
+        run: |
+          uv run python - <<'PY'
+          import json, pathlib
+          runs = sorted(pathlib.Path("results/runs").glob("bulk-*.json"))
+          assert len(runs) == 3, runs
+          for p in runs:
+              assert json.loads(p.read_text())["verify"]["all_ok"], p
+          PY
+      - if: failure()
+        run: docker compose logs --tail 200 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-results
+          path: results/
