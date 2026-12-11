@@ -60,7 +60,12 @@ def hardware() -> dict:
 def storage() -> dict:
     data = str(config.DATA_DIR if config.DATA_DIR.exists() else config.ROOT)
     src = _run("findmnt", "-no", "SOURCE,FSTYPE,OPTIONS", "-T", data)
-    graph = _run(config.CONTAINER_CLI, "info", "--format", "{{.Store.GraphRoot}}" if config.CONTAINER_CLI == "podman" else "{{.DockerRootDir}}")
+    graph = _run(
+        config.CONTAINER_CLI,
+        "info",
+        "--format",
+        "{{.Store.GraphRoot}}" if config.CONTAINER_CLI == "podman" else "{{.DockerRootDir}}",
+    )
     dev = src.split()[0] if src else ""
     base = (
         os.path.basename(dev).rstrip("0123456789p") if dev.startswith("/dev/nvme") else os.path.basename(dev)

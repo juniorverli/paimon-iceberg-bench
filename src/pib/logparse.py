@@ -46,7 +46,9 @@ def epoch(ts: str) -> float:
 
 def container_logs(container: str, since_epoch: float) -> list[str]:
     r = subprocess.run(
-        [config.CONTAINER_CLI, "logs", "--since", str(int(since_epoch)), container], capture_output=True, text=True
+        [config.CONTAINER_CLI, "logs", "--since", str(int(since_epoch)), container],
+        capture_output=True,
+        text=True,
     )
     return (r.stdout + r.stderr).splitlines()
 

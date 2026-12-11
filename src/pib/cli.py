@@ -64,6 +64,54 @@ def cmd_bulk(a) -> None:
                     print("foreign containers were busy during the run; repeating once", file=sys.stderr)
 
 
+SWEEP_SECONDS = {
+    10: 120,
+    60: 300,
+    300: 900,
+}  # stream duration per checkpoint interval (>= 3 checkpoints each)
+SWEEP_VARIANTS = [("A", 5), ("B", 1), ("B", 5), ("B", 20), ("C", None)]
+
+
+def cmd_stream(a) -> None:
+    """Phase 2: change-stream write. kind 'catchup' = max throughput; 'sweep' = checkpoint-interval sweep (live rate)."""
+    from . import stream
+
+    if a.kind == "catchup":
+        n_file = a.events
+        sp = datagen.StreamParams(seed=a.seed, n_events=n_file, skew=a.skew, sf=a.sf)
+        plan = [(v, fc, a.checkpoint, "catchup", a.events) for v, fc in [("A", 5), ("B", 5), ("C", None)]]
+    else:
+        n_file = int(a.rate * max(SWEEP_SECONDS[c] for c in a.checkpoints))
+        sp = datagen.StreamParams(seed=a.seed, n_events=n_file, skew=a.skew, sf=a.sf)
+        plan = [
+            (v, fc, c, "live", int(a.rate * SWEEP_SECONDS[c]))
+            for c in a.checkpoints
+            for v, fc in SWEEP_VARIANTS
+        ]
+    datagen.generate_tpch(a.sf)
+    datagen.generate_stream(sp)
+    for rep in range(1, a.reps + 1):
+        for v, fc, ck, mode, n in plan:
+            spec = _spec(v, a.sf, ck, fc)
+            out = RUNS / f"stream-{mode}-sf{a.sf}-{spec.run_id}-rep{rep}.json"
+            if out.exists() and not a.force:
+                print("skip (done):", out.name)
+                continue
+            try:
+                res = stream.stream_run(spec, sp, mode=mode, rate=a.rate, n_events=n, rep=rep, out_dir=RUNS)
+                if res["interference"]:
+                    print(
+                        "foreign containers were busy during",
+                        out.name,
+                        "(flagged in the JSON)",
+                        file=sys.stderr,
+                    )
+            except Exception as exc:  # noqa: BLE001
+                RUNS.mkdir(parents=True, exist_ok=True)
+                (RUNS / f"{out.stem}-FAILED.txt").write_text(f"{type(exc).__name__}: {exc}\n")
+                print("FAILED", out.stem, exc, file=sys.stderr)
+
+
 def cmd_report(a) -> None:
     from . import report
 
@@ -89,6 +137,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tables", nargs="+", default=None, help="subset of tables (default: all 8)")
     p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_bulk)
+    p = sub.add_parser("stream", help="phase 2: change-stream write (catchup throughput or checkpoint sweep)")
+    p.add_argument("kind", choices=["catchup", "sweep"])
+    p.add_argument("--sf", type=float, default=0.1)
+    p.add_argument("--reps", type=int, default=1)
+    p.add_argument("--rate", type=float, default=500, help="events/s (sweep)")
+    p.add_argument("--events", type=int, default=200_000, help="events replayed (catchup)")
+    p.add_argument("--checkpoint", type=int, default=10)
+    p.add_argument("--checkpoints", type=int, nargs="+", default=[10, 60, 300])
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--skew", default="uniform")
+    p.add_argument("--force", action="store_true")
+    p.set_defaults(fn=cmd_stream)
     sub.add_parser("report", help="render CSV, charts and tables from results/runs").set_defaults(
         fn=cmd_report
     )

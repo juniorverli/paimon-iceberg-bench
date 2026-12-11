@@ -60,10 +60,15 @@ class Replayer:
     """
 
     def __init__(
-        self, stream_dir: Path, run_tag: str, rate: float | None, n_events: int, marker_every_s: float = 5.0
+        self,
+        stream_dir: Path,
+        run_tag: str,
+        rate: float | None,
+        n_events: int,
+        marker_every_s: float | None = None,
     ):
         self.stream_dir, self.run_tag, self.rate, self.n_events = stream_dir, run_tag, rate, n_events
-        self.marker_every = max(1, int(marker_every_s * rate)) if rate else None
+        self.marker_every = max(1, int(marker_every_s * rate)) if rate and marker_every_s else None
         self.markers: list[tuple[int, int]] = []
         self.sent = 0
         self.started_ms = 0
@@ -121,7 +126,7 @@ class Replayer:
                     now = time.monotonic() - t0
                     if due > now:
                         time.sleep(due - now)
-                    if i % self.marker_every == 0:
+                    if self.marker_every and i % self.marker_every == 0:
                         seq += 1
                         ts = int(time.time() * 1000)
                         row = marker_row(seq)

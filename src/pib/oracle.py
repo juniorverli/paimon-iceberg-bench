@@ -56,7 +56,7 @@ def fingerprint_sql(table: str, dialect: str = "ansi") -> str:
     parts = ["count(*)"]
     for c, t in config.SCHEMAS[table]:
         if t in ("BIGINT", "INT") or t.startswith("DECIMAL"):
-            parts.append(f"sum({c})")
+            parts.append(f"sum(CAST({c} AS BIGINT))" if t in ("BIGINT", "INT") else f"sum({c})")
         elif t == "STRING":
             parts.append(f"sum({'char_length' if dialect == 'flink' else 'length'}({c}))")
         elif t == "DATE":
