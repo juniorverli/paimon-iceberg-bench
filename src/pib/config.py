@@ -1,4 +1,4 @@
-"""Static configuration: endpoints, local credentials, variants and pinned versions.
+"""Static configuration: endpoints, local credentials, schemas, variants and pinned versions.
 
 Every credential here is a local-only default for the throwaway Compose stack (it matches
 compose.yaml) and can be overridden through environment variables.
@@ -7,7 +7,7 @@ compose.yaml) and can be overridden through environment variables.
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -15,7 +15,6 @@ DATA_DIR = Path(os.environ.get("PIB_DATA_DIR", ROOT / "data"))
 BUILD_DIR = ROOT / "build"
 SQL_BUILD_DIR = BUILD_DIR / "sql"
 RESULTS_DIR = Path(os.environ.get("PIB_RESULTS_DIR", ROOT / "results"))
-RUNS_DIR = ROOT / "runs"
 QUERY_DIR = ROOT / "queries"
 
 # Local-only default credentials (see compose.yaml). Not secrets.
@@ -36,17 +35,20 @@ NET_S3 = "http://rustfs:9000"
 NET_POLARIS = "http://polaris:8181/api/catalog"
 NET_KAFKA = "kafka:9092"
 
+COMPOSE_PROJECT = "pib"
+FLINK_JM_CONTAINER = f"{COMPOSE_PROJECT}-flink-jobmanager-1"
+POLARIS_CONTAINER = f"{COMPOSE_PROJECT}-polaris-1"
+
 BUCKET = "warehouse"
 LAKE_PREFIX = "lake"  # Paimon warehouse = s3://warehouse/lake ; Polaris base = s3://warehouse/lake/iceberg
 POLARIS_CATALOG = "pib"
 POLARIS_REALM = "POLARIS"
 
-TPCH_TABLES = ["region", "nation", "supplier", "customer", "orders", "lineitem"]
-DIM_TABLES = ["region", "nation", "supplier", "customer"]
-FACT_TABLES = ["orders", "lineitem"]
-PRIMARY_KEYS = {"orders": ["o_orderkey"], "lineitem": ["l_orderkey", "l_linenumber"]}
+# Marker rows (freshness probes) live in orders at keys >= MARKER_BASE and are excluded from
+# every correctness comparison.
+MARKER_BASE = 9_000_000_000
 
-# Pinned versions, recorded into every run's metadata.json. Keep in sync with compose.yaml
+# Pinned versions, recorded into every run's metadata. Keep in sync with compose.yaml
 # and docker/flink/Dockerfile (tests/test_config.py checks that).
 VERSIONS = {
     "flink": "2.2.2",
@@ -58,57 +60,76 @@ VERSIONS = {
     "trino": "484",
     "kafka": "4.2.2",
     "rustfs": "1.0.7",
+    "duckdb": "1.5.6",
+}
+
+# (name, flink/iceberg type, key?)  Types match what DuckDB's tpch extension generates.
+D = "DECIMAL(15,2)"
+SCHEMAS: dict[str, list[tuple[str, str]]] = {
+    "region": [("r_regionkey", "BIGINT"), ("r_name", "STRING"), ("r_comment", "STRING")],
+    "nation": [("n_nationkey", "BIGINT"), ("n_name", "STRING"), ("n_regionkey", "BIGINT"),
+               ("n_comment", "STRING")],
+    "supplier": [("s_suppkey", "BIGINT"), ("s_name", "STRING"), ("s_address", "STRING"),
+                 ("s_nationkey", "BIGINT"), ("s_phone", "STRING"), ("s_acctbal", D), ("s_comment", "STRING")],
+    "customer": [("c_custkey", "BIGINT"), ("c_name", "STRING"), ("c_address", "STRING"),
+                 ("c_nationkey", "BIGINT"), ("c_phone", "STRING"), ("c_acctbal", D),
+                 ("c_mktsegment", "STRING"), ("c_comment", "STRING")],
+    "orders": [("o_orderkey", "BIGINT"), ("o_custkey", "BIGINT"), ("o_orderstatus", "STRING"),
+               ("o_totalprice", D), ("o_orderdate", "DATE"), ("o_orderpriority", "STRING"),
+               ("o_clerk", "STRING"), ("o_shippriority", "INT"), ("o_comment", "STRING")],
+    "lineitem": [("l_orderkey", "BIGINT"), ("l_partkey", "BIGINT"), ("l_suppkey", "BIGINT"),
+                 ("l_linenumber", "INT"), ("l_quantity", D), ("l_extendedprice", D), ("l_discount", D),
+                 ("l_tax", D), ("l_returnflag", "STRING"), ("l_linestatus", "STRING"),
+                 ("l_shipdate", "DATE"), ("l_commitdate", "DATE"), ("l_receiptdate", "DATE"),
+                 ("l_shipinstruct", "STRING"), ("l_shipmode", "STRING"), ("l_comment", "STRING")],
+}
+PRIMARY_KEYS = {
+    "region": ["r_regionkey"], "nation": ["n_nationkey"], "supplier": ["s_suppkey"],
+    "customer": ["c_custkey"], "orders": ["o_orderkey"], "lineitem": ["l_orderkey", "l_linenumber"],
+}
+TABLES = list(SCHEMAS)
+STREAMED_TABLES = ["orders", "lineitem"]
+QUERIES = ["q01", "q03", "q05", "q06", "q10"]
+
+VARIANT_LABELS = {
+    "A": "A: Paimon native",
+    "B": "B: Paimon + Iceberg metadata",
+    "C": "C: native Iceberg",
 }
 
 
 @dataclass(frozen=True)
-class Variant:
-    """One way of writing the tables.
+class RunSpec:
+    """One measured run: a variant plus its writer settings."""
 
-    kind="iceberg": native Iceberg table written by the Flink Iceberg sink (upsert mode).
-    kind="paimon":  Paimon PK table with Iceberg metadata published to Polaris (rest-catalog).
-    """
-
-    id: str
-    kind: str
+    variant: str                       # "A" | "B" | "C"
     checkpoint_s: int = 10
-    # Paimon only: 'full-compaction.delta-commits'; None = option not set.
-    full_compaction_delta_commits: int | None = None
-    iceberg_format_version: int = 2
-    paimon_deletion_vectors: bool = False
-    extra: dict[str, str] = field(default_factory=dict)
+    # Paimon only: 'full-compaction.delta-commits'; None = option not set (Paimon default).
+    fc_delta_commits: int | None = None
+    sf: float = 0.1
+    paimon_buckets: int = 2
+
+    @property
+    def run_id(self) -> str:
+        fc = "" if self.variant == "C" else f"-fc{self.fc_delta_commits or 0}"
+        return f"{self.variant.lower()}-c{self.checkpoint_s}{fc}"
 
     @property
     def namespace(self) -> str:
-        return "v_" + self.id.replace("-", "_")
+        # one namespace per run, so runs never share files; suffixed with the scale factor
+        return f"r_{self.run_id.replace('-', '_')}_sf{str(self.sf).replace('.', '_')}"
 
-    def with_checkpoint(self, seconds: int) -> Variant:
-        suffix = f"-c{seconds}"
-        return Variant(
-            id=self.id.split("-c")[0] + suffix, kind=self.kind, checkpoint_s=seconds,
-            full_compaction_delta_commits=self.full_compaction_delta_commits,
-            iceberg_format_version=self.iceberg_format_version,
-            paimon_deletion_vectors=self.paimon_deletion_vectors, extra=dict(self.extra),
-        )
+    @property
+    def is_paimon(self) -> bool:
+        return self.variant in ("A", "B")
 
 
-def default_variants() -> dict[str, Variant]:
-    vs = [
-        Variant("iceberg-v2", "iceberg"),
-        Variant("paimon-fc1", "paimon", full_compaction_delta_commits=1),
-        Variant("paimon-fc5", "paimon", full_compaction_delta_commits=5),
-        Variant("paimon-fc20", "paimon", full_compaction_delta_commits=20),
-        Variant("paimon-nofc", "paimon", full_compaction_delta_commits=None),
-    ]
-    return {v.id: v for v in vs}
-
-
-def s3_table_prefixes(variant: Variant, table: str) -> dict[str, str]:
-    """Object-store prefixes that hold a table's files, by role."""
-    ns = variant.namespace
-    if variant.kind == "paimon":
-        return {
-            "paimon": f"{LAKE_PREFIX}/{ns}.db/{table}/",
-            "iceberg_view": f"{LAKE_PREFIX}/iceberg/{ns}/{table}/",
-        }
-    return {"iceberg": f"{LAKE_PREFIX}/iceberg/{ns}/{table}/"}
+def table_prefixes(spec: RunSpec) -> dict[str, str]:
+    """Object-store prefixes that hold a run's files, by role."""
+    ns = spec.namespace
+    if spec.is_paimon:
+        out = {"paimon": f"{LAKE_PREFIX}/{ns}.db/"}
+        if spec.variant == "B":
+            out["iceberg_view"] = f"{LAKE_PREFIX}/iceberg/{ns}/"
+        return out
+    return {"iceberg": f"{LAKE_PREFIX}/iceberg/{ns}/"}
