@@ -93,18 +93,21 @@ def bulk_load_sql(spec: RunSpec, sf_dir_in_container: str) -> list[str]:
     return out
 
 
-def kafka_sources(spec: RunSpec, run_tag: str) -> list[str]:
+def kafka_sources(spec: RunSpec, run_tag: str, end_offsets: dict[str, int]) -> list[str]:
+    """Kafka debezium-json sources, bounded at the exact end offsets of the replay."""
     out = []
     for t in config.STREAMED_TABLES:
         out.append(
-            f"CREATE TEMPORARY TABLE k_{t} (\n  {cols_ddl(t)}\n) WITH ('connector'='kafka',"
+            f"CREATE TEMPORARY TABLE k_{t} (\n  {cols_ddl(t)},\n  `kts` TIMESTAMP_LTZ(3) METADATA FROM 'timestamp',\n"
+            f"  WATERMARK FOR `kts` AS `kts`\n) WITH ('connector'='kafka',"
+            f"'scan.bounded.mode'='specific-offsets','scan.bounded.specific-offsets'='partition:0,offset:{end_offsets[t]}',"
             f"'topic'='pib.{run_tag}.{t}','properties.bootstrap.servers'='{config.NET_KAFKA}',"
             f"'properties.group.id'='pib-{run_tag}-{t}','scan.startup.mode'='earliest-offset',"
             f"'format'='debezium-json','debezium-json.schema-include'='false');")
     return out
 
 
-def stream_sql(spec: RunSpec, run_tag: str) -> list[str]:
+def stream_sql(spec: RunSpec, run_tag: str, end_offsets: dict[str, int]) -> list[str]:
     ns = spec.namespace
     out = ["SET 'execution.runtime-mode' = 'streaming';",
            f"SET 'execution.checkpointing.interval' = '{spec.checkpoint_s}s';",
@@ -113,7 +116,7 @@ def stream_sql(spec: RunSpec, run_tag: str) -> list[str]:
            "SET 'table.exec.sink.upsert-materialize' = 'NONE';",
            f"SET 'pipeline.name' = 'pib-stream-{spec.run_id}';",
            paimon_catalog("tgt") if spec.is_paimon else iceberg_catalog("tgt"),
-           *kafka_sources(spec, run_tag), "EXECUTE STATEMENT SET", "BEGIN"]
+           *kafka_sources(spec, run_tag, end_offsets), "EXECUTE STATEMENT SET", "BEGIN"]
     for t in config.STREAMED_TABLES:
         hint = "" if spec.is_paimon else " /*+ OPTIONS('upsert-enabled'='true') */"
         out.append(f"INSERT INTO tgt.`{ns}`.`{t}`{hint} SELECT {col_list(t)} FROM k_{t};")

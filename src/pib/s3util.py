@@ -90,3 +90,15 @@ def paimon_snapshots(table_prefix: str) -> list[dict]:
             out.append({k: body.get(k) for k in ("id", "commitKind", "timeMillis", "watermark", "commitIdentifier",
                                                   "totalRecordCount", "deltaRecordCount")})
     return sorted(out, key=lambda s: s["id"])
+
+
+def paimon_snapshots_since(table_prefix: str, after_id: int) -> list[dict]:
+    """Paimon snapshots with id > after_id (cheap: reads only new snapshot files)."""
+    import json
+    s3, out = client(), []
+    for key, _ in list_objects(table_prefix + "snapshot/snapshot-"):
+        sid = int(key.rsplit("-", 1)[-1])
+        if sid > after_id:
+            body = json.loads(s3.get_object(Bucket=config.BUCKET, Key=key)["Body"].read())
+            out.append({k: body.get(k) for k in ("id", "commitKind", "timeMillis", "watermark")})
+    return sorted(out, key=lambda s: s["id"])

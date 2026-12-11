@@ -69,6 +69,7 @@ services:
       polaris.realm-context.realms: POLARIS
       quarkus.otel.sdk.disabled: "true"
       # %D appends the request time in ms, used to measure catalog commit latency
+      quarkus.http.record-request-start-time: "true"
       quarkus.http.access-log.pattern: '%h %l %u [%t] "%r" %s %b %D'
       JAVA_OPTS_APPEND: -Xmx768m
     ports: ["127.0.0.1:${POLARIS_PORT:-8181}:8181"]

@@ -131,3 +131,13 @@ def flink_run_queries(spec: RunSpec, via: str, queries: list[str], reps: int = 1
 def median_spread(xs: list[float]) -> dict[str, float]:
     xs = sorted(xs)
     return {"median": statistics.median(xs), "min": xs[0], "max": xs[-1], "n": len(xs)}
+
+
+def flink_run_queries_raw(spec: RunSpec, via: str, sqls: list[str]) -> list[list[list[str]]]:
+    """Run arbitrary SQL statements once each with Flink batch; returns result rows per statement."""
+    stmts = [*sqlgen.PREAMBLE, *sqlgen.read_catalog_sql(spec, via), *[s.rstrip(";") + ";" for s in sqls]]
+    out, _ = flink.run_sql(f"raw_{spec.run_id}_{via}", stmts)
+    sets = flink.parse_tableau(out)
+    if len(sets) != len(sqls):
+        raise RuntimeError(f"expected {len(sqls)} result sets from Flink, got {len(sets)}")
+    return sets

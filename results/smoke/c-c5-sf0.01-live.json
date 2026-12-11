@@ -1,0 +1,644 @@
+{
+ "spec": {
+  "variant": "C",
+  "checkpoint_s": 5,
+  "fc_delta_commits": null,
+  "sf": 0.01,
+  "paimon_buckets": 2
+ },
+ "run_id": "c-c5",
+ "mode": "live",
+ "stream": {
+  "seed": 42,
+  "n_events": 3000,
+  "mix_update": 0.7,
+  "mix_insert": 0.2,
+  "mix_delete": 0.1,
+  "skew": "uniform",
+  "lineitem_update_share": 0.8,
+  "sf": 0.01
+ },
+ "rate": 200,
+ "n_events": 3000,
+ "started": "2026-12-11T16:59:11",
+ "env": {
+  "hardware": {
+   "cpu": "",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16"
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "trino": "484",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "foreign_containers": [
+   "runnel-floci-gcp-14483-14834",
+   "runnel-proof-gcp",
+   "runnel-proof-aws",
+   "runnel-proof-az"
+  ],
+  "load_avg": [
+   2.857421875,
+   3.28515625,
+   2.3662109375
+  ]
+ },
+ "bulk_load": {
+  "wall_s": 10.370764970779419,
+  "flink_job_seconds_sum": 2.615,
+  "jobs": 6,
+  "rows_visible": {
+   "orders": 15000,
+   "lineitem": 60175
+  }
+ },
+ "layout_after_load": {
+  "iceberg": {
+   "data": {
+    "files": 12,
+    "bytes": 1960910
+   },
+   "iceberg_metadata_json": {
+    "files": 12,
+    "bytes": 21572
+   },
+   "iceberg_manifest": {
+    "files": 6,
+    "bytes": 46557
+   },
+   "iceberg_manifest_list": {
+    "files": 6,
+    "bytes": 26778
+   }
+  }
+ },
+ "kafka_records_planned": {
+  "orders": 604,
+  "lineitem": 2399
+ },
+ "stream_run": {
+  "job_id": "a7d58b8d0c112536ae852b814a0bef5a",
+  "job_state": "FINISHED",
+  "job_duration_s": 16.891,
+  "drain_after_replay_s": 3.049280881881714,
+  "events": 3000,
+  "wall_from_job_start_s": 18.05170512199402,
+  "throughput_events_per_s": null
+ },
+ "checkpoints": {
+  "completed": 5,
+  "failed": 0,
+  "e2e_duration_ms": {
+   "min": 17,
+   "max": 143,
+   "avg": 85,
+   "p50": 96.0,
+   "p90": 143.0,
+   "p95": 143.0,
+   "p99": 143.0,
+   "p999": 143.0
+  },
+  "state_size": {
+   "min": 2010,
+   "max": 13173,
+   "avg": 8788,
+   "p50": 13059.0,
+   "p90": 13173.0,
+   "p95": 13173.0,
+   "p99": 13173.0,
+   "p999": 13173.0
+  }
+ },
+ "freshness": {
+  "trino_data": {
+   "n": 3,
+   "median": 6.118,
+   "p95": 6.263,
+   "min": 6.102,
+   "max": 6.263,
+   "mean": 6.1610000000000005,
+   "markers": 3,
+   "never_visible": 0
+  },
+  "trino_errors": 0,
+  "iceberg_snapshot_interval_s": {
+   "n": 2,
+   "median": 5.000500000000001,
+   "p95": 5.001,
+   "min": 5.0,
+   "max": 5.001,
+   "mean": 5.000500000000001
+  },
+  "iceberg_snapshots_seen": 3
+ },
+ "layout_series": [
+  {
+   "t_s": 0.0,
+   "iceberg.data.files": 12,
+   "iceberg.data.bytes": 1960910,
+   "iceberg.iceberg_metadata_json.files": 12,
+   "iceberg.iceberg_metadata_json.bytes": 21572,
+   "iceberg.iceberg_manifest.files": 6,
+   "iceberg.iceberg_manifest.bytes": 46557,
+   "iceberg.iceberg_manifest_list.files": 6,
+   "iceberg.iceberg_manifest_list.bytes": 26778
+  },
+  {
+   "t_s": 10.0,
+   "iceberg.data.files": 32,
+   "iceberg.data.bytes": 2049106,
+   "iceberg.iceberg_metadata_json.files": 14,
+   "iceberg.iceberg_metadata_json.bytes": 29650,
+   "iceberg.iceberg_manifest.files": 10,
+   "iceberg.iceberg_manifest.bytes": 78665,
+   "iceberg.iceberg_manifest_list.files": 8,
+   "iceberg.iceberg_manifest_list.bytes": 35907
+  }
+ ],
+ "markers": [
+  [
+   1,
+   1797008368992
+  ],
+  [
+   2,
+   1797008373992
+  ],
+  [
+   3,
+   1797008378992
+  ]
+ ],
+ "polaris_commits": {
+  "count": 0,
+  "failed": 0,
+  "n": 0
+ },
+ "layout_after_stream": {
+  "iceberg": {
+   "data": {
+    "files": 52,
+    "bytes": 2113319
+   },
+   "iceberg_metadata_json": {
+    "files": 20,
+    "bytes": 69665
+   },
+   "iceberg_manifest": {
+    "files": 22,
+    "bytes": 174511
+   },
+   "iceberg_manifest_list": {
+    "files": 14,
+    "bytes": 64036
+   }
+  }
+ },
+ "layout_after_stream_total": {
+  "files": 108,
+  "bytes": 2421531
+ },
+ "iceberg_stats_after_stream": {
+  "orders": {
+   "snapshots": 5,
+   "manifests_current": 9,
+   "manifest_bytes_current": 69478,
+   "position_delete_files": 4,
+   "position_delete_bytes": 6161,
+   "position_delete_records": 7,
+   "equality_delete_files": 7,
+   "equality_delete_bytes": 4850,
+   "equality_delete_records": 597,
+   "data_files": 9,
+   "data_bytes": 402264,
+   "data_records": 15472
+  },
+  "lineitem": {
+   "snapshots": 5,
+   "manifests_current": 9,
+   "manifest_bytes_current": 74785,
+   "data_files": 10,
+   "data_bytes": 1567718,
+   "data_records": 62078,
+   "equality_delete_files": 8,
+   "equality_delete_bytes": 13094,
+   "equality_delete_records": 2372,
+   "position_delete_files": 6,
+   "position_delete_bytes": 9413,
+   "position_delete_records": 27
+  }
+ },
+ "before_maintenance": {
+  "trino": {
+   "latency": {
+    "q01": {
+     "median": 0.18851608900001793,
+     "min": 0.18851608900001793,
+     "max": 0.18851608900001793,
+     "n": 1
+    },
+    "q03": {
+     "median": 0.4070208899998988,
+     "min": 0.4070208899998988,
+     "max": 0.4070208899998988,
+     "n": 1
+    },
+    "q05": {
+     "median": 0.43489905499995984,
+     "min": 0.43489905499995984,
+     "max": 0.43489905499995984,
+     "n": 1
+    },
+    "q06": {
+     "median": 0.14710617099990486,
+     "min": 0.14710617099990486,
+     "max": 0.14710617099990486,
+     "n": 1
+    },
+    "q10": {
+     "median": 0.3325172139999495,
+     "min": 0.3325172139999495,
+     "max": 0.3325172139999495,
+     "n": 1
+    }
+   },
+   "correct": {
+    "queries": {
+     "q01": {
+      "ok": true,
+      "detail": ""
+     },
+     "q03": {
+      "ok": true,
+      "detail": ""
+     },
+     "q05": {
+      "ok": true,
+      "detail": ""
+     },
+     "q06": {
+      "ok": true,
+      "detail": ""
+     },
+     "q10": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "fingerprints": {
+     "region": {
+      "ok": true,
+      "detail": ""
+     },
+     "nation": {
+      "ok": true,
+      "detail": ""
+     },
+     "supplier": {
+      "ok": true,
+      "detail": ""
+     },
+     "customer": {
+      "ok": true,
+      "detail": ""
+     },
+     "orders": {
+      "ok": true,
+      "detail": ""
+     },
+     "lineitem": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "all_ok": true
+   }
+  },
+  "duckdb": {
+   "latency": {
+    "q01": {
+     "median": 1.213557628999979,
+     "min": 1.213557628999979,
+     "max": 1.213557628999979,
+     "n": 1
+    },
+    "q03": {
+     "median": 0.621615467999959,
+     "min": 0.621615467999959,
+     "max": 0.621615467999959,
+     "n": 1
+    },
+    "q05": {
+     "median": 1.2067430299999842,
+     "min": 1.2067430299999842,
+     "max": 1.2067430299999842,
+     "n": 1
+    },
+    "q06": {
+     "median": 0.16557967400001417,
+     "min": 0.16557967400001417,
+     "max": 0.16557967400001417,
+     "n": 1
+    },
+    "q10": {
+     "median": 0.3180812220000462,
+     "min": 0.3180812220000462,
+     "max": 0.3180812220000462,
+     "n": 1
+    }
+   },
+   "correct": {
+    "queries": {
+     "q01": {
+      "ok": true,
+      "detail": ""
+     },
+     "q03": {
+      "ok": true,
+      "detail": ""
+     },
+     "q05": {
+      "ok": true,
+      "detail": ""
+     },
+     "q06": {
+      "ok": true,
+      "detail": ""
+     },
+     "q10": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "fingerprints": {
+     "region": {
+      "ok": true,
+      "detail": ""
+     },
+     "nation": {
+      "ok": true,
+      "detail": ""
+     },
+     "supplier": {
+      "ok": true,
+      "detail": ""
+     },
+     "customer": {
+      "ok": true,
+      "detail": ""
+     },
+     "orders": {
+      "ok": true,
+      "detail": ""
+     },
+     "lineitem": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "all_ok": true
+   }
+  },
+  "flink-iceberg": {
+   "error": "RuntimeError: flink sql 'raw_c-c5_iceberg' failed (4s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=[]\nlidate.SqlValidatorImpl.deriveType(SqlValidatorImpl.java:1957)\n\tat org.apache.calcite.sql.validate.SqlValidatorImpl.expandSelectItem(SqlValidatorImpl.java:516)\n\tat org.apache.calcite.sql.validate.SqlValidatorImpl.validateSelectList(SqlValidatorImpl.java:4658)\n\tat org.apache.calcite.sql.validate.SqlValidatorImpl.validateSelect(SqlValidatorImpl.java:3834)\n\tat org.apache.calcite.sql.validate.SelectNamespace.validateImpl(SelectNamespace.java:61)\n\tat org.apache.calcite.sql.validate.Abstract"
+  }
+ },
+ "maintenance": {
+  "rewrite_data_files_orders_s": 0.7503347396850586,
+  "rewrite_data_files_lineitem_s": 0.3599584102630615,
+  "expire_snapshots_s": 0.31885623931884766,
+  "remove_orphan_files_s": 0.18390727043151855
+ },
+ "layout_after_maintenance": {
+  "iceberg": {
+   "data": {
+    "files": 11,
+    "bytes": 1876717
+   },
+   "iceberg_metadata_json": {
+    "files": 24,
+    "bytes": 96052
+   },
+   "iceberg_manifest": {
+    "files": 24,
+    "bytes": 190574
+   },
+   "iceberg_manifest_list": {
+    "files": 6,
+    "bytes": 27053
+   }
+  }
+ },
+ "layout_after_maintenance_total": {
+  "files": 65,
+  "bytes": 2190396
+ },
+ "iceberg_stats_after_maintenance": {
+  "orders": {
+   "snapshots": 1,
+   "manifests_current": 10,
+   "manifest_bytes_current": 77218,
+   "data_files": 1,
+   "data_bytes": 341459,
+   "data_records": 15146
+  },
+  "lineitem": {
+   "snapshots": 1,
+   "manifests_current": 10,
+   "manifest_bytes_current": 83108,
+   "equality_delete_files": 1,
+   "equality_delete_bytes": 791,
+   "equality_delete_records": 2,
+   "data_files": 1,
+   "data_bytes": 1424648,
+   "data_records": 60822
+  }
+ },
+ "after_maintenance": {
+  "trino": {
+   "latency": {
+    "q01": {
+     "median": 0.11083007799993538,
+     "min": 0.11083007799993538,
+     "max": 0.11083007799993538,
+     "n": 1
+    },
+    "q03": {
+     "median": 0.19583994000004168,
+     "min": 0.19583994000004168,
+     "max": 0.19583994000004168,
+     "n": 1
+    },
+    "q05": {
+     "median": 0.4139643899999328,
+     "min": 0.4139643899999328,
+     "max": 0.4139643899999328,
+     "n": 1
+    },
+    "q06": {
+     "median": 0.07678161499995895,
+     "min": 0.07678161499995895,
+     "max": 0.07678161499995895,
+     "n": 1
+    },
+    "q10": {
+     "median": 0.20636898800000836,
+     "min": 0.20636898800000836,
+     "max": 0.20636898800000836,
+     "n": 1
+    }
+   },
+   "correct": {
+    "queries": {
+     "q01": {
+      "ok": true,
+      "detail": ""
+     },
+     "q03": {
+      "ok": true,
+      "detail": ""
+     },
+     "q05": {
+      "ok": true,
+      "detail": ""
+     },
+     "q06": {
+      "ok": true,
+      "detail": ""
+     },
+     "q10": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "fingerprints": {
+     "region": {
+      "ok": true,
+      "detail": ""
+     },
+     "nation": {
+      "ok": true,
+      "detail": ""
+     },
+     "supplier": {
+      "ok": true,
+      "detail": ""
+     },
+     "customer": {
+      "ok": true,
+      "detail": ""
+     },
+     "orders": {
+      "ok": true,
+      "detail": ""
+     },
+     "lineitem": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "all_ok": true
+   }
+  },
+  "duckdb": {
+   "latency": {
+    "q01": {
+     "median": 0.011308187000054204,
+     "min": 0.011308187000054204,
+     "max": 0.011308187000054204,
+     "n": 1
+    },
+    "q03": {
+     "median": 0.013796587000001637,
+     "min": 0.013796587000001637,
+     "max": 0.013796587000001637,
+     "n": 1
+    },
+    "q05": {
+     "median": 0.015471526999931484,
+     "min": 0.015471526999931484,
+     "max": 0.015471526999931484,
+     "n": 1
+    },
+    "q06": {
+     "median": 0.006012753000049997,
+     "min": 0.006012753000049997,
+     "max": 0.006012753000049997,
+     "n": 1
+    },
+    "q10": {
+     "median": 0.013528732000054333,
+     "min": 0.013528732000054333,
+     "max": 0.013528732000054333,
+     "n": 1
+    }
+   },
+   "correct": {
+    "queries": {
+     "q01": {
+      "ok": true,
+      "detail": ""
+     },
+     "q03": {
+      "ok": true,
+      "detail": ""
+     },
+     "q05": {
+      "ok": true,
+      "detail": ""
+     },
+     "q06": {
+      "ok": true,
+      "detail": ""
+     },
+     "q10": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "fingerprints": {
+     "region": {
+      "ok": true,
+      "detail": ""
+     },
+     "nation": {
+      "ok": true,
+      "detail": ""
+     },
+     "supplier": {
+      "ok": true,
+      "detail": ""
+     },
+     "customer": {
+      "ok": true,
+      "detail": ""
+     },
+     "orders": {
+      "ok": true,
+      "detail": ""
+     },
+     "lineitem": {
+      "ok": true,
+      "detail": ""
+     }
+    },
+    "all_ok": true
+   }
+  },
+  "flink-iceberg": {
+   "error": "RuntimeError: flink sql 'raw_c-c5_iceberg' failed (5s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=[]\nlidate.SqlValidatorImpl.deriveType(SqlValidatorImpl.java:1957)\n\tat org.apache.calcite.sql.validate.SqlValidatorImpl.expandSelectItem(SqlValidatorImpl.java:516)\n\tat org.apache.calcite.sql.validate.SqlValidatorImpl.validateSelectList(SqlValidatorImpl.java:4658)\n\tat org.apache.calcite.sql.validate.SqlValidatorImpl.validateSelect(SqlValidatorImpl.java:3834)\n\tat org.apache.calcite.sql.validate.SelectNamespace.validateImpl(SelectNamespace.java:61)\n\tat org.apache.calcite.sql.validate.Abstract"
+  }
+ },
+ "finished": "2026-12-11T17:00:53"
+}

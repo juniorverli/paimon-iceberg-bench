@@ -97,3 +97,10 @@ def cancel_all() -> None:
     for j in jobs():
         if j["state"] in ("RUNNING", "CREATED", "RESTARTING"):
             requests.patch(f"{config.FLINK_REST}/jobs/{j['jid']}?mode=cancel", timeout=10)
+
+
+def checkpoint_summary(job_id: str) -> dict:
+    c = requests.get(f"{config.FLINK_REST}/jobs/{job_id}/checkpoints", timeout=10).json()
+    counts, summ = c.get("counts", {}), c.get("summary", {})
+    return {"completed": counts.get("completed"), "failed": counts.get("failed"),
+            "e2e_duration_ms": summ.get("end_to_end_duration"), "state_size": summ.get("state_size")}
