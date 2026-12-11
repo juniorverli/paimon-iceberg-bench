@@ -118,7 +118,7 @@ def stream_sql(spec: RunSpec, run_tag: str, end_offsets: dict[str, int]) -> list
     ns = spec.namespace
     out = ["SET 'execution.runtime-mode' = 'streaming';",
            f"SET 'execution.checkpointing.interval' = '{spec.checkpoint_s}s';",
-           f"SET 'execution.checkpointing.min-pause' = '0s';",
+           "SET 'execution.checkpointing.min-pause' = '0s';",
            "SET 'parallelism.default' = '2';",
            "SET 'table.exec.sink.upsert-materialize' = 'NONE';",
            f"SET 'pipeline.name' = 'pib-stream-{spec.run_id}';",
@@ -141,4 +141,4 @@ def read_catalog_sql(spec: RunSpec, via: str) -> list[str]:
     """Catalog statements for reading a run's tables with Flink. via: 'paimon' | 'iceberg'."""
     cat = paimon_catalog("rd") if via == "paimon" else iceberg_catalog("rd")
     return ["SET 'execution.runtime-mode' = 'batch';", "SET 'table.dml-sync' = 'true';", cat,
-            f"USE CATALOG rd;", f"USE `{spec.namespace}`;"]
+            "USE CATALOG rd;", f"USE `{spec.namespace}`;"]

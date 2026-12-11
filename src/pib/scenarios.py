@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import re
 import time
-from decimal import Decimal
 from pathlib import Path
 
 from . import catalog, config, datagen, env, flink, flinkmetrics, logparse, oracle, readers, s3util, sqlgen

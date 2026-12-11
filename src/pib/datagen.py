@@ -200,8 +200,7 @@ def generate_stream(p: StreamParams, force: bool = False) -> Path:
     con = duckdb.connect()
     events = _Gen(p, con).run()
     with open(out / "events.jsonl", "w") as f:
-        for e in events:
-            f.write(json.dumps(e, separators=(",", ":")) + "\n")
+        f.writelines(json.dumps(e, separators=(",", ":")) + "\n" for e in events)
     counts: dict[str, int] = {}
     for e in events:
         counts[f"{e['table']}:{e['op']}"] = counts.get(f"{e['table']}:{e['op']}", 0) + 1
