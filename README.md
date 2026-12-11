@@ -2,7 +2,22 @@
 
 How much does it cost, on the write side, to write the same data with Apache Flink as Paimon, as Paimon with Iceberg metadata, or as native Iceberg? Measured on one laptop, with timings taken from Flink's own REST API and logs.
 
-<!-- RESULTS_PLACEHOLDER -->
+> **Status: work in progress, paused.** Phase 1 (bulk write) is measured at SF1 only; phase 2 (change stream) is implemented but has not been run. See [STATUS.md](STATUS.md) for what is done, what is not, and the SF3 Iceberg failure. The SF1 numbers below were measured on a busy laptop and do not support a ranking of the variants.
+
+## Results so far (phase 1, SF1, 3 repetitions)
+
+Task manager 3200 MB, Parquet row group 128 MB. Median with min-max; "write time" is the sum of the eight Flink batch job durations (REST API).
+
+| SF | Variant | Runs | Write time, s (median, min-max) | Rows/s (median) | Objects | MB written | Commit ms (median) | B: Iceberg publish ms (median) | Polaris commit ms (median) | Verified |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | A: Paimon native | 3 | 39.7 (27.6-66.0) | 218,195 | 69 | 255 | 61 | n/a | n/a | yes |
+| 1 | B: Paimon + Iceberg metadata | 3 | 32.3 (29.6-40.5) | 267,810 | 117 | 256 | 79 | 112 | 10 | yes |
+| 1 | C: native Iceberg | 3 | 29.5 (23.8-46.6) | 293,851 | 48 | 239 | 66 | n/a | 12 | yes |
+
+![bulk write time and throughput](results/bulk_time_throughput.png)
+![where the time goes](results/bulk_breakdown_lineitem.png)
+
+What the data supports: a bulk load is dominated by reading CSV and writing Parquet; the commit phase is under a second per table for all three variants (a Paimon commit about 60 ms, B's Iceberg publish through Polaris about 110 ms more, a Polaris table update about 10 ms), and B writes the same data bytes as A plus 48 metadata objects. It does not support saying which variant is faster at SF1: run-to-run spread (24 to 66 s) is larger than the differences.
 
 ## The question
 

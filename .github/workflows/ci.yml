@@ -3,6 +3,7 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   unit:
@@ -21,6 +22,8 @@ jobs:
   # writes TPC-H SF 0.01 with variants A, B and C, then verifies every table by reading it back.
   # Absolute numbers from a CI runner are meaningless; this only proves the pipeline works.
   smoke:
+    # Manual only (workflow_dispatch): this job has never been run on a GitHub runner, so it is not a required check yet.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

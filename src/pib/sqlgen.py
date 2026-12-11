@@ -10,6 +10,10 @@ from __future__ import annotations
 from . import config
 from .config import RunSpec
 
+# Parquet row group size, identical for Paimon and Iceberg. The 128 MB default made the Iceberg writer run
+# out of heap on lineitem at SF 3 with a 3 GB task heap, so both use 32 MB.
+ROW_GROUP_BYTES = 32 * 1024 * 1024
+
 PREAMBLE = [
     "SET 'sql-client.execution.result-mode' = 'tableau';",
     "SET 'table.display.max-column-width' = '200';",
@@ -55,6 +59,7 @@ def paimon_table_options(spec: RunSpec, table: str) -> str:
         # same codec and level as the Iceberg tables, set explicitly rather than relying on defaults
         "file.compression": "zstd",
         "file.compression.zstd-level": "1",
+        "parquet.block.size": str(ROW_GROUP_BYTES),
         "snapshot.num-retained.min": "5",
         "snapshot.num-retained.max": "20",
     }
@@ -86,7 +91,8 @@ def create_tables(spec: RunSpec) -> list[str]:
         opts = (
             paimon_table_options(spec, t)
             if spec.is_paimon
-            else "'format-version'='2','write.format.default'='parquet','write.parquet.compression-codec'='zstd','write.parquet.compression-level'='1'"
+            else "'format-version'='2','write.format.default'='parquet','write.parquet.compression-codec'='zstd','write.parquet.compression-level'='1',"
+            f"'write.parquet.row-group-size-bytes'='{ROW_GROUP_BYTES}'"
         )
         out.append(
             f"CREATE TABLE {name}.`{ns}`.`{t}` (\n  {cols_ddl(t)},\n  PRIMARY KEY ({pk(t)}) NOT ENFORCED\n) WITH ({opts});"
