@@ -84,11 +84,18 @@ def csv_sources(sf_dir_in_container: str) -> list[str]:
     return out
 
 
-def bulk_load_sql(spec: RunSpec, sf_dir_in_container: str) -> list[str]:
+def ddl_sql(spec: RunSpec) -> list[str]:
+    return ["SET 'execution.runtime-mode' = 'batch';", *create_tables(spec)]
+
+
+def insert_sql(spec: RunSpec, sf_dir_in_container: str, tables: list[str] | None = None) -> list[str]:
+    """Bulk load: one INSERT ... SELECT per table, executed synchronously one after another."""
     ns = spec.namespace
+    tables = tables or config.TABLES
+    cat, _ = target_catalog(spec)
     out = ["SET 'execution.runtime-mode' = 'batch';", "SET 'table.dml-sync' = 'true';",
-           "SET 'parallelism.default' = '2';", *create_tables(spec), *csv_sources(sf_dir_in_container)]
-    for t in config.TABLES:
+           "SET 'parallelism.default' = '2';", cat, *csv_sources(sf_dir_in_container)]
+    for t in tables:
         out.append(f"INSERT INTO tgt.`{ns}`.`{t}` SELECT {col_list(t)} FROM src_{t};")
     return out
 

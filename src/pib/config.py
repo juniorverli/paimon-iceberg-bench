@@ -26,7 +26,6 @@ POLARIS_CLIENT_SECRET = os.environ.get("POLARIS_CLIENT_SECRET", "pib-local-polar
 # Host-side endpoints (published on 127.0.0.1 by compose.yaml).
 S3_ENDPOINT = f"http://127.0.0.1:{os.environ.get('S3_PORT', '9000')}"
 POLARIS_URL = f"http://127.0.0.1:{os.environ.get('POLARIS_PORT', '8181')}"
-TRINO_HOST, TRINO_PORT = "127.0.0.1", int(os.environ.get("TRINO_PORT", "8080"))
 FLINK_REST = f"http://127.0.0.1:{os.environ.get('FLINK_UI_PORT', '8081')}"
 KAFKA_BOOTSTRAP = f"127.0.0.1:{os.environ.get('KAFKA_PORT', '9094')}"
 
@@ -57,7 +56,6 @@ VERSIONS = {
     "flink_kafka_connector": "5.1.0-2.2",
     "hadoop_client": "3.4.3",
     "polaris": "1.9.1",
-    "trino": "484",
     "kafka": "4.2.2",
     "rustfs": "1.0.7",
     "duckdb": "1.5.6",
@@ -66,6 +64,11 @@ VERSIONS = {
 # (name, flink/iceberg type, key?)  Types match what DuckDB's tpch extension generates.
 D = "DECIMAL(15,2)"
 SCHEMAS: dict[str, list[tuple[str, str]]] = {
+    "part": [("p_partkey", "BIGINT"), ("p_name", "STRING"), ("p_mfgr", "STRING"), ("p_brand", "STRING"),
+             ("p_type", "STRING"), ("p_size", "INT"), ("p_container", "STRING"), ("p_retailprice", D),
+             ("p_comment", "STRING")],
+    "partsupp": [("ps_partkey", "BIGINT"), ("ps_suppkey", "BIGINT"), ("ps_availqty", "INT"),
+                 ("ps_supplycost", D), ("ps_comment", "STRING")],
     "region": [("r_regionkey", "BIGINT"), ("r_name", "STRING"), ("r_comment", "STRING")],
     "nation": [("n_nationkey", "BIGINT"), ("n_name", "STRING"), ("n_regionkey", "BIGINT"),
                ("n_comment", "STRING")],
@@ -85,11 +88,10 @@ SCHEMAS: dict[str, list[tuple[str, str]]] = {
 }
 PRIMARY_KEYS = {
     "region": ["r_regionkey"], "nation": ["n_nationkey"], "supplier": ["s_suppkey"],
-    "customer": ["c_custkey"], "orders": ["o_orderkey"], "lineitem": ["l_orderkey", "l_linenumber"],
+    "customer": ["c_custkey"], "part": ["p_partkey"], "partsupp": ["ps_partkey", "ps_suppkey"], "orders": ["o_orderkey"], "lineitem": ["l_orderkey", "l_linenumber"],
 }
 TABLES = list(SCHEMAS)
 STREAMED_TABLES = ["orders", "lineitem"]
-QUERIES = ["q01", "q03", "q05", "q06", "q10"]
 
 VARIANT_LABELS = {
     "A": "A: Paimon native",

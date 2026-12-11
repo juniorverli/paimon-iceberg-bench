@@ -19,12 +19,19 @@ def duck_type(t: str) -> str:
     return _DUCK_TYPES.get(t, t)
 
 
-def build(sf: float, stream_dir: Path, n_events: int) -> duckdb.DuckDBPyConnection:
-    """In-memory DuckDB holding the expected final tables after the first `n_events` events."""
+def build_base(sf: float) -> duckdb.DuckDBPyConnection:
+    """In-memory DuckDB holding the initial TPC-H tables (no changes applied)."""
     con = duckdb.connect()
     pq = datagen.sf_dir(sf) / "parquet"
     for t in config.TABLES:
         con.execute(f"CREATE TABLE {t} AS SELECT * FROM '{pq}/{t}.parquet'")
+    return con
+
+
+def build(sf: float, stream_dir: Path, n_events: int) -> duckdb.DuckDBPyConnection:
+    """In-memory DuckDB holding the expected final tables after the first `n_events` events."""
+    pq = datagen.sf_dir(sf) / "parquet"
+    con = build_base(sf)
     for t in config.STREAMED_TABLES:
         struct = ", ".join(f"{c} {duck_type(ty)}" for c, ty in config.SCHEMAS[t])
         pk = config.PRIMARY_KEYS[t]

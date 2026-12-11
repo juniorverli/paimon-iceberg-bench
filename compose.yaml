@@ -1,4 +1,4 @@
-# paimon-iceberg-bench: RustFS + Polaris (Iceberg REST) + Kafka + Flink + Trino.
+# paimon-iceberg-bench: RustFS + Polaris (Iceberg REST) + Kafka + Flink.
 #
 # LOCAL USE ONLY. Every credential below is a throwaway default for a laptop stack whose
 # ports are bound to 127.0.0.1. Do not reuse them anywhere else.
@@ -127,20 +127,6 @@ services:
     volumes:
       - flink-state:/flink-state
       - ./data:/data:ro
-
-  trino:
-    image: docker.io/trinodb/trino:484
-    environment: *creds
-    volumes:
-      - ./docker/trino/config.properties:/etc/trino/config.properties:ro
-      - ./docker/trino/jvm.config:/etc/trino/jvm.config:ro
-      - ./docker/trino/node.properties:/etc/trino/node.properties:ro
-      - ./docker/trino/polaris.properties:/etc/trino/catalog/polaris.properties:ro
-    ports: ["127.0.0.1:${TRINO_PORT:-8080}:8080"]
-    healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/v1/info | grep -q '\"starting\":false'"]
-      interval: 5s
-      retries: 40
 
 volumes:
   rustfs-data:
