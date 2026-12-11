@@ -19,12 +19,13 @@ def duck_type(t: str) -> str:
     return _DUCK_TYPES.get(t, t)
 
 
-def build_base(sf: float) -> duckdb.DuckDBPyConnection:
-    """In-memory DuckDB holding the initial TPC-H tables (no changes applied)."""
+def build_base(sf: float, materialize: bool = True) -> duckdb.DuckDBPyConnection:
+    """DuckDB with the initial TPC-H tables. materialize=False uses views over the Parquet files (large SF)."""
     con = duckdb.connect()
     pq = datagen.sf_dir(sf) / "parquet"
+    kind = "TABLE" if materialize else "VIEW"
     for t in config.TABLES:
-        con.execute(f"CREATE TABLE {t} AS SELECT * FROM '{pq}/{t}.parquet'")
+        con.execute(f"CREATE {kind} {t} AS SELECT * FROM '{pq}/{t}.parquet'")
     return con
 
 

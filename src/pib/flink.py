@@ -129,6 +129,7 @@ def checkpoint_summary(job_id: str) -> dict:
 
 def ensure_cluster(timeout: float = 120) -> None:
     """Make sure a task manager with free slots is registered; restart the container if it died."""
+
     def slots() -> int:
         try:
             tms = requests.get(f"{config.FLINK_REST}/taskmanagers", timeout=5).json()["taskmanagers"]
@@ -138,7 +139,9 @@ def ensure_cluster(timeout: float = 120) -> None:
 
     if slots() >= 2:
         return
-    subprocess.run([config.CONTAINER_CLI, "start", f"{config.COMPOSE_PROJECT}-flink-taskmanager-1"], capture_output=True)
+    subprocess.run(
+        [config.CONTAINER_CLI, "start", f"{config.COMPOSE_PROJECT}-flink-taskmanager-1"], capture_output=True
+    )
     deadline = time.time() + timeout
     while time.time() < deadline:
         if slots() >= 2:

@@ -39,7 +39,7 @@ def job(start=0, w_end=800, c_end=1000, end=1100):
 
 def test_phase_split_adds_up():
     p = report.phases(job())
-    assert p == {"ingest_write_s": 0.8, "commit_tail_s": 0.2, "finalize_s": 0.1}
+    assert p == {"read_s": 0.7, "write_s": 0.1, "commit_tail_s": 0.2, "finalize_s": 0.1}
 
 
 def run(variant, sf, rep, secs):

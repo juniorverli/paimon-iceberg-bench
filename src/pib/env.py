@@ -146,7 +146,11 @@ def full() -> dict:
 def _cgroup_cpu_usec(pid: int) -> float | None:
     """CPU time (microseconds) consumed so far by the cgroup that holds `pid` (cgroup v2)."""
     try:
-        rel = next(ln.split("::", 1)[1] for ln in Path(f"/proc/{pid}/cgroup").read_text().splitlines() if ln.startswith("0::"))
+        rel = next(
+            ln.split("::", 1)[1]
+            for ln in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
+            if ln.startswith("0::")
+        )
         stat = Path(f"/sys/fs/cgroup{rel}/cpu.stat").read_text()
         return float(next(ln.split()[1] for ln in stat.splitlines() if ln.startswith("usage_usec")))
     except (OSError, StopIteration):
@@ -160,7 +164,9 @@ def _host_busy_usec() -> float:
 
 
 def _pib_pids() -> list[int]:
-    out = _run(config.CONTAINER_CLI, "ps", "--filter", f"name={config.COMPOSE_PROJECT}-", "--format", "{{.ID}}")
+    out = _run(
+        config.CONTAINER_CLI, "ps", "--filter", f"name={config.COMPOSE_PROJECT}-", "--format", "{{.ID}}"
+    )
     pids = []
     for cid in out.split():
         p = _run(config.CONTAINER_CLI, "inspect", "--format", "{{.State.Pid}}", cid)
@@ -188,7 +194,19 @@ class CpuMeter:
     def stop(self, threshold_cores: float = 3.0) -> dict:
         wall = time.time() - self.t0
         host = (_host_busy_usec() - self.host0) / 1e6
-        pib = sum((b - a) for a, b in zip(self.pib0, [_cgroup_cpu_usec(p) for p in self.pids], strict=True) if a is not None and b is not None) / 1e6
-        res = {"wall_s": wall, "host_cores": host / wall, "pib_cores": pib / wall, "foreign_cores": max(0.0, host - pib) / wall}
+        pib = (
+            sum(
+                (b - a)
+                for a, b in zip(self.pib0, [_cgroup_cpu_usec(p) for p in self.pids], strict=True)
+                if a is not None and b is not None
+            )
+            / 1e6
+        )
+        res = {
+            "wall_s": wall,
+            "host_cores": host / wall,
+            "pib_cores": pib / wall,
+            "foreign_cores": max(0.0, host - pib) / wall,
+        }
         res["busy"] = res["foreign_cores"] > threshold_cores
         return res

@@ -24,15 +24,23 @@ def load(runs_dir: Path, prefix: str) -> list[dict]:
 
 
 def phases(job: dict) -> dict:
-    """Split a batch job into: ingest+write (job start to writer end), commit tail, finalize (seconds)."""
+    """Split a batch job (seconds): read, write, commit tail, finalize.
+
+    Batch jobs use blocking exchanges, so the source operator ends before the writer starts. read = job start to
+    source end; write = source end to writer end (0 for tiny tables where Flink chains writer and committer);
+    commit tail = writer (or source) end to committer end; finalize = the rest.
+    """
     vs = job["vertices"]
-    w_end = max((v["end_ms"] for v in vs if v["role"] in ("writer", "source")), default=job["start_ms"])
+    t0 = job["start_ms"]
+    src_end = max((v["end_ms"] for v in vs if v["role"] == "source"), default=t0)
+    w_end = max((v["end_ms"] for v in vs if v["role"] == "writer"), default=src_end)
     c_end = max((v["end_ms"] for v in vs if v["role"] == "committer"), default=w_end)
     end = job["end_ms"]
     return {
-        "ingest_write_s": max(0, w_end - job["start_ms"]) / 1000,
-        "commit_tail_s": max(0, c_end - w_end) / 1000,
-        "finalize_s": max(0, end - max(c_end, w_end)) / 1000,
+        "read_s": max(0, src_end - t0) / 1000,
+        "write_s": max(0, w_end - src_end) / 1000,
+        "commit_tail_s": max(0, c_end - max(w_end, src_end)) / 1000,
+        "finalize_s": max(0, end - max(c_end, w_end, src_end)) / 1000,
     }
 
 
@@ -144,7 +152,7 @@ def _bar_groups(ax, data: dict[tuple[float, str], list[float]], ylabel: str, tit
     ax.set_xticks(range(len(sfs)), [f"SF{sf:g}" for sf in sfs])
     ax.set_ylabel(ylabel)
     ax.set_title(title)
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
 
 
 def chart_bulk(runs: list[dict], out_dir: Path, meta: str) -> list[Path]:
@@ -181,8 +189,9 @@ def chart_bulk(runs: list[dict], out_dir: Path, meta: str) -> list[Path]:
             continue
         ph = [phases(r["tables"]["lineitem"]) for r in rs]
         parts = [
-            ("ingest_write_s", "read + write (job start to writer end)", "#9ecae9"),
-            ("commit_tail_s", "commit after writer end", "#e45756"),
+            ("read_s", "read CSV (job start to source end)", "#c6dbef"),
+            ("write_s", "shuffle + write (source end to writer end)", "#6baed6"),
+            ("commit_tail_s", "commit (writer end to committer end)", "#e45756"),
             ("finalize_s", "job finalization", "#bab0ac"),
         ]
         bottom = 0

@@ -57,7 +57,7 @@ def totals(lay: dict) -> dict:
 
 def expected_fingerprints(sf: float, stream_dir: Path | None = None, n_events: int = 0) -> dict:
     """Fingerprints of the oracle state: initial TPC-H tables, plus the first n_events applied if given."""
-    con = oracle.build(sf, stream_dir, n_events) if stream_dir else oracle.build_base(sf)
+    con = oracle.build(sf, stream_dir, n_events) if stream_dir else oracle.build_base(sf, materialize=False)
     return {t: readers.normalize(con.execute(oracle.fingerprint_sql(t)).fetchall()) for t in config.TABLES}
 
 

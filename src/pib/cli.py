@@ -54,11 +54,11 @@ def cmd_bulk(a) -> None:
                         res = scenarios.bulk_run(_spec(v, sf), rep, RUNS, tables=a.tables)
                     except Exception as exc:  # noqa: BLE001
                         RUNS.mkdir(parents=True, exist_ok=True)
-                        (RUNS / f"bulk-sf{sf}-{v}-rep{rep}-FAILED.txt").write_text(
+                        (RUNS / f"bulk-sf{sf}-{v}-rep{rep}-FAILED{_attempt}.txt").write_text(
                             f"{type(exc).__name__}: {exc}\n"
                         )
-                        print("FAILED", v, sf, rep, exc, file=sys.stderr)
-                        break
+                        print("FAILED", v, sf, rep, "attempt", _attempt, exc, file=sys.stderr)
+                        continue
                     if not res["interference"]:
                         break
                     print("foreign containers were busy during the run; repeating once", file=sys.stderr)

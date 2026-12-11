@@ -57,3 +57,76 @@ Everything runs in Docker Compose (rootless Podman here). Only the object store 
 All images have arm64 builds and are pinned to exact tags. Jars are fetched from Maven Central and verified against the published SHA-1.
 
 Why these versions: Flink 2.2.2 is the newest Flink that Paimon 2.1.1 and Iceberg 1.12.0 both ship connectors for.
+
+## Methodology
+
+### What is measured, and where the numbers come from
+
+Every number comes from the writer side. Nothing is measured by querying the tables.
+
+| Metric | Source |
+|---|---|
+| Job duration, per-operator (vertex) start, end, records and bytes in and out | Flink REST API, `GET /jobs/<id>` |
+| Checkpoint end-to-end durations, counts | Flink REST API, `GET /jobs/<id>/checkpoints` |
+| Commit duration per commit (Paimon: snapshot commit; Iceberg: files commit with its data/delete file summary) | task-manager log (`FileStoreCommitImpl`, `IcebergFilesCommitter`) |
+| Iceberg publish time after a Paimon commit (variant B) | Paimon commit time in the task-manager log, paired with the end of the next Polaris table-update request for that table |
+| Catalog commit latency | Polaris access log, request time (`%D`) of table-update requests |
+| Files, bytes, snapshots, metadata files | object-store listing of the run's prefixes (RustFS), by file role |
+| Maintenance cost | Flink REST job duration (Paimon procedures); `Time taken` from `spark-sql` (Iceberg procedures) |
+
+"Where the time goes" for a bulk-write job splits the job into: job start to the end of the writer operator (read, shuffle and write), the commit tail (end of writer to end of committer), and finalisation. Batch jobs use blocking exchanges, so the source operator finishes before the writer starts; the split is by operator end time, not a sum of overlapping operator durations.
+
+### Bulk write (phase 1)
+
+- Data: `CALL dbgen(sf=N)` from DuckDB's `tpch` extension, exported as pipe-delimited CSV for Flink and as Parquet for the oracle. All 8 TPC-H tables.
+- Flink batch SQL, one `INSERT INTO ... SELECT` job per table, executed one after another (`table.dml-sync`). Parallelism 2, one task manager with 4 slots.
+- Paimon: primary-key tables, 2 buckets for the large tables, 1 for the small ones, Parquet with zstd level 1.
+- Iceberg: format v2, primary key declared (`NOT ENFORCED`), Parquet with zstd level 1, unpartitioned. Bulk load is plain inserts, so no deletes are written.
+- Variant B is variant A plus `metadata.iceberg.storage = rest-catalog` and the `metadata.iceberg.rest.*` options.
+- Each (scale factor, variant) is repeated; the order of the variants is rotated between repetitions so no variant is always first. Reported: median, with min and max as spread.
+- After each run every table is read back (Flink with the Paimon or Iceberg connector, DuckDB `iceberg_scan` on the metadata location that Polaris returns) and compared with a DuckDB oracle: row count and per-column aggregates (sums of numeric columns, sums of string lengths, a date checksum). The run is marked verified only if all match. The check is not part of any timing.
+
+### Change stream (phase 2)
+
+- The stream is generated once with a seeded Python generator (`pib gen`), from TPC-H keys: updates to existing orders and line items, RF1-style inserts (a new order plus 1 to 7 line items) and RF2-style deletes (an order and its line items). The default operation mix is 70/20/10, uniform key choice; seed and parameters are stored next to the events (`params.json`). No Faker, no Flink datagen.
+- Each run replays the same prefix of the same file into Kafka (Debezium-JSON, one partition per table so per-key order is kept), and Flink writes it to the variant. The Kafka source is bounded at the exact end offsets, so the job finishes by itself after a final checkpoint and everything is committed.
+- `catchup` mode pre-fills Kafka and times how fast Flink drains it (sustained events per second). `live` mode replays at a fixed rate with a given checkpoint interval and samples file counts every 10 s.
+- Checkpoint interval sweep: 10 s, 60 s, 300 s. For Paimon, `full-compaction.delta-commits` (a full compaction every N commits, which is what makes data visible in the Iceberg view) is varied as well.
+- Maintenance after the stream: Paimon `sys.compact` (full), `sys.expire_snapshots`, `sys.remove_orphan_files` with Flink; Iceberg `rewrite_data_files` (all files), `expire_snapshots`, `remove_orphan_files` with Spark. Neither engine's start-up time is included.
+- Correctness: the final state must equal what the DuckDB oracle gets by applying the same events to the initial tables.
+
+### Environment and interference
+
+The reference machine is a laptop that other processes also use. For every run the harness records: CPU model and core count, RAM, kernel, Podman version, the data directory's mount and device, load average, maximum thermal-zone temperature, power supply state, and every container that is not part of the stack (with its CPU use). It also meters CPU time through cgroups: the stack's own containers against everything else on the host during the measured window (`cpu.foreign_cores` in each result file). Runs where foreign CPU use exceeded 3 cores, or where a foreign container was above 15% CPU, are flagged and repeated once.
+
+## Threats to validity
+
+- **One laptop, one run of the harness at a time, no isolation from other work.** Foreign CPU use is recorded per run, but runs are not on a quiet machine. Look at the spread, not only the median.
+- **Object storage is RustFS on a local NVMe disk.** Commit latency and small-file cost are far lower than on S3 or GCS, where every commit is several round trips. Absolute numbers do not transfer to cloud object storage. The comparison between A, B and C is the point, and even that comparison will shift when requests become slow, because B and C make more (and more serial) catalog and metadata requests than A.
+- **Small scale.** Scale factors are limited by 16 GB of RAM shared with the host. Behaviour at 100x this size (compaction backlogs, manifest growth) is not covered.
+- **Default-ish tuning.** Each variant is configured sensibly and identically where options overlap (parallelism, codec, level). Nobody tuned for the benchmark; a specialist could improve either side. Paimon bucket count and Iceberg write distribution mode are fixed choices that matter.
+- **Versions.** Paimon 2.1.1, Iceberg 1.12.0, Flink 2.2.2, Polaris 1.9.1. Behaviour, especially around Iceberg metadata publishing from Paimon, changes between releases.
+- **Variant B publishes through Polaris REST.** That is an optional storage mode of Paimon's Iceberg compatibility. Paimon can also write Iceberg metadata beside the table (`table-location`), which has a different cost profile and was not measured.
+- **Verification is aggregate-based**, not a row-by-row diff, for the Flink read-back (DuckDB read-back of B and C in phase 1 uses the same aggregates). A mismatch is detected; a compensating pair of errors would not be.
+- **Vertex timings are Flink's own.** The split "writer / commit tail" depends on how Flink schedules the batch job (blocking exchanges). It describes this setup, not the formats in general.
+
+## Reproduce
+
+Requirements: Linux (arm64 or amd64), Docker or rootless Podman with a compose implementation, [uv](https://docs.astral.sh/uv/), about 12 GB of free RAM and 40 GB of free disk for SF 3.
+
+```sh
+uv sync
+uv run pib up                    # build the Flink image, start RustFS, Polaris, Kafka, Flink; bootstrap Polaris
+uv run pib gen --sf 1            # TPC-H SF 1 (CSV + Parquet) under data/
+uv run pib bulk --sf 1 3 --reps 3        # phase 1
+uv run pib stream catchup --sf 1 --reps 3   # phase 2: sustained throughput
+uv run pib stream sweep --sf 0.1             # phase 2: checkpoint interval sweep
+uv run pib report                # CSV, charts and tables under results/
+uv run pytest                    # unit tests (no stack needed)
+```
+
+With Podman and no `docker` binary, the harness uses the Podman socket and a standalone `docker-compose` binary (see `src/pib/stack.py`). Results are plain JSON in `results/runs/`, one file per run, including the full environment record. All credentials in `compose.yaml` and `config.py` are throwaway defaults for the local stack (127.0.0.1 only).
+
+## License
+
+MIT. See `LICENSE`.
