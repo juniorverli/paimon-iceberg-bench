@@ -125,9 +125,11 @@ def bulk_run(
     t0 = time.time()
     flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
     res["ddl_wall_s"] = time.time() - t0
+    meter = env.CpuMeter().start()
     t_start = time.time()
     _, jobs = flink.run_sql(f"bulk_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}", tables))
     t_end = time.time()
+    res["cpu"] = meter.stop()
     res["insert_wall_s"] = t_end - t_start
     per_table = {}
     for j in sorted(jobs, key=lambda j: j["start-time"]):
@@ -156,7 +158,7 @@ def bulk_run(
     res["layout_by_table"] = layout_by_table(spec)
     res["layout_total"] = totals(res["layout"])
     res["env"]["end"] = env.snapshot()
-    res["interference"] = env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
+    res["interference"] = res["cpu"]["busy"] or env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
     if verify_result:
         log("verify")
         res["verify"] = verify(spec, expected_fingerprints(spec.sf))

@@ -6,6 +6,7 @@ import glob
 import json
 import os
 import platform
+import time
 import shutil
 import subprocess
 from pathlib import Path
@@ -140,3 +141,54 @@ def busy(snap: dict, cpu_threshold: float = 15.0) -> bool:
 
 def full() -> dict:
     return {"hardware": hardware(), "storage": storage(), "versions": config.VERSIONS, "start": snapshot()}
+
+
+def _cgroup_cpu_usec(pid: int) -> float | None:
+    """CPU time (microseconds) consumed so far by the cgroup that holds `pid` (cgroup v2)."""
+    try:
+        rel = next(ln.split("::", 1)[1] for ln in Path(f"/proc/{pid}/cgroup").read_text().splitlines() if ln.startswith("0::"))
+        stat = Path(f"/sys/fs/cgroup{rel}/cpu.stat").read_text()
+        return float(next(ln.split()[1] for ln in stat.splitlines() if ln.startswith("usage_usec")))
+    except (OSError, StopIteration):
+        return None
+
+
+def _host_busy_usec() -> float:
+    f = (_read("/proc/stat") or "").splitlines()[0].split()[1:]
+    user, nice, system, idle, iowait, irq, softirq, steal = (int(x) for x in f[:8])
+    return (user + nice + system + irq + softirq + steal) * 1e6 / os.sysconf("SC_CLK_TCK")
+
+
+def _pib_pids() -> list[int]:
+    out = _run(config.CONTAINER_CLI, "ps", "--filter", f"name={config.COMPOSE_PROJECT}-", "--format", "{{.ID}}")
+    pids = []
+    for cid in out.split():
+        p = _run(config.CONTAINER_CLI, "inspect", "--format", "{{.State.Pid}}", cid)
+        if p.isdigit():
+            pids.append(int(p))
+    return pids
+
+
+class CpuMeter:
+    """Average CPU cores used by this benchmark's containers vs everything else on the host during a window.
+
+    Needs cgroup v2 (rootless Podman on a recent Linux has it). `foreign_cores` = host busy cores minus
+    the stack's own containers; it includes the benchmark harness itself (a fraction of a core).
+    """
+
+    def __init__(self) -> None:
+        self.pids = _pib_pids()
+
+    def start(self) -> CpuMeter:
+        self.t0 = time.time()
+        self.host0 = _host_busy_usec()
+        self.pib0 = [_cgroup_cpu_usec(p) for p in self.pids]
+        return self
+
+    def stop(self, threshold_cores: float = 3.0) -> dict:
+        wall = time.time() - self.t0
+        host = (_host_busy_usec() - self.host0) / 1e6
+        pib = sum((b - a) for a, b in zip(self.pib0, [_cgroup_cpu_usec(p) for p in self.pids], strict=True) if a is not None and b is not None) / 1e6
+        res = {"wall_s": wall, "host_cores": host / wall, "pib_cores": pib / wall, "foreign_cores": max(0.0, host - pib) / wall}
+        res["busy"] = res["foreign_cores"] > threshold_cores
+        return res

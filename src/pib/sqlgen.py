@@ -52,6 +52,9 @@ def paimon_table_options(spec: RunSpec, table: str) -> str:
     opts = {
         "bucket": str(1 if table in ("region", "nation", "supplier", "customer") else spec.paimon_buckets),
         "file.format": "parquet",
+        # same codec and level as the Iceberg tables, set explicitly rather than relying on defaults
+        "file.compression": "zstd",
+        "file.compression.zstd-level": "1",
         "snapshot.num-retained.min": "5",
         "snapshot.num-retained.max": "20",
     }
@@ -83,7 +86,7 @@ def create_tables(spec: RunSpec) -> list[str]:
         opts = (
             paimon_table_options(spec, t)
             if spec.is_paimon
-            else "'format-version'='2','write.parquet.compression-codec'='zstd'"
+            else "'format-version'='2','write.format.default'='parquet','write.parquet.compression-codec'='zstd','write.parquet.compression-level'='1'"
         )
         out.append(
             f"CREATE TABLE {name}.`{ns}`.`{t}` (\n  {cols_ddl(t)},\n  PRIMARY KEY ({pk(t)}) NOT ENFORCED\n) WITH ({opts});"

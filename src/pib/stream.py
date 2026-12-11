@@ -97,6 +97,7 @@ def stream_run(
     rp = kafkaio.Replayer(stream_dir, run_tag, rate if mode == "live" else None, n_events)
     plan = rp.plan()
     res["kafka_records"] = plan
+    meter = env.CpuMeter().start()
     t_stream = time.time()
     if mode == "catchup":
         rp.start()
@@ -119,6 +120,7 @@ def stream_run(
     t_replay_end = time.time()
     final = flink.wait_job(jid, ("FINISHED",), timeout=7200)
     t_done = time.time()
+    res["cpu"] = meter.stop()
     for p in pollers.values():
         if p:
             p.stop()
@@ -160,7 +162,7 @@ def stream_run(
             for t in config.STREAMED_TABLES
         }
     res["env"]["end"] = env.snapshot()
-    res["interference"] = env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
+    res["interference"] = res["cpu"]["busy"] or env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
 
     exp = scenarios.expected_fingerprints(spec.sf, stream_dir, n_events)
     log("verify (before maintenance)")
