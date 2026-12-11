@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# generated data, SQL rendered from templates (contains local credentials), raw run output
+data/
+build/
+runs/
+*.log

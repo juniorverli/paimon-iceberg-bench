@@ -1,0 +1,145 @@
+# paimon-iceberg-bench: RustFS + Polaris (Iceberg REST) + Kafka + Flink + Trino.
+#
+# LOCAL USE ONLY. Every credential below is a throwaway default for a laptop stack whose
+# ports are bound to 127.0.0.1. Do not reuse them anywhere else.
+name: pib
+
+x-creds: &creds
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY:-pib-local-access}
+  S3_SECRET_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
+  POLARIS_CLIENT_ID: ${POLARIS_CLIENT_ID:-root}
+  POLARIS_CLIENT_SECRET: ${POLARIS_CLIENT_SECRET:-pib-local-polaris-secret}
+
+x-flink-env: &flink-env
+  <<: *creds
+  FLINK_PROPERTIES: |
+    jobmanager.rpc.address: flink-jobmanager
+    rest.address: flink-jobmanager
+    rest.bind-address: 0.0.0.0
+    jobmanager.memory.process.size: ${FLINK_JM_MEM:-1024m}
+    taskmanager.memory.process.size: ${FLINK_TM_MEM:-2816m}
+    taskmanager.numberOfTaskSlots: 2
+    parallelism.default: 2
+    state.backend.type: hashmap
+    execution.checkpointing.dir: file:///flink-state/checkpoints
+    restart-strategy.type: none
+    execution.checkpointing.tolerable-failed-checkpoints: 0
+
+services:
+  rustfs:
+    image: docker.io/rustfs/rustfs:1.0.7
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-pib-local-access}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ENABLE: "false"
+    volumes: [rustfs-data:/data]
+    ports: ["127.0.0.1:${S3_PORT:-9000}:9000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Creates the warehouse bucket with a SigV4-signed PUT (curl ships in the RustFS image).
+  rustfs-init:
+    image: docker.io/rustfs/rustfs:1.0.7
+    depends_on:
+      rustfs: {condition: service_healthy}
+    restart: "no"
+    environment: *creds
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        code=$$(curl -sS -o /dev/null -w '%{http_code}' -X PUT --aws-sigv4 "aws:amz:us-east-1:s3" \
+                --user "$$S3_ACCESS_KEY:$$S3_SECRET_KEY" http://rustfs:9000/warehouse)
+        echo "create bucket 'warehouse': HTTP $$code"
+        [ "$$code" = 200 ] || [ "$$code" = 409 ]
+
+  polaris:
+    image: docker.io/apache/polaris:1.9.1
+    depends_on:
+      rustfs-init: {condition: service_completed_successfully}
+    environment:
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-pib-local-access}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
+      POLARIS_BOOTSTRAP_CREDENTIALS: POLARIS,${POLARIS_CLIENT_ID:-root},${POLARIS_CLIENT_SECRET:-pib-local-polaris-secret}
+      polaris.realm-context.realms: POLARIS
+      quarkus.otel.sdk.disabled: "true"
+      JAVA_OPTS_APPEND: -Xmx768m
+    ports: ["127.0.0.1:${POLARIS_PORT:-8181}:8181"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8182/q/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  kafka:
+    image: docker.io/apache/kafka:4.2.2
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:${KAFKA_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx512m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    ports: ["127.0.0.1:${KAFKA_PORT:-9094}:9094"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      retries: 30
+
+  flink-jobmanager:
+    build: {context: docker/flink}
+    image: pib-flink:local
+    command: jobmanager
+    environment: *flink-env
+    volumes:
+      - flink-state:/flink-state
+      - ./build/sql:/opt/pib/sql:ro
+      - ./data:/data:ro
+    ports: ["127.0.0.1:${FLINK_UI_PORT:-8081}:8081"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/overview >/dev/null"]
+      interval: 5s
+      retries: 30
+
+  flink-taskmanager:
+    image: pib-flink:local
+    command: taskmanager
+    depends_on:
+      flink-jobmanager: {condition: service_healthy}
+    environment: *flink-env
+    volumes:
+      - flink-state:/flink-state
+      - ./data:/data:ro
+
+  trino:
+    image: docker.io/trinodb/trino:484
+    environment: *creds
+    volumes:
+      - ./docker/trino/config.properties:/etc/trino/config.properties:ro
+      - ./docker/trino/jvm.config:/etc/trino/jvm.config:ro
+      - ./docker/trino/node.properties:/etc/trino/node.properties:ro
+      - ./docker/trino/polaris.properties:/etc/trino/catalog/polaris.properties:ro
+    ports: ["127.0.0.1:${TRINO_PORT:-8080}:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/v1/info | grep -q '\"starting\":false'"]
+      interval: 5s
+      retries: 40
+
+volumes:
+  rustfs-data:
+  kafka-data:
+  flink-state:
