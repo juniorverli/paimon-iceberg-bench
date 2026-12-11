@@ -17,7 +17,7 @@ x-flink-env: &flink-env
     rest.address: flink-jobmanager
     rest.bind-address: 0.0.0.0
     jobmanager.memory.process.size: ${FLINK_JM_MEM:-1280m}
-    taskmanager.memory.process.size: ${FLINK_TM_MEM:-3200m}
+    taskmanager.memory.process.size: ${FLINK_TM_MEM:-4096m}
     # Iceberg/Paimon writers need heap, not managed memory: shift it to the task heap
     taskmanager.memory.managed.fraction: 0.05
     taskmanager.memory.network.max: 128mb

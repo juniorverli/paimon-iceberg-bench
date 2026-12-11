@@ -243,8 +243,28 @@ def render(runs_dir: Path, out_dir: Path) -> None:
         write_csv(out_dir / "bulk_per_table.csv", bulk_tables(bulk))
         write_csv(out_dir / "bulk_summary.csv", bulk_summary(bulk))
         chart_bulk(bulk, out_dir, run_meta(bulk))
+        (out_dir / "bulk_summary.md").write_text(bulk_markdown(bulk))
     try:
         from . import report_stream
     except ImportError:
         return
     report_stream.render(runs_dir, out_dir)
+
+
+def _f(x, nd=1, none="n/a"):
+    return none if x is None else f"{x:.{nd}f}"
+
+
+def bulk_markdown(runs: list[dict]) -> str:
+    """Markdown table for the README: one row per (scale factor, variant)."""
+    rows = [
+        "| SF | Variant | Runs | Write time, s (median, min-max) | Rows/s (median) | Objects | MB written | Commit ms (median) | B: Iceberg publish ms (median) | Polaris commit ms (median) | Verified |",
+        "|---|---|---|---|---|---|---|---|---|---|---|",
+    ]
+    for s in bulk_summary(runs):
+        rows.append(
+            f"| {s['sf']:g} | {LABEL[s['variant']]} | {s['runs']} | {_f(s['job_seconds_sum_median'])} ({_f(s['job_seconds_sum_min'])}-{_f(s['job_seconds_sum_max'])}) "
+            f"| {s['rows_per_s_median']:,.0f} | {s['files']:.0f} | {s['bytes'] / 1e6:.0f} | {_f(s['commit_ms_median'], 0)} "
+            f"| {_f(s['iceberg_publish_ms_median'], 0)} | {_f(s['polaris_commit_ms_median'], 0)} | {'yes' if s['verified'] else 'NO'} |"
+        )
+    return "\n".join(rows) + "\n"

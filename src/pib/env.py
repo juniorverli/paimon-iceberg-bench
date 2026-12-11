@@ -6,9 +6,9 @@ import glob
 import json
 import os
 import platform
-import time
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 from . import config
