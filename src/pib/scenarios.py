@@ -121,6 +121,7 @@ def bulk_run(
         "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     log(f"== bulk {spec.variant} sf={spec.sf} rep={rep}")
+    flink.ensure_cluster()
     clean_run(spec)
     t0 = time.time()
     flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))

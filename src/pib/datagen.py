@@ -31,6 +31,8 @@ def generate_tpch(sf: float, force: bool = False) -> Path:
     (out / "csv").mkdir(parents=True, exist_ok=True)
     (out / "parquet").mkdir(parents=True, exist_ok=True)
     con = duckdb.connect()
+    # bounded: the data generator must not starve the Flink task manager that shares this machine
+    con.execute("SET memory_limit='3GB'; SET threads=4;")
     con.execute("INSTALL tpch; LOAD tpch;")
     con.execute(f"CALL dbgen(sf={sf})")
     for t in config.TABLES:

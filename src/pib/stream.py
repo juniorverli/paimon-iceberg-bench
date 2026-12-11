@@ -82,6 +82,7 @@ def stream_run(
     log(
         f"== stream {spec.run_id} sf={spec.sf} mode={mode} events={n_events} rate={rate if mode == 'live' else 'max'}"
     )
+    flink.ensure_cluster()
     scenarios.clean_run(spec)
     flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
     t0 = time.time()
