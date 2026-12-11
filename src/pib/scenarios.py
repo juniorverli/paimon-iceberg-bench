@@ -166,22 +166,21 @@ def evaluate(spec: RunSpec, con, reps: int, fingerprints: bool) -> dict:
 
 # ------------------------------------------------------------------ maintenance
 
+def _proc(spec: RunSpec, proc: str, table: str, args: str) -> float:
+    """Run a Paimon procedure with Flink; returns the Flink job duration in seconds (excludes sql-client JVM start-up)."""
+    _, jobs = flink.run_sql(f"{proc}_{spec.run_id}_{table}", [*sqlgen.PREAMBLE, *sqlgen.paimon_proc(spec, proc, table, args)])
+    return sum(j["duration"] for j in jobs) / 1000.0
+
+
 def maintenance(spec: RunSpec) -> dict:
     """Compaction / snapshot expiry. Returns timings; layouts are captured by the caller."""
     out: dict = {}
     if spec.is_paimon:
         for t in config.STREAMED_TABLES:
-            t0 = time.time()
-            flink.run_sql(f"compact_{spec.run_id}_{t}", [*sqlgen.PREAMBLE, *sqlgen.paimon_proc(spec, "compact", t, "compact_strategy => 'full'")])
-            out[f"full_compaction_{t}_s"] = time.time() - t0
-        t0 = time.time()
-        for t in config.STREAMED_TABLES:
-            flink.run_sql(f"expire_{spec.run_id}_{t}", [*sqlgen.PREAMBLE, *sqlgen.paimon_proc(spec, "expire_snapshots", t, "retain_max => 1, retain_min => 1")])
-        out["expire_snapshots_s"] = time.time() - t0
-        t0 = time.time()
-        for t in config.STREAMED_TABLES:
-            flink.run_sql(f"orphans_{spec.run_id}_{t}", [*sqlgen.PREAMBLE, *sqlgen.paimon_proc(spec, "remove_orphan_files", t, "older_than => '2999-01-01 00:00:00'")], allow_fail=True)
-        out["remove_orphan_files_s"] = time.time() - t0
+            out[f"full_compaction_{t}_s"] = _proc(spec, "compact", t, "compact_strategy => 'full'")
+        out["expire_snapshots_s"] = sum(_proc(spec, "expire_snapshots", t, "retain_max => 1, retain_min => 1") for t in config.STREAMED_TABLES)
+        out["remove_orphan_files_s"] = sum(_proc(spec, "remove_orphan_files", t, f"older_than => '{time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())}'")
+                                           for t in config.STREAMED_TABLES)
         return out
     tr = TrinoReader(spec)
     for t in config.STREAMED_TABLES:

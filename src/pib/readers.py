@@ -48,7 +48,8 @@ def rows_equal(a: list[tuple], b: list[tuple], tol: Decimal = Decimal("0.011")) 
             if isinstance(x, Decimal) and isinstance(y, Decimal):
                 if abs(x - y) > tol:
                     return False, f"row {i} col {j}: {x} != {y}"
-            elif x != y:
+            elif (x.strip() if isinstance(x, str) else x) != (y.strip() if isinstance(y, str) else y):
+                # strings are compared modulo outer whitespace: Flink's tableau output trims cells
                 return False, f"row {i} col {j}: {x!r} != {y!r}"
     return True, ""
 

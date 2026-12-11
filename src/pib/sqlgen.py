@@ -10,7 +10,7 @@ from __future__ import annotations
 from . import config
 from .config import RunSpec
 
-PREAMBLE = ["SET 'sql-client.execution.result-mode' = 'tableau';", "SET 'sql-client.verbose' = 'true';"]
+PREAMBLE = ["SET 'sql-client.execution.result-mode' = 'tableau';", "SET 'table.display.max-column-width' = '200';", "SET 'sql-client.verbose' = 'true';"]
 
 
 def cols_ddl(table: str) -> str:
