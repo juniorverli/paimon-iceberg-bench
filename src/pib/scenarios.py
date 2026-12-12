@@ -54,7 +54,7 @@ def memory_gate() -> dict:
         time.sleep(5)
         flink.ensure_cluster()
         restarted = {"swap_held_mb": held}
-    pinned = env.pin_stack_memory()
+    stack_mem = env.stack_memory()
     cfg = flinkmetrics.tm_memory_config()
     configured = sum(c.get("totalProcessMemory", 0) for c in cfg) / 2**20
     current = env.container_mem_mb(f"{config.COMPOSE_PROJECT}-flink-taskmanager-1") or 0.0
@@ -65,7 +65,7 @@ def memory_gate() -> dict:
             "tm_configured_mb": round(configured),
             "tm_current_mb": round(current),
             "flink_restarted": restarted,
-            "swap_disabled": pinned,
+            "stack_memory": stack_mem,
         }
     )
     return rec

@@ -15,19 +15,22 @@ VARIANTS = ["A", "B", "C"]
 def cmd_up(a) -> None:
     import os
 
-    from . import env, up
+    from . import env, stack, up
 
-    if a.tm_mem:
-        os.environ["FLINK_TM_MEM"] = a.tm_mem
-    tm = os.environ.get("FLINK_TM_MEM", "4096m").lower()
+    tm = (a.tm_mem or "2048m").lower()
     tm_mb = int(tm[:-1]) * (1024 if tm.endswith("g") else 1) if tm[-1] in "mg" else int(tm)
-    # task manager + job manager, sql-client, Polaris and RustFS as measured here (about 1.2 GB) + Kafka + margin
-    need = tm_mb + 1200 + (700 if a.kafka else 0) + 500
+    settings = stack.stack_settings(tm_mb, swap=a.stack_swap)
+    os.environ.update(settings)
+    stack.write_stack_env(settings)
+    # the containers' hard limits, Kafka's only if it is started; Spark is not part of `up`
+    limits = {k: int(v[:-1]) for k, v in settings.items() if k.endswith("_LIMIT") and "SPARK" not in k}
+    need = sum(v for k, v in limits.items() if a.kafka or "KAFKA" not in k) + 500
+    print("stack settings:", settings)
     print("host check before start:", env.wait_for_memory(need))
     up.ensure(
         None if a.kafka else ["rustfs", "rustfs-init", "polaris", "flink-jobmanager", "flink-taskmanager"]
     )
-    print("swap disabled for the stack's containers:", env.pin_stack_memory())
+    print("stack memory:", env.stack_memory())
     print("stack ready")
 
 
@@ -207,7 +210,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="pib", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("up", help="start the Compose stack and bootstrap Polaris")
-    p.add_argument("--tm-mem", help="task manager process size, e.g. 6144m (default: compose.yaml)")
+    p.add_argument("--tm-mem", help="task manager process size, e.g. 4096m (default 2048m)")
+    p.add_argument(
+        "--stack-swap", action="store_true", help="allow swap for the stack's containers (default: none)"
+    )
     p.add_argument("--no-kafka", dest="kafka", action="store_false", help="bulk only: skip Kafka")
     p.set_defaults(fn=cmd_up)
     p = sub.add_parser("down", help="stop the stack")

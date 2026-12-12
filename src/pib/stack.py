@@ -29,8 +29,37 @@ def compose_cmd() -> list[str]:
     raise RuntimeError("no docker compose found (install docker compose or put docker-compose on PATH)")
 
 
+STACK_ENV = config.ROOT / "build" / "stack.env"
+
+# Memory limits (MB) per service; the task manager's follows FLINK_TM_MEM. See compose.yaml.
+LIMITS_MB = {"RUSTFS": 256, "POLARIS": 512, "KAFKA": 512, "JM": 1152, "SPARK": 1536}
+TM_LIMIT_EXTRA_MB = 128
+
+
+def stack_settings(tm_mb: int, swap: bool) -> dict[str, str]:
+    """Compose variables for a stack with a task manager of tm_mb and swap allowed or not for its containers."""
+    limits = {**LIMITS_MB, "TM": tm_mb + TM_LIMIT_EXTRA_MB}
+    out = {"FLINK_TM_MEM": f"{tm_mb}m"}
+    for k, mb in limits.items():
+        out[f"PIB_{k}_LIMIT"] = f"{mb}m"
+        out[f"PIB_{k}_MEMSWAP"] = "-1" if swap else f"{mb}m"
+    return out
+
+
+def write_stack_env(settings: dict[str, str]) -> None:
+    """Persist the settings `pib up` used, so later compose calls (down, run spark) see the same config."""
+    STACK_ENV.parent.mkdir(parents=True, exist_ok=True)
+    STACK_ENV.write_text("".join(f"{k}={v}\n" for k, v in settings.items()))
+
+
+def read_stack_env() -> dict[str, str]:
+    if not STACK_ENV.exists():
+        return {}
+    return dict(ln.split("=", 1) for ln in STACK_ENV.read_text().splitlines() if "=" in ln)
+
+
 def compose_env() -> dict[str, str]:
-    env = dict(os.environ)
+    env = {**read_stack_env(), **os.environ}
     env.setdefault("COMPOSE_BAKE", "false")
     if "DOCKER_HOST" not in env and not shutil.which("docker"):
         sock = _podman_socket()

@@ -177,12 +177,10 @@ def container_swap_mb(name: str) -> float:
     return total_kb / 1024
 
 
-def pin_stack_memory() -> dict[str, bool]:
-    """Set memory.swap.max = 0 on every container of this stack (its scope and inner cgroup, cgroup v2).
+def stack_memory() -> dict[str, dict]:
+    """Memory limit, swap limit and current use (MB) of every container of this stack, from its cgroup v2.
 
-    The host is shared and evicts pages continuously while other work runs; without this, the measured JVMs are
-    paged out and back in during runs. With it, the stack's memory stays resident, as on a server without swap.
-    Must be re-applied after a container restart (the scope is recreated). Returns {container: applied}.
+    The limits come from compose.yaml (mem_limit, memswap_limit); recorded with every run.
     """
     out = {}
     for ln in _run(config.CONTAINER_CLI, "ps", "--format", "{{.Pid}} {{.Names}}").splitlines():
@@ -195,12 +193,14 @@ def pin_stack_memory() -> dict[str, bool]:
                 for x in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
                 if x.startswith("0::")
             )
-            cg = Path(f"/sys/fs/cgroup{rel}")
-            for d in (cg.parent, cg):
-                (d / "memory.swap.max").write_text("0")
-            out[name] = (cg / "memory.swap.max").read_text().strip() == "0"
-        except (OSError, StopIteration):
-            out[name] = False
+            scope = Path(f"/sys/fs/cgroup{rel}")  # inner cgroup that holds the processes
+            vals = {}
+            for f in ("memory.max", "memory.swap.max", "memory.current", "memory.swap.current"):
+                v = (scope / f).read_text().strip()
+                vals[f.removeprefix("memory.").replace(".", "_") + "_mb"] = v if v == "max" else int(v) >> 20
+            out[name] = vals
+        except (OSError, StopIteration, ValueError):
+            out[name] = {}
     return out
 
 

@@ -16,8 +16,8 @@ x-flink-env: &flink-env
     jobmanager.rpc.address: flink-jobmanager
     rest.address: flink-jobmanager
     rest.bind-address: 0.0.0.0
-    jobmanager.memory.process.size: ${FLINK_JM_MEM:-1280m}
-    taskmanager.memory.process.size: ${FLINK_TM_MEM:-4096m}
+    jobmanager.memory.process.size: ${FLINK_JM_MEM:-896m}
+    taskmanager.memory.process.size: ${FLINK_TM_MEM:-2048m}
     # Iceberg/Paimon writers need heap, not managed memory: shift it to the task heap
     taskmanager.memory.managed.fraction: 0.05
     taskmanager.memory.network.max: 128mb
@@ -33,9 +33,15 @@ x-flink-env: &flink-env
     # keep every checkpoint of a run in the REST history (default 10), to pair commits with checkpoints
     web.checkpoints.history: 1000
 
+# Hard memory limit per container (mem_limit). memswap_limit equal to mem_limit means no swap for that container:
+# the host is shared and evicts pages continuously, so the measured services are kept resident, as on a server
+# without swap. `pib up` writes the values to build/stack.env (and can allow swap with --stack-swap); the defaults
+# here are the phase 2 configuration (4.5 GiB in total, Spark excluded: it only runs for maintenance).
 services:
   rustfs:
     image: docker.io/rustfs/rustfs:1.0.7
+    mem_limit: ${PIB_RUSTFS_LIMIT:-256m}
+    memswap_limit: ${PIB_RUSTFS_MEMSWAP:-256m}
     environment:
       RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-pib-local-access}
       RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
@@ -67,6 +73,8 @@ services:
 
   polaris:
     image: docker.io/apache/polaris:1.9.1
+    mem_limit: ${PIB_POLARIS_LIMIT:-512m}
+    memswap_limit: ${PIB_POLARIS_MEMSWAP:-512m}
     depends_on:
       rustfs-init: {condition: service_completed_successfully}
     environment:
@@ -79,7 +87,7 @@ services:
       # %D appends the request time in ms, used to measure catalog commit latency
       quarkus.http.record-request-start-time: "true"
       quarkus.http.access-log.pattern: '%h %l %u [%t] "%r" %s %b %D'
-      JAVA_OPTS_APPEND: -Xmx768m
+      JAVA_OPTS_APPEND: -Xmx256m
     ports: ["127.0.0.1:${POLARIS_PORT:-8181}:8181"]
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8182/q/health"]
@@ -90,6 +98,8 @@ services:
 
   kafka:
     image: docker.io/apache/kafka:4.2.2
+    mem_limit: ${PIB_KAFKA_LIMIT:-512m}
+    memswap_limit: ${PIB_KAFKA_MEMSWAP:-512m}
     environment:
       KAFKA_NODE_ID: "1"
       KAFKA_PROCESS_ROLES: broker,controller
@@ -103,7 +113,7 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
-      KAFKA_HEAP_OPTS: -Xms128m -Xmx512m
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx320m
     volumes: [kafka-data:/var/lib/kafka/data]
     ports: ["127.0.0.1:${KAFKA_PORT:-9094}:9094"]
     healthcheck:
@@ -115,6 +125,8 @@ services:
     build: {context: docker/flink}
     image: pib-flink:local
     command: jobmanager
+    mem_limit: ${PIB_JM_LIMIT:-1152m}
+    memswap_limit: ${PIB_JM_MEMSWAP:-1152m}
     environment: *flink-env
     volumes:
       - flink-state:/flink-state
@@ -129,6 +141,8 @@ services:
   flink-taskmanager:
     image: pib-flink:local
     command: taskmanager
+    mem_limit: ${PIB_TM_LIMIT:-2176m}
+    memswap_limit: ${PIB_TM_MEMSWAP:-2176m}
     depends_on:
       flink-jobmanager: {condition: service_healthy}
     environment: *flink-env
@@ -141,6 +155,8 @@ services:
     profiles: ["maintenance"]
     build: {context: docker/spark}
     image: pib-spark:local
+    mem_limit: ${PIB_SPARK_LIMIT:-1536m}
+    memswap_limit: ${PIB_SPARK_MEMSWAP:-1536m}
     environment: *creds
     volumes: [./build/sql:/opt/pib/sql:ro]
     depends_on:
