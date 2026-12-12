@@ -1,7 +1,7 @@
 [project]
 name = "paimon-iceberg-bench"
 version = "0.1.0"
-description = "Benchmark: Apache Paimon with Iceberg-compatible metadata vs native Apache Iceberg, written by Flink, read by Trino and DuckDB."
+description = "Write-path benchmark: Apache Paimon (native and with Iceberg metadata) vs native Apache Iceberg, written by Flink."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
@@ -12,7 +12,6 @@ dependencies = [
     "matplotlib>=3.9",
     "pytz",
     "requests>=2.32",
-    "trino>=0.340",
 ]
 
 [dependency-groups]
@@ -31,7 +30,7 @@ packages = ["src/pib"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "stack: needs the running Docker Compose stack (skipped unless PIB_STACK=1)",
+    "stack: needs the running compose stack (skipped unless PIB_STACK=1)",
 ]
 
 [tool.ruff]

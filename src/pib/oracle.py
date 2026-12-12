@@ -55,7 +55,7 @@ def build(sf: float, stream_dir: Path, n_events: int) -> duckdb.DuckDBPyConnecti
 
 
 def fingerprint_sql(table: str, dialect: str = "ansi") -> str:
-    """Engine-neutral checksum query for a table (works on Trino, DuckDB and Flink SQL)."""
+    """Engine-neutral checksum query for a table (works on DuckDB and Flink SQL)."""
     parts = ["count(*)"]
     for c, t in config.SCHEMAS[table]:
         if t in ("BIGINT", "INT") or t.startswith("DECIMAL"):
