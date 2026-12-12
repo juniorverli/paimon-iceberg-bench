@@ -77,6 +77,9 @@ class Replayer:
         self.thread: threading.Thread | None = None
         self.digests: dict = {}
         self.error: Exception | None = None
+        self.abort = threading.Event()
+        self.delivery_errors = 0
+        self.client_errors: list[str] = []
 
     def plan(self) -> dict[str, int]:
         """Records per topic this replay will produce."""
@@ -95,9 +98,21 @@ class Replayer:
         self.thread = threading.Thread(target=self._run, daemon=True)
         self.thread.start()
 
-    def join(self) -> None:
+    def join(self, timeout: float | None = None, check=None) -> None:
+        """Wait for the replay; `check()` is called every second and may raise (the replay is then aborted)."""
         assert self.thread
-        self.thread.join()
+        deadline = time.time() + timeout if timeout else None
+        while self.thread.is_alive():
+            if check:
+                try:
+                    check()
+                except Exception:
+                    self.abort.set()
+                    raise
+            if deadline and time.time() > deadline:
+                self.abort.set()
+                raise TimeoutError(f"replay did not finish within {timeout:.0f}s")
+            self.thread.join(1.0)
         if self.error:
             raise self.error
 
@@ -117,6 +132,8 @@ class Replayer:
                 "enable.idempotence": True,
                 "compression.type": "lz4",
                 "queue.buffering.max.messages": 1_000_000,
+                "error_cb": self._on_client_error,
+                "on_delivery": self._on_delivery,
             }
         )
         topics = {t: topic(self.run_tag, t) for t in config.STREAMED_TABLES}
@@ -124,6 +141,12 @@ class Replayer:
         produce = p.produce
 
         def send(tp: str, value: bytes, timestamp: int) -> None:
+            if self.abort.is_set():
+                raise RuntimeError("replay aborted")
+            if self.delivery_errors or any("ALL_BROKERS_DOWN" in e for e in self.client_errors):
+                raise RuntimeError(
+                    f"producer cannot deliver: {self.delivery_errors} failed deliveries, {self.client_errors[:3]}"
+                )
             self.digests[tp].update(hashlib.sha256(value).digest())
             produce(tp, value, timestamp=timestamp)
 
@@ -165,8 +188,19 @@ class Replayer:
             ev = {"op": "c" if prev is None else "u", "before": prev, "after": row}
             send(topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts)
             self.markers.append((seq, ts))
-        p.flush(120)
+        left = p.flush(120)
+        if left or self.delivery_errors:
+            raise RuntimeError(
+                f"producer: {left} messages undelivered, {self.delivery_errors} failed deliveries"
+            )
         self.finished_ms = int(time.time() * 1000)
+
+    def _on_delivery(self, err, msg) -> None:
+        if err is not None:
+            self.delivery_errors += 1
+
+    def _on_client_error(self, err) -> None:
+        self.client_errors.append(str(err))
 
 
 def end_offsets(run_tag: str) -> dict[str, int]:

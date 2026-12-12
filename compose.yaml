@@ -36,7 +36,7 @@ x-flink-env: &flink-env
 # Hard memory limit per container (mem_limit). memswap_limit equal to mem_limit means no swap for that container:
 # the host is shared and evicts pages continuously, so the measured services are kept resident, as on a server
 # without swap. `pib up` writes the values to build/stack.env (and can allow swap with --stack-swap); the defaults
-# here are the phase 2 configuration (4.5 GiB in total, Spark excluded: it only runs for maintenance).
+# here are the phase 2 configuration (5 GiB in total, Spark excluded: it only runs for maintenance).
 services:
   rustfs:
     image: docker.io/rustfs/rustfs:1.0.7
@@ -98,8 +98,8 @@ services:
 
   kafka:
     image: docker.io/apache/kafka:4.2.2
-    mem_limit: ${PIB_KAFKA_LIMIT:-512m}
-    memswap_limit: ${PIB_KAFKA_MEMSWAP:-512m}
+    mem_limit: ${PIB_KAFKA_LIMIT:-1024m}
+    memswap_limit: ${PIB_KAFKA_MEMSWAP:-1024m}
     environment:
       KAFKA_NODE_ID: "1"
       KAFKA_PROCESS_ROLES: broker,controller

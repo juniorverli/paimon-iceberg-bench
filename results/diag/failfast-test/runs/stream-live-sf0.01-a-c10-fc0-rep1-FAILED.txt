@@ -1,0 +1,1 @@
+RuntimeError: producer cannot deliver: 0 failed deliveries, ['KafkaError{code=_ALL_BROKERS_DOWN,val=-187,str="1/1 brokers are down"}']

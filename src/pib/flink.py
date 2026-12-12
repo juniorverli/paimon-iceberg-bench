@@ -85,9 +85,12 @@ def streaming_jobs(name_prefix: str = "pib-stream") -> list[dict]:
     return [j for j in jobs() if j["name"].startswith(name_prefix)]
 
 
-def wait_job(job_id: str, states: tuple[str, ...], timeout: float) -> dict:
+def wait_job(job_id: str, states: tuple[str, ...], timeout: float, check=None) -> dict:
+    """Poll until the job reaches one of `states`. `check()` is called every second and may raise to abort."""
     deadline = time.time() + timeout
     while time.time() < deadline:
+        if check:
+            check()
         j = job(job_id)
         if j["state"] in states:
             return j

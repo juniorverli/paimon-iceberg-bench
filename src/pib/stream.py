@@ -177,126 +177,146 @@ def stream_run(
     )
     flink.ensure_cluster()
     res["memory_gate"] = scenarios.memory_gate()
-    res["flink_tm"] = flinkmetrics.tm_memory_config()
-    res["env"]["start"] = env.snapshot()
-    res["input"] = scenarios.input_record(spec.sf, stream_dir)
-    res["catalog_start"] = scenarios.catalog_start(spec)
-    scenarios.clean_run(spec)
-    flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
-    t0 = time.time()
-    _, jobs = flink.run_sql(f"load_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}"))
-    res["initial_load"] = {
-        "wall_s": time.time() - t0,
-        "job_seconds_sum": sum(j["duration"] for j in jobs) / 1000.0,
-    }
-    res["layout_after_load"] = scenarios.layout(spec)
-    log(f"  initial load {res['initial_load']['wall_s']:.0f}s")
+    # fail fast: a container of the stack that stops (e.g. OOM-killed by its own limit) aborts the run at once
+    watch = env.StackWatch().start()
+    try:
+        res["flink_tm"] = flinkmetrics.tm_memory_config()
+        res["env"]["start"] = env.snapshot()
+        res["input"] = scenarios.input_record(spec.sf, stream_dir)
+        res["catalog_start"] = scenarios.catalog_start(spec)
+        scenarios.clean_run(spec)
+        flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
+        t0 = time.time()
+        _, jobs = flink.run_sql(f"load_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}"))
+        res["initial_load"] = {
+            "wall_s": time.time() - t0,
+            "job_seconds_sum": sum(j["duration"] for j in jobs) / 1000.0,
+        }
+        res["layout_after_load"] = scenarios.layout(spec)
+        log(f"  initial load {res['initial_load']['wall_s']:.0f}s")
 
-    kafkaio.create_topics(run_tag)
-    live = mode == "live"
-    rp = kafkaio.Replayer(
-        stream_dir, run_tag, rate if live else None, n_events, marker_every_s=marker_every_s if live else None
-    )
-    plan = rp.plan()
-    res["kafka_records"] = plan
-    if not live:
-        rp.start()
-        rp.join()
-        log(f"  kafka pre-filled ({rp.sent} events)")
-    meter = env.CpuMeter().start()
-    swap0 = env.swap_pages()
-    t_stream = time.time()
-    _, sjobs = flink.run_sql(f"stream_{spec.run_id}", sqlgen.stream_sql(spec, run_tag, plan))
-    jid = next(j["jid"] for j in sjobs if j["name"].startswith("pib-stream"))
-    probe = None
-    if live:
-        flink.wait_job(jid, ("RUNNING",), timeout=120)
-        if spec.variant != "A":
-            probe = measure.Poller(MarkerProbe(spec), probe_every_s, "marker").start()
-        rp.start()
-        rp.join()
-        log(f"  replay done ({rp.sent} events, {len(rp.markers)} markers)")
-    t_replay_end = time.time()
-    final = flink.wait_job(jid, ("FINISHED",), timeout=7200)
-    t_done = time.time()
-    if probe:
-        time.sleep(probe_every_s * 2)  # catch the final commit
-        probe.stop()
-    res["cpu"] = meter.stop()
-    res["swap_during_stream"] = scenarios.swap_delta(swap0, env.swap_pages())
-    res["job"] = flinkmetrics.job_summary(jid)
-    res["checkpoints"] = flinkmetrics.checkpoint_history(jid)
-    res["replay_end_ms"] = int(t_replay_end * 1000)
-    res["throughput"] = {
-        "job_duration_s": final["duration"] / 1000.0,
-        "events": n_events,
-        "events_per_s": n_events / (final["duration"] / 1000.0),
-        "drain_after_replay_s": (t_done - t_replay_end) if live else None,
-    }
-    log(f"  stream job {res['throughput']}")
-    time.sleep(1)
-    # the log query has 1 s granularity: drop events of the initial load that precede the streaming job
-    commits = [c for c in logparse.flink_commit_events(t_stream - 2) if c["t"] >= t_stream]
-    polaris = [p for p in logparse.polaris_commit_events(spec.namespace, t_stream - 2) if p["t"] >= t_stream]
-    paimon_commits = [c for c in commits if c["type"] == "paimon_commit"]
-    res["commits"] = (
-        logparse.pair_paimon_publish(paimon_commits, polaris) if spec.variant == "B" else paimon_commits
-    ) + [c for c in commits if c["type"] != "paimon_commit"]
-    res["polaris"] = [{k: v for k, v in p.items() if not k.startswith("_")} for p in polaris]
-
-    triggers = checkpoint_triggers(res["checkpoints"]["history"])
-    res["snapshots"] = {}
-    for t in config.STREAMED_TABLES:
-        entry: dict = {}
-        if spec.is_paimon:
-            snaps = s3util.paimon_snapshots(f"{config.LAKE_PREFIX}/{spec.namespace}.db/{t}/")
-            entry["paimon"] = paimon_commit_lags(
-                [s for s in snaps if s["timeMillis"] >= t_stream * 1000], triggers
-            )
-            entry["paimon_total"] = len(snaps)
-        if spec.variant != "A":
-            entry["iceberg"] = [
-                s for s in iceberg_snapshot_rows(catalog.load_table(spec.namespace, t), triggers)
-                if s["t_ms"] >= t_stream * 1000
-            ]  # fmt: skip
-        res["snapshots"][t] = entry
-    if live:
-        res["markers"] = rp.markers
+        kafkaio.create_topics(run_tag)
+        live = mode == "live"
+        rp = kafkaio.Replayer(
+            stream_dir,
+            run_tag,
+            rate if live else None,
+            n_events,
+            marker_every_s=marker_every_s if live else None,
+        )
+        plan = rp.plan()
+        res["kafka_records"] = plan
+        if not live:
+            rp.start()
+            rp.join(timeout=1800, check=watch.check)
+            log(f"  kafka pre-filled ({rp.sent} events)")
+        meter = env.CpuMeter().start()
+        swap0 = env.swap_pages()
+        t_stream = time.time()
+        _, sjobs = flink.run_sql(f"stream_{spec.run_id}", sqlgen.stream_sql(spec, run_tag, plan))
+        jid = next(j["jid"] for j in sjobs if j["name"].startswith("pib-stream"))
+        probe = None
+        if live:
+            flink.wait_job(jid, ("RUNNING",), timeout=120, check=watch.check)
+            if spec.variant != "A":
+                probe = measure.Poller(MarkerProbe(spec), probe_every_s, "marker").start()
+            rp.start()
+            rp.join(timeout=n_events / rate + 300, check=watch.check)
+            log(f"  replay done ({rp.sent} events, {len(rp.markers)} markers)")
+        t_replay_end = time.time()
+        final = flink.wait_job(jid, ("FINISHED",), timeout=900 if live else 3600, check=watch.check)
+        t_done = time.time()
         if probe:
-            res["visibility"] = marker_lags(rp.markers, probe.samples)
-            res["visibility"]["probe_errors"] = probe.errors[:20]
-            res["visibility"]["probe_samples"] = [(t, v["seq"]) for t, v in probe.samples if v]
-    # the topics must hold exactly what the replayer sent, in the same order
-    sent = {tp: h.hexdigest() for tp, h in rp.digests.items()}
-    res["kafka_check"] = {"sent": sent, "read": kafkaio.topic_digests(run_tag, plan)}
-    res["kafka_check"]["ok"] = res["kafka_check"]["sent"] == res["kafka_check"]["read"]
-    if not res["kafka_check"]["ok"]:
-        log("  KAFKA CONTENT/ORDER MISMATCH")
-    res["layout_after_stream"] = scenarios.layout(spec)
-    res["layout_after_stream_total"] = scenarios.totals(res["layout_after_stream"])
-    res["layout_by_table_after_stream"] = {
-        t: v for t, v in scenarios.layout_by_table(spec).items() if t in config.STREAMED_TABLES
-    }
-    res["small_data_files"] = {
-        role: s3util.small_data_files(prefix) for role, prefix in config.table_prefixes(spec).items()
-    }
-    res["env"]["end"] = env.snapshot()
-    res["validity"] = validity.judge(res)
-    res["interference"] = not res["validity"]["valid"]
+            time.sleep(probe_every_s * 2)  # catch the final commit
+            probe.stop()
+        res["cpu"] = meter.stop()
+        res["swap_during_stream"] = scenarios.swap_delta(swap0, env.swap_pages())
+        res["job"] = flinkmetrics.job_summary(jid)
+        res["checkpoints"] = flinkmetrics.checkpoint_history(jid)
+        res["replay_end_ms"] = int(t_replay_end * 1000)
+        res["throughput"] = {
+            "job_duration_s": final["duration"] / 1000.0,
+            "events": n_events,
+            "events_per_s": n_events / (final["duration"] / 1000.0),
+            "drain_after_replay_s": (t_done - t_replay_end) if live else None,
+        }
+        log(f"  stream job {res['throughput']}")
+        time.sleep(1)
+        # the log query has 1 s granularity: drop events of the initial load that precede the streaming job
+        commits = [c for c in logparse.flink_commit_events(t_stream - 2) if c["t"] >= t_stream]
+        polaris = [
+            p for p in logparse.polaris_commit_events(spec.namespace, t_stream - 2) if p["t"] >= t_stream
+        ]
+        paimon_commits = [c for c in commits if c["type"] == "paimon_commit"]
+        res["commits"] = (
+            logparse.pair_paimon_publish(paimon_commits, polaris) if spec.variant == "B" else paimon_commits
+        ) + [c for c in commits if c["type"] != "paimon_commit"]
+        res["polaris"] = [{k: v for k, v in p.items() if not k.startswith("_")} for p in polaris]
 
-    exp = scenarios.expected_fingerprints(spec.sf, stream_dir, n_events)
-    log("verify")
-    # Correctness is judged on the writer's own table (Paimon for A and B, Iceberg for C), read by Flink and, for C,
-    # also by DuckDB. B's Iceberg view is checked separately: it only shows compacted data, so with
-    # full-compaction.delta-commits > 1 it may legitimately lag behind the final state.
-    plan = {
-        "A": [("flink-paimon", "paimon")],
-        "B": [("flink-paimon", "paimon")],
-        "C": scenarios.VERIFY_PLAN["C"],
-    }
-    res["verify"] = scenarios.verify(spec, exp, plan[spec.variant])
-    if spec.variant == "B":
-        res["iceberg_view_check"] = scenarios.verify(spec, exp, [("duckdb", None)])
+        triggers = checkpoint_triggers(res["checkpoints"]["history"])
+        res["snapshots"] = {}
+        for t in config.STREAMED_TABLES:
+            entry: dict = {}
+            if spec.is_paimon:
+                snaps = s3util.paimon_snapshots(f"{config.LAKE_PREFIX}/{spec.namespace}.db/{t}/")
+                entry["paimon"] = paimon_commit_lags(
+                    [s for s in snaps if s["timeMillis"] >= t_stream * 1000], triggers
+                )
+                entry["paimon_total"] = len(snaps)
+            if spec.variant != "A":
+                entry["iceberg"] = [
+                    s for s in iceberg_snapshot_rows(catalog.load_table(spec.namespace, t), triggers)
+                    if s["t_ms"] >= t_stream * 1000
+                ]  # fmt: skip
+            res["snapshots"][t] = entry
+        if live:
+            res["markers"] = rp.markers
+            if probe:
+                res["visibility"] = marker_lags(rp.markers, probe.samples)
+                res["visibility"]["probe_errors"] = probe.errors[:20]
+                res["visibility"]["probe_samples"] = [(t, v["seq"]) for t, v in probe.samples if v]
+        # the topics must hold exactly what the replayer sent, in the same order
+        sent = {tp: h.hexdigest() for tp, h in rp.digests.items()}
+        res["kafka_check"] = {"sent": sent, "read": kafkaio.topic_digests(run_tag, plan)}
+        res["kafka_check"]["ok"] = res["kafka_check"]["sent"] == res["kafka_check"]["read"]
+        if not res["kafka_check"]["ok"]:
+            log("  KAFKA CONTENT/ORDER MISMATCH")
+        res["layout_after_stream"] = scenarios.layout(spec)
+        res["layout_after_stream_total"] = scenarios.totals(res["layout_after_stream"])
+        res["layout_by_table_after_stream"] = {
+            t: v for t, v in scenarios.layout_by_table(spec).items() if t in config.STREAMED_TABLES
+        }
+        res["small_data_files"] = {
+            role: s3util.small_data_files(prefix) for role, prefix in config.table_prefixes(spec).items()
+        }
+        res["env"]["end"] = env.snapshot()
+        res["validity"] = validity.judge(res)
+        res["interference"] = not res["validity"]["valid"]
+
+        exp = scenarios.expected_fingerprints(spec.sf, stream_dir, n_events)
+        log("verify")
+        # Correctness is judged on the writer's own table (Paimon for A and B, Iceberg for C), read by Flink and, for C,
+        # also by DuckDB. B's Iceberg view is checked separately: it only shows compacted data, so with
+        # full-compaction.delta-commits > 1 it may legitimately lag behind the final state.
+        plan = {
+            "A": [("flink-paimon", "paimon")],
+            "B": [("flink-paimon", "paimon")],
+            "C": scenarios.VERIFY_PLAN["C"],
+        }
+        res["verify"] = scenarios.verify(spec, exp, plan[spec.variant])
+        if spec.variant == "B":
+            res["iceberg_view_check"] = scenarios.verify(spec, exp, [("duckdb", None)])
+    except Exception as exc:
+        res["stack_watch"] = watch.stop()
+        res["error"] = f"{type(exc).__name__}: {str(exc)[:2000]}"
+        res["env"]["end"] = env.snapshot()
+        if out_dir:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            (out_dir / f"{run_name(mode, spec, rep)}-FAILED.json").write_text(
+                json.dumps(res, indent=1, default=str)
+            )
+        raise
+    res["stack_watch"] = watch.stop()
     if do_maintenance:
         # Stay inside the stack's memory budget: maintenance needs neither Kafka nor, for C (Spark), Flink.
         # A and B maintain with Flink (Paimon procedures), C with Spark (Iceberg procedures).

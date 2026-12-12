@@ -8,6 +8,7 @@ import os
 import platform
 import shutil
 import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -201,6 +202,80 @@ def stack_memory() -> dict[str, dict]:
             out[name] = vals
         except (OSError, StopIteration, ValueError):
             out[name] = {}
+    return out
+
+
+class StackDown(RuntimeError):
+    """A container of the stack exited or was OOM-killed while a run was in progress."""
+
+
+class StackWatch:
+    """Background check, every `every_s`, that every container of the stack that was running at start still runs.
+
+    Records each container that stops (time, exit code, OOM-killed flag) and the cgroup oom_kill counters. `check()`
+    raises StackDown once something stopped, so waits in the run abort at once instead of hanging.
+    """
+
+    def __init__(self, every_s: float = 5.0):
+        self.every_s = every_s
+        self.expected = [
+            n for n in _run(config.CONTAINER_CLI, "ps", "--format", "{{.Names}}").split()
+            if n.startswith(f"{config.COMPOSE_PROJECT}-")
+        ]  # fmt: skip
+        self.events: list[dict] = []
+        self._stop = threading.Event()
+        self._thread = threading.Thread(target=self._loop, daemon=True)
+        self.oom0 = oom_kills()
+
+    def start(self) -> StackWatch:
+        self._thread.start()
+        return self
+
+    def _loop(self) -> None:
+        while not self._stop.wait(self.every_s):
+            self._poll()
+
+    def _poll(self) -> None:
+        running = set(_run(config.CONTAINER_CLI, "ps", "--format", "{{.Names}}").split())
+        for name in self.expected:
+            if name not in running and not any(e["container"] == name for e in self.events):
+                st = _run(
+                    config.CONTAINER_CLI, "inspect", "--format",
+                    "{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}", name,
+                ).split()  # fmt: skip
+                self.events.append({
+                    "container": name, "t": time.strftime("%H:%M:%S"),
+                    "status": st[0] if st else None, "exit_code": st[1] if len(st) > 1 else None,
+                    "oom_killed": st[2] if len(st) > 2 else None,
+                })  # fmt: skip
+
+    def check(self) -> None:
+        if self.events:
+            raise StackDown(f"stack container stopped during the run: {self.events}")
+
+    def stop(self) -> dict:
+        self._stop.set()
+        self._poll()  # one last look, so an abort that beat the next poll still records what stopped
+        oom1 = oom_kills()
+        return {
+            "stopped": self.events,
+            "oom_kills": {
+                n: oom1.get(n, 0) - self.oom0.get(n, 0)
+                for n in self.oom0
+                if oom1.get(n, 0) - self.oom0.get(n, 0)
+            },
+        }
+
+
+def oom_kills() -> dict[str, int]:
+    """oom_kill counter (memory.events) of each running container of the stack."""
+    out = {}
+    for ln in _run(config.CONTAINER_CLI, "ps", "--format", "{{.Pid}} {{.Names}}").splitlines():
+        pid, _, name = ln.partition(" ")
+        if name.startswith(f"{config.COMPOSE_PROJECT}-") and pid.isdigit():
+            st = _cgroup_stat(int(pid), "memory.events")
+            if st is not None:
+                out[name] = int(st.get("oom_kill", 0))
     return out
 
 

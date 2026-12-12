@@ -204,7 +204,7 @@ def verify(spec: RunSpec, exp: dict, plan: list[tuple[str, str | None]] | None =
                 gate = env.wait_for_memory(DUCK_VERIFY_NEED_MB)
                 t0 = time.perf_counter()
                 with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
-                    rows, secs = pool.submit(readers.duck_fingerprints, spec, sqls).result()
+                    rows, secs = pool.submit(readers.duck_fingerprints, spec, sqls).result(timeout=1800)
                 got = {t: readers.normalize(rows[t]) for t in config.TABLES}
                 read_s = {t: round(v, 2) for t, v in secs.items()}
                 read_s["wall_with_startup"] = round(time.perf_counter() - t0, 2)
@@ -260,6 +260,8 @@ def bulk_run(
     flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
     res["ddl_wall_s"] = time.time() - t0
     meter = env.CpuMeter().start()
+    # evidence only: a stopped container makes the Flink job fail or time out
+    watch = env.StackWatch().start()
     heap = heap_poller()
     swap0 = env.swap_pages()
     t_start = time.time()
@@ -272,6 +274,7 @@ def bulk_run(
         res.update(
             error=f"{type(exc).__name__}: {str(exc)[-4000:]}",
             failed_after_s=time.time() - t_start,
+            stack_watch=watch.stop(),
             tm_heap=heap_summary(heap),
             swap_during_insert=swap_delta(swap0, env.swap_pages()),
             env_end=env.snapshot(),
@@ -287,6 +290,7 @@ def bulk_run(
     heap.stop()
     t_end = time.time()
     res["cpu"] = meter.stop()
+    res["stack_watch"] = watch.stop()
     res["swap_during_insert"] = swap_delta(swap0, env.swap_pages())
     res["insert_wall_s"] = t_end - t_start
     per_table = {}
