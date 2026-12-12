@@ -69,7 +69,11 @@ def up(services: list[str] | None = None, build: bool = True) -> None:
 
 
 def down(volumes: bool = False) -> None:
-    compose("down", *(["-v"] if volumes else []), "--remove-orphans")
+    # with rootless Podman the first `down` sometimes fails while containers are still stopping; retry once
+    args = ("down", *(["-v"] if volumes else []), "--remove-orphans")
+    if compose(*args, check=False).returncode != 0:
+        time.sleep(5)
+        compose(*args)
 
 
 def running_containers() -> list[str]:

@@ -233,8 +233,9 @@ def stream_run(
     }
     log(f"  stream job {res['throughput']}")
     time.sleep(1)
-    commits = logparse.flink_commit_events(t_stream - 2)
-    polaris = logparse.polaris_commit_events(spec.namespace, t_stream - 2)
+    # the log query has 1 s granularity: drop events of the initial load that precede the streaming job
+    commits = [c for c in logparse.flink_commit_events(t_stream - 2) if c["t"] >= t_stream]
+    polaris = [p for p in logparse.polaris_commit_events(spec.namespace, t_stream - 2) if p["t"] >= t_stream]
     paimon_commits = [c for c in commits if c["type"] == "paimon_commit"]
     res["commits"] = (
         logparse.pair_paimon_publish(paimon_commits, polaris) if spec.variant == "B" else paimon_commits
@@ -263,6 +264,12 @@ def stream_run(
             res["visibility"] = marker_lags(rp.markers, probe.samples)
             res["visibility"]["probe_errors"] = probe.errors[:20]
             res["visibility"]["probe_samples"] = [(t, v["seq"]) for t, v in probe.samples if v]
+    # the topics must hold exactly what the replayer sent, in the same order
+    sent = {tp: h.hexdigest() for tp, h in rp.digests.items()}
+    res["kafka_check"] = {"sent": sent, "read": kafkaio.topic_digests(run_tag, plan)}
+    res["kafka_check"]["ok"] = res["kafka_check"]["sent"] == res["kafka_check"]["read"]
+    if not res["kafka_check"]["ok"]:
+        log("  KAFKA CONTENT/ORDER MISMATCH")
     res["layout_after_stream"] = scenarios.layout(spec)
     res["layout_after_stream_total"] = scenarios.totals(res["layout_after_stream"])
     res["layout_by_table_after_stream"] = {

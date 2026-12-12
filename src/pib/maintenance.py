@@ -1,5 +1,8 @@
 """Keeping each variant healthy: Paimon compaction and snapshot expiry (Flink), Iceberg rewrite/expire (Spark).
 
+Orphan-file removal is not run for any variant: Iceberg's procedure refuses intervals under 24 hours, and a run
+that finished cleanly leaves no orphan files.
+
 Times are the engine's own job durations. For Paimon the Flink REST job duration; for Iceberg the
 'Time taken' that spark-sql prints per statement (the Spark JVM start-up is not included in either).
 """
@@ -25,6 +28,7 @@ def spark_sql(statements: list[str], name: str) -> tuple[str, list[float]]:
     conf = {
         "spark.sql.extensions": "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions",
         "spark.sql.catalog.pib": "org.apache.iceberg.spark.SparkCatalog",
+        "spark.sql.defaultCatalog": "pib",
         "spark.sql.catalog.pib.type": "rest",
         "spark.sql.catalog.pib.uri": config.NET_POLARIS,
         "spark.sql.catalog.pib.warehouse": config.POLARIS_CATALOG,
@@ -36,7 +40,7 @@ def spark_sql(statements: list[str], name: str) -> tuple[str, list[float]]:
         "spark.sql.catalog.pib.s3.access-key-id": config.S3_ACCESS_KEY,
         "spark.sql.catalog.pib.s3.secret-access-key": config.S3_SECRET_KEY,
         "spark.sql.catalog.pib.client.region": "us-east-1",
-        "spark.driver.memory": "1500m",
+        "spark.driver.memory": "1200m",
         "spark.sql.shuffle.partitions": "4",
         "spark.ui.enabled": "false",
     }
@@ -48,7 +52,12 @@ def spark_sql(statements: list[str], name: str) -> tuple[str, list[float]]:
     r = stack.compose(*args, capture=True, check=False, timeout=3600)
     out = r.stdout + r.stderr
     if r.returncode != 0:
-        raise RuntimeError(f"spark-sql failed: {out[-2500:]}")
+        causes = [
+            ln
+            for ln in out.splitlines()
+            if re.search(r"(Exception|Error)\b", ln) and not ln.startswith(("\t", " "))
+        ]
+        raise RuntimeError(f"spark-sql failed: {' | '.join(causes[:6])[:2000]}")
     return out, [float(x) for x in re.findall(r"Time taken: ([\d.]+) seconds", out)]
 
 
@@ -62,32 +71,22 @@ def run(spec: RunSpec) -> dict:
             _flink_proc(spec, "expire_snapshots", t, "retain_max => 1, retain_min => 1")
             for t in config.STREAMED_TABLES
         )
-        older = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
-        out["remove_orphan_files_s"] = sum(
-            _flink_proc(spec, "remove_orphan_files", t, f"older_than => '{older}'")
-            for t in config.STREAMED_TABLES
-        )
         return out
     stmts = []
     for t in config.STREAMED_TABLES:
         stmts.append(
-            f"CALL pib.system.rewrite_data_files(table => '{ns}.{t}', options => map('rewrite-all', 'true'));"
+            f"CALL pib.system.rewrite_data_files(table => 'pib.{ns}.{t}', options => map('rewrite-all', 'true'));"
         )
     now = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime())
     for t in config.STREAMED_TABLES:
         stmts.append(
-            f"CALL pib.system.expire_snapshots(table => '{ns}.{t}', older_than => TIMESTAMP '{now}', retain_last => 1);"
-        )
-    for t in config.STREAMED_TABLES:
-        stmts.append(
-            f"CALL pib.system.remove_orphan_files(table => '{ns}.{t}', older_than => TIMESTAMP '{now}');"
+            f"CALL pib.system.expire_snapshots(table => 'pib.{ns}.{t}', older_than => TIMESTAMP '{now}', retain_last => 1);"
         )
     log, times = spark_sql(stmts, spec.run_id)
     n = len(config.STREAMED_TABLES)
-    if len(times) >= 3 * n:
+    if len(times) >= 2 * n:
         out["rewrite_data_files_s"] = {t: times[i] for i, t in enumerate(config.STREAMED_TABLES)}
         out["expire_snapshots_s"] = sum(times[n : 2 * n])
-        out["remove_orphan_files_s"] = sum(times[2 * n : 3 * n])
     else:
         out["raw_times"] = times
         out["spark_output_tail"] = log[-1500:]

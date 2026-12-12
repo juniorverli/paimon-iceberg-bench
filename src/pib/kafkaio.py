@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import threading
 import time
@@ -74,6 +75,7 @@ class Replayer:
         self.started_ms = 0
         self.finished_ms = 0
         self.thread: threading.Thread | None = None
+        self.digests: dict = {}
         self.error: Exception | None = None
 
     def plan(self) -> dict[str, int]:
@@ -110,11 +112,21 @@ class Replayer:
             {
                 "bootstrap.servers": config.KAFKA_BOOTSTRAP,
                 "linger.ms": 5,
+                # keeps per-partition order and avoids duplicates when a batch is retried (a host that pages can
+                # make produce requests time out); without it a retried batch can land after a later one
+                "enable.idempotence": True,
                 "compression.type": "lz4",
                 "queue.buffering.max.messages": 1_000_000,
             }
         )
         topics = {t: topic(self.run_tag, t) for t in config.STREAMED_TABLES}
+        self.digests = {t: hashlib.sha256() for t in topics.values()}
+        produce = p.produce
+
+        def send(tp: str, value: bytes, timestamp: int) -> None:
+            self.digests[tp].update(hashlib.sha256(value).digest())
+            produce(tp, value, timestamp=timestamp)
+
         t0 = time.monotonic()
         self.started_ms = int(time.time() * 1000)
         seq, prev = 0, None
@@ -132,14 +144,12 @@ class Replayer:
                         ts = int(time.time() * 1000)
                         row = marker_row(seq)
                         ev = {"op": "c" if prev is None else "u", "before": prev, "after": row}
-                        p.produce(
-                            topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts
-                        )
+                        send(topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts)
                         self.markers.append((seq, ts))
                         prev = row
                 ev = json.loads(line)
                 table = ev.pop("table")
-                p.produce(
+                send(
                     topics[table],
                     json.dumps(ev, separators=(",", ":")).encode(),
                     timestamp=int(time.time() * 1000),
@@ -153,7 +163,7 @@ class Replayer:
             ts = int(time.time() * 1000)
             row = marker_row(seq)
             ev = {"op": "c" if prev is None else "u", "before": prev, "after": row}
-            p.produce(topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts)
+            send(topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts)
             self.markers.append((seq, ts))
         p.flush(120)
         self.finished_ms = int(time.time() * 1000)
@@ -168,4 +178,24 @@ def end_offsets(run_tag: str) -> dict[str, int]:
         lo, hi = c.get_watermark_offsets(TopicPartition(topic(run_tag, t), 0), timeout=10)
         out[t] = hi - lo
     c.close()
+    return out
+
+
+def topic_digests(run_tag: str, expected: dict[str, int], timeout_s: float = 120) -> dict[str, str]:
+    """Read each topic of a replay from the start and hash its values in offset order (same scheme as Replayer)."""
+    out = {}
+    for t in config.STREAMED_TABLES:
+        tp = topic(run_tag, t)
+        c = Consumer({"bootstrap.servers": config.KAFKA_BOOTSTRAP, "group.id": f"pib-check-{run_tag}",
+                      "enable.auto.commit": False, "auto.offset.reset": "earliest"})  # fmt: skip
+        c.assign([TopicPartition(tp, 0, 0)])
+        h, n, deadline = hashlib.sha256(), 0, time.time() + timeout_s
+        while n < expected[t] and time.time() < deadline:
+            for m in c.consume(10_000, 1.0):
+                if m.error():
+                    continue
+                h.update(hashlib.sha256(m.value()).digest())
+                n += 1
+        c.close()
+        out[tp] = h.hexdigest() if n == expected[t] else f"incomplete:{n}"
     return out
