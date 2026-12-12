@@ -44,17 +44,16 @@ def memory_gate() -> dict:
     need = configured TM process size - current TM container memory + MEM_MARGIN_MB.
     """
     restarted = None
-    ok, state = env.host_ok(0)
     jvms = [f"{config.COMPOSE_PROJECT}-flink-jobmanager-1", f"{config.COMPOSE_PROJECT}-flink-taskmanager-1"]
     held = {c: round(env.container_swap_mb(c)) for c in jvms}
-    if state["swap_free_mb"] < env.SWAP_FREE_MIN_MB and sum(held.values()) > 300:
+    if sum(held.values()) > 300:
         # Idle Flink JVMs of this project get paged out while other work runs on the host; a run that starts on
         # them pays swap-ins inside its measured window. Restart them; the untimed initial load warms them up.
-        log(f"restarting Flink JVMs holding {held} MB swap (swap free {state['swap_free_mb']} MB)")
+        log(f"restarting Flink JVMs holding {held} MB swap")
         subprocess.run([config.CONTAINER_CLI, "restart", *jvms], capture_output=True)
         time.sleep(5)
         flink.ensure_cluster()
-        restarted = {"swap_held_mb": held, "swap_free_mb_before": state["swap_free_mb"]}
+        restarted = {"swap_held_mb": held}
     cfg = flinkmetrics.tm_memory_config()
     configured = sum(c.get("totalProcessMemory", 0) for c in cfg) / 2**20
     current = env.container_mem_mb(f"{config.COMPOSE_PROJECT}-flink-taskmanager-1") or 0.0

@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from . import config, datagen
+from . import config, datagen, env
 from .config import RunSpec
 
 RUNS = config.RESULTS_DIR / "runs"
@@ -100,6 +100,8 @@ def cmd_bulk(a) -> None:
                         res = scenarios.bulk_run(
                             _spec(v, sf, pk=a.pk), rep, runs, verify_result=not a.no_verify, tables=a.tables
                         )
+                    except env.HostNotReady:
+                        raise
                     except Exception as exc:  # noqa: BLE001
                         print("FAILED", v, sf, rep, "attempt", _attempt, str(exc)[:500], file=sys.stderr)
                         if a.no_retry:
@@ -168,6 +170,8 @@ def cmd_stream(a) -> None:
                     invalidate(out, res, attempts[(v, fc, ck)])
                     if attempts[(v, fc, ck)] < 3:
                         pending.append((v, fc, ck))
+            except env.HostNotReady:
+                raise
             except Exception as exc:  # noqa: BLE001
                 runs.mkdir(parents=True, exist_ok=True)
                 (runs / f"{out.stem}-FAILED.txt").write_text(f"{type(exc).__name__}: {exc}\n")
@@ -253,7 +257,11 @@ def main(argv: list[str] | None = None) -> int:
         fn=cmd_report
     )
     a = ap.parse_args(argv)
-    a.fn(a)
+    try:
+        a.fn(a)
+    except env.HostNotReady as exc:
+        print(f"STOPPED: {exc}", file=sys.stderr, flush=True)
+        return 3
     return 0
 
 

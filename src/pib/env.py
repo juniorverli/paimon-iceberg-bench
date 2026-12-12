@@ -179,7 +179,11 @@ def container_swap_mb(name: str) -> float:
 
 # Pre-run gate: a timed run starts only when the host is not paging.
 PSI_SOME_AVG60_MAX = 5.0  # percent, /proc/pressure/memory "some avg60"
-SWAP_FREE_MIN_MB = 1024
+PAGING_MAX_PER_S = (
+    25.0  # pswpin + pswpout pages/s (about 100 KB/s): before a run, and averaged over its window
+)
+PAGING_WINDOW_S = 30.0
+GATE_MAX_WAIT_S = 1200.0
 DISK_FREE_MIN_GB = 20.0  # free space on the filesystem that holds the container storage and data/
 
 
@@ -190,43 +194,59 @@ def psi_avg60(resource: str = "memory", kind: str = "some") -> float:
     return 0.0
 
 
-def host_ok(need_mb: int) -> tuple[bool, dict]:
+class HostNotReady(RuntimeError):
+    """The pre-run gate gave up; the command stops instead of holding the stack up."""
+
+
+def paging_rate(window_s: float) -> dict:
+    """Pages swapped in and out per second over `window_s` (/proc/vmstat pswpin, pswpout)."""
+    a = swap_pages()
+    time.sleep(window_s)
+    b = swap_pages()
+    return {k: round((b.get(k, 0) - a.get(k, 0)) / window_s, 1) for k in ("pswpin", "pswpout")}
+
+
+def host_ok(need_mb: int, window_s: float = PAGING_WINDOW_S) -> tuple[bool, dict]:
+    """Room for the run, no memory stalls, no paging, enough disk. Takes `window_s` (paging is a rate).
+
+    Swap occupancy is recorded as context only: on this host swap stays full of stale pages for hours while
+    nothing is paged, so occupancy says nothing about whether a run would be disturbed. The paging rate does.
+    """
+    rate = paging_rate(window_s)
     m = meminfo_mb()
     state = {
         "available_mb": m.get("MemAvailable", 0),
-        "swap_free_mb": m.get("SwapFree", 0),
         "psi_memory_some_avg60": psi_avg60(),
+        "paging_per_s": rate,
         "disk_free_gb": round(shutil.disk_usage(str(config.ROOT)).free / 1e9, 1),
+        "swap_free_mb": m.get("SwapFree", 0),  # context only
         "need_mb": need_mb,
     }
     ok = (
         state["available_mb"] >= need_mb
         and state["psi_memory_some_avg60"] < PSI_SOME_AVG60_MAX
-        and state["swap_free_mb"] >= SWAP_FREE_MIN_MB
+        and rate["pswpin"] + rate["pswpout"] <= PAGING_MAX_PER_S
         and state["disk_free_gb"] >= DISK_FREE_MIN_GB
     )
     return ok, state
 
 
-def wait_for_memory(need_mb: int, timeout_s: float = 7200, poll_s: float = 30, settle: int = 2) -> dict:
-    """Block until the host has `need_mb` available, memory pressure is low and swap is not nearly full.
+def wait_for_memory(need_mb: int, max_wait_s: float = GATE_MAX_WAIT_S) -> dict:
+    """Block until host_ok holds for one paging window; raise HostNotReady after max_wait_s.
 
-    The host is shared with other work outside this benchmark's control. A run waits (the condition has to hold
-    for `settle` consecutive polls) instead of being measured on a paging machine. The record of the wait is
-    stored with the run. Raises TimeoutError after timeout_s.
+    The host is shared with other work outside this benchmark's control. A run waits instead of being measured
+    on a paging machine, and gives up visibly instead of waiting for hours. The record is stored with the run.
     """
     t0 = time.time()
-    _, first = host_ok(need_mb)
-    good = 0
+    first = None
     while True:
         ok, state = host_ok(need_mb)
-        good = good + 1 if ok else 0
-        if good >= settle or (ok and time.time() - t0 < 1 and state["psi_memory_some_avg60"] < 1.0):
+        first = first or state
+        if ok:
             return {**state, "at_first_check": first, "waited_s": round(time.time() - t0, 1)}
-        if time.time() - t0 > timeout_s:
-            raise TimeoutError(f"host not ready after {timeout_s:.0f}s: {state}")
+        if time.time() - t0 > max_wait_s:
+            raise HostNotReady(f"host gate: not ready after {max_wait_s / 60:.0f} min, giving up: {state}")
         print(f"[{time.strftime('%H:%M:%S')}] [host] waiting: {state}", flush=True)
-        time.sleep(poll_s)
 
 
 def snapshot() -> dict:
@@ -321,6 +341,7 @@ class CpuMeter:
         self.host0 = _host_busy_usec()
         self.pib0 = [_cgroup_cpu_usec(p) for p in self.pids]
         self.psi0 = psi_totals()
+        self.swap0 = swap_pages()
         return self
 
     def stop(self, threshold_cores: float = 3.0) -> dict:
@@ -343,7 +364,11 @@ class CpuMeter:
         psi1 = psi_totals()
         # share of the window in which tasks stalled on memory / io (Linux PSI); 'full' = all non-idle tasks
         res["psi"] = {k: round((psi1[k] - self.psi0.get(k, 0.0)) / wall, 4) for k in psi1}
+        swap1 = swap_pages()
+        res["paging_per_s"] = {k: round((swap1.get(k, 0) - self.swap0.get(k, 0)) / wall, 1) for k in swap1}
         res["busy"] = (
-            res["foreign_cores"] > threshold_cores or res["psi"].get("memory_some", 0.0) > PSI_MEM_SOME_LIMIT
+            res["foreign_cores"] > threshold_cores
+            or res["psi"].get("memory_some", 0.0) > PSI_MEM_SOME_LIMIT
+            or sum(res["paging_per_s"].values()) > PAGING_MAX_PER_S
         )
         return res
