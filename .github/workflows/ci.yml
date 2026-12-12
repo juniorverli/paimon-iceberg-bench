@@ -25,9 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      PIB_RESULTS_DIR: ${{ runner.temp }}/results
       FLINK_TM_MEM: 3072m
     steps:
+      - run: echo "PIB_RESULTS_DIR=$RUNNER_TEMP/results" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
         with:
