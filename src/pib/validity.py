@@ -20,16 +20,27 @@ from __future__ import annotations
 
 from . import env
 
-RULE_VERSION = "2026-12-12 frozen"
+RULE_VERSION = "2026-12-12 frozen (thresholds set 15:05)"
 
 FOREIGN_CORES_MAX = 3.0
 FOREIGN_CONTAINER_CPU_PCT_MAX = 15.0
 STACK_PAGING_MAX_PER_S = 25.0
 STACK_MEMORY_SOME_MAX = 0.05
-STACK_CPU_SOME_MAX = None  # set from the baseline
-STACK_IO_SOME_MAX = None  # set from the baseline
+# About 3 to 4 times the highest per-container value of the baseline, rounded: a run in which a measured container
+# spent more than 2 % of the window waiting for CPU, or more than 5 % waiting for IO, was slowed by contention.
+STACK_CPU_SOME_MAX = 0.02
+STACK_IO_SOME_MAX = 0.05
 
-BASELINE = None  # filled in with the baseline measurements the thresholds come from
+# Baseline the thresholds come from: SF0.1, 500 events/s for 120 s, A and C, started 14:47 on 2026-12-12 after
+# 30 s with foreign CPU 0.54 cores and host memory stall 0.2 %. During the windows foreign CPU was 2.30 (A) and
+# 1.56 (C) cores: the host never stayed fully quiet. Highest per-container shares over both runs (container):
+BASELINE = {
+    "runs": "results/diag/baseline-psi/runs/",
+    "stack_cpu_some_max": 0.0054,  # Kafka
+    "stack_io_some_max": 0.0175,  # Kafka
+    "stack_memory_some_max": 0.0008,  # Kafka
+    "stack_paging_per_s": 0.0,
+}
 
 
 def _max_share(stack_psi: dict, key: str) -> float:
