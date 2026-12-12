@@ -209,8 +209,10 @@ def paging_rate(window_s: float) -> dict:
 def host_ok(need_mb: int, window_s: float = PAGING_WINDOW_S) -> tuple[bool, dict]:
     """Room for the run, no memory stalls, no paging, enough disk. Takes `window_s` (paging is a rate).
 
-    Swap occupancy is recorded as context only: on this host swap stays full of stale pages for hours while
-    nothing is paged, so occupancy says nothing about whether a run would be disturbed. The paging rate does.
+    Gated on swap-out (the kernel evicting pages because memory is short). Swap occupancy and swap-in are
+    recorded as context only: on this host swap stays full of stale pages for hours, and other processes touching
+    their old pages keep host swap-in at 50 to 1000 pages/s even when nothing is being evicted. Whether the
+    measured stack itself paged during a run is checked per container afterwards (CpuMeter).
     """
     rate = paging_rate(window_s)
     m = meminfo_mb()
@@ -225,7 +227,7 @@ def host_ok(need_mb: int, window_s: float = PAGING_WINDOW_S) -> tuple[bool, dict
     ok = (
         state["available_mb"] >= need_mb
         and state["psi_memory_some_avg60"] < PSI_SOME_AVG60_MAX
-        and rate["pswpin"] + rate["pswpout"] <= PAGING_MAX_PER_S
+        and rate["pswpout"] <= PAGING_MAX_PER_S
         and state["disk_free_gb"] >= DISK_FREE_MIN_GB
     )
     return ok, state
@@ -282,18 +284,37 @@ def full() -> dict:
 PSI_MEM_SOME_LIMIT = 0.05
 
 
-def _cgroup_cpu_usec(pid: int) -> float | None:
-    """CPU time (microseconds) consumed so far by the cgroup that holds `pid` (cgroup v2)."""
+def _cgroup_stat(pid: int, name: str) -> dict[str, float] | None:
+    """A flat-keyed stat file (cpu.stat, memory.stat) of the cgroup v2 that holds `pid`."""
     try:
         rel = next(
             ln.split("::", 1)[1]
             for ln in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
             if ln.startswith("0::")
         )
-        stat = Path(f"/sys/fs/cgroup{rel}/cpu.stat").read_text()
-        return float(next(ln.split()[1] for ln in stat.splitlines() if ln.startswith("usage_usec")))
+        text = Path(f"/sys/fs/cgroup{rel}/{name}").read_text()
     except (OSError, StopIteration):
         return None
+    out = {}
+    for ln in text.splitlines():
+        k, _, v = ln.partition(" ")
+        try:
+            out[k] = float(v)
+        except ValueError:
+            continue
+    return out
+
+
+def _cgroup_cpu_usec(pid: int) -> float | None:
+    """CPU time (microseconds) consumed so far by the cgroup that holds `pid` (cgroup v2)."""
+    st = _cgroup_stat(pid, "cpu.stat")
+    return st.get("usage_usec") if st else None
+
+
+def _cgroup_paging(pid: int) -> tuple[float, float] | None:
+    """Pages swapped in and out so far by the cgroup that holds `pid` (memory.stat pswpin, pswpout)."""
+    st = _cgroup_stat(pid, "memory.stat")
+    return (st.get("pswpin", 0.0), st.get("pswpout", 0.0)) if st else None
 
 
 def _host_busy_usec() -> float:
@@ -342,6 +363,7 @@ class CpuMeter:
         self.pib0 = [_cgroup_cpu_usec(p) for p in self.pids]
         self.psi0 = psi_totals()
         self.swap0 = swap_pages()
+        self.pg0 = [_cgroup_paging(p) for p in self.pids]
         return self
 
     def stop(self, threshold_cores: float = 3.0) -> dict:
@@ -366,9 +388,17 @@ class CpuMeter:
         res["psi"] = {k: round((psi1[k] - self.psi0.get(k, 0.0)) / wall, 4) for k in psi1}
         swap1 = swap_pages()
         res["paging_per_s"] = {k: round((swap1.get(k, 0) - self.swap0.get(k, 0)) / wall, 1) for k in swap1}
+        pg1 = [_cgroup_paging(p) for p in self.pids]
+        stack_pages = sum(
+            (b[0] - a[0]) + (b[1] - a[1])
+            for a, b in zip(self.pg0, pg1, strict=True)
+            if a is not None and b is not None
+        )
+        # the stack's own containers paging in or out during the window: the measured system itself was disturbed
+        res["stack_paging_per_s"] = round(stack_pages / wall, 1)
         res["busy"] = (
             res["foreign_cores"] > threshold_cores
             or res["psi"].get("memory_some", 0.0) > PSI_MEM_SOME_LIMIT
-            or sum(res["paging_per_s"].values()) > PAGING_MAX_PER_S
+            or res["stack_paging_per_s"] > PAGING_MAX_PER_S
         )
         return res

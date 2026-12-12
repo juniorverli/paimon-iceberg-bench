@@ -16,14 +16,14 @@ def _host(monkeypatch, *, avail=6000, swap_free=50, psi=1.0, pages=(0, 0), disk_
     monkeypatch.setattr(env.shutil, "disk_usage", lambda p: Usage)
 
 
-def test_full_swap_without_paging_passes(monkeypatch):
-    _host(monkeypatch, swap_free=50, pages=(0, 30))  # 1 page/s over 30 s
+def test_full_swap_without_eviction_passes(monkeypatch):
+    _host(monkeypatch, swap_free=50, pages=(3000, 30))  # swap-in of stale pages is context only
     ok, state = env.host_ok(3000, window_s=30)
     assert ok and state["swap_free_mb"] == 50
 
 
-def test_paging_blocks(monkeypatch):
-    _host(monkeypatch, pages=(900, 0))  # 30 pages/s in
+def test_eviction_blocks(monkeypatch):
+    _host(monkeypatch, pages=(0, 900))  # 30 pages/s out
     assert not env.host_ok(3000, window_s=30)[0]
 
 
