@@ -177,6 +177,33 @@ def container_swap_mb(name: str) -> float:
     return total_kb / 1024
 
 
+def pin_stack_memory() -> dict[str, bool]:
+    """Set memory.swap.max = 0 on every container of this stack (its scope and inner cgroup, cgroup v2).
+
+    The host is shared and evicts pages continuously while other work runs; without this, the measured JVMs are
+    paged out and back in during runs. With it, the stack's memory stays resident, as on a server without swap.
+    Must be re-applied after a container restart (the scope is recreated). Returns {container: applied}.
+    """
+    out = {}
+    for ln in _run(config.CONTAINER_CLI, "ps", "--format", "{{.Pid}} {{.Names}}").splitlines():
+        pid, _, name = ln.partition(" ")
+        if not name.startswith(f"{config.COMPOSE_PROJECT}-"):
+            continue
+        try:
+            rel = next(
+                x.split("::", 1)[1]
+                for x in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
+                if x.startswith("0::")
+            )
+            cg = Path(f"/sys/fs/cgroup{rel}")
+            for d in (cg.parent, cg):
+                (d / "memory.swap.max").write_text("0")
+            out[name] = (cg / "memory.swap.max").read_text().strip() == "0"
+        except (OSError, StopIteration):
+            out[name] = False
+    return out
+
+
 # Pre-run gate: a timed run starts only when the host is not paging.
 PSI_SOME_AVG60_MAX = 5.0  # percent, /proc/pressure/memory "some avg60"
 PAGING_MAX_PER_S = (

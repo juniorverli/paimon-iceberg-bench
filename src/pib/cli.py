@@ -27,6 +27,7 @@ def cmd_up(a) -> None:
     up.ensure(
         None if a.kafka else ["rustfs", "rustfs-init", "polaris", "flink-jobmanager", "flink-taskmanager"]
     )
+    print("swap disabled for the stack's containers:", env.pin_stack_memory())
     print("stack ready")
 
 
