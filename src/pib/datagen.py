@@ -26,7 +26,8 @@ def sf_dir(sf: float) -> Path:
 def generate_tpch(sf: float, force: bool = False) -> Path:
     """Generate TPC-H at scale factor `sf` into parquet (oracle/DuckDB) and pipe-CSV (Flink bulk load)."""
     out = sf_dir(sf)
-    if (out / "DONE").exists() and not force:
+    complete = all((out / "csv" / f"{t}.csv").exists() for t in config.TABLES)
+    if (out / "DONE").exists() and complete and not force:
         return out
     (out / "csv").mkdir(parents=True, exist_ok=True)
     (out / "parquet").mkdir(parents=True, exist_ok=True)
