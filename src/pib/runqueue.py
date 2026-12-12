@@ -244,7 +244,8 @@ class Runner:
             limits = {k: int(v[:-1]) for k, v in want.items() if k.endswith("_LIMIT") and "SPARK" not in k}
             while True:
                 try:
-                    env.wait_for_memory(sum(limits.values()) + 500)
+                    # the running stack's memory is freed when it is recreated
+                    env.wait_for_memory(max(0, sum(limits.values()) + 500 - env.stack_mem_in_use_mb()))
                     break
                 except env.HostNotReady as exc:
                     if self.out_of_time():

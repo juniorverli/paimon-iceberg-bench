@@ -1,21 +1,5 @@
-INVALID: SF0.1 input lacked part.csv and partsupp.csv (dataset generated before those tables were added; DONE stamp did not check table files). Fixed in datagen and regenerated; orders/lineitem byte-identical.
-RuntimeError: flink sql 'load_c-c10' failed (6s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf0_1.part']
-v.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
-
-Flink SQL> CREATE TEMPORARY TABLE src_nation (
->   `n_nationkey` BIGINT,
->   `n_name` STRING,
->   `n_regionkey` BIGINT,
->   `n_comment` STRING
-> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/nation.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
-
-Flink SQL> CREATE TEMPORARY TABLE src_supplier (
->   `s_suppkey` BIGINT,
->   `s_name` STRING,
->   `s_address` STRING,
->   `s_nationkey` BIGINT,
->   `s_phone` STRING,
->   `s_acctbal` DECIMAL(15,2),
+RuntimeError: flink sql 'load_c-c10' failed (41s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf0_1.lineitem']
+AL(15,2),
 >   `s_comment` STRING
 > ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/supplier.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
 
@@ -61,8 +45,25 @@ Flink SQL> CREATE TEMPORARY TABLE src_lineitem (
 >   `l_comment` STRING
 > ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/lineitem.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
 
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
 Flink SQL> [31;1m[ERROR] Could not execute SQL statement. Reason:
-java.io.FileNotFoundException: File /data/sf0_1/csv/part.csv does not exist or the user running Flink ('flink') has insufficient permissions to access it.[0m
+org.apache.flink.runtime.jobmaster.JobMasterException: TaskManager with id 10.89.0.57:38105-b63155 is no longer reachable.
+	... 36 more
+
+End of exception on server side>][0m
 
 Shutting down the session...
 done.
@@ -71,6 +72,6 @@ WARNING: Unknown module: jdk.compiler specified to --add-exports
 WARNING: Unknown module: jdk.compiler specified to --add-exports
 WARNING: Unknown module: jdk.compiler specified to --add-exports
 WARNING: Unknown module: jdk.compiler specified to --add-exports
-Dec 12, 2026 12:22:12 PM org.jline.utils.Log logr
+Dec 12, 2026 3:55:46 PM org.jline.utils.Log logr
 WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
 

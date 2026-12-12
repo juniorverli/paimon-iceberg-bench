@@ -267,6 +267,13 @@ class StackWatch:
         }
 
 
+def stack_mem_in_use_mb() -> int:
+    """Memory currently charged to this stack's running containers (freed when the stack is recreated)."""
+    return sum(
+        int(v.get("current_mb", 0)) for v in stack_memory().values() if isinstance(v.get("current_mb"), int)
+    )
+
+
 def oom_kills() -> dict[str, int]:
     """oom_kill counter (memory.events) of each running container of the stack."""
     out = {}

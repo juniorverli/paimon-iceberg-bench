@@ -24,7 +24,7 @@ def cmd_up(a) -> None:
     stack.write_stack_env(settings)
     # the containers' hard limits, Kafka's only if it is started; Spark is not part of `up`
     limits = {k: int(v[:-1]) for k, v in settings.items() if k.endswith("_LIMIT") and "SPARK" not in k}
-    need = sum(v for k, v in limits.items() if a.kafka or "KAFKA" not in k) + 500
+    need = sum(v for k, v in limits.items() if a.kafka or "KAFKA" not in k) + 500 - env.stack_mem_in_use_mb()
     print("stack settings:", settings)
     print("host check before start:", env.wait_for_memory(need))
     up.ensure(
