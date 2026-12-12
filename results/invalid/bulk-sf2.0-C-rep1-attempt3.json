@@ -1,0 +1,1700 @@
+{
+ "phase": "bulk",
+ "spec": {
+  "variant": "C",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 2.0,
+  "paimon_buckets": 2,
+  "pk": true
+ },
+ "run_id": "c-c10",
+ "rep": 1,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 0.1
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    5.96044921875,
+    7.2734375,
+    7.5654296875
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       8.9Gi       2.3Gi       554Mi       4.2Gi       5.5Gi\nSwap:          8.0Gi       4.7Gi       3.3Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 5624,
+    "SwapTotal": 8191,
+    "SwapFree": 3361
+   },
+   "swap_pages": {
+    "pswpin": 12446481,
+    "pswpout": 25453405
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 70.1,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Discharging",
+      "capacity": "80"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 5659
+  },
+  "end": {
+   "load_avg": [
+    14.80126953125,
+    10.1572265625,
+    8.57763671875
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi        10Gi       917Mi       463Mi       4.3Gi       4.3Gi\nSwap:          8.0Gi       4.5Gi       3.5Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 4425,
+    "SwapTotal": 8191,
+    "SwapFree": 3612
+   },
+   "swap_pages": {
+    "pswpin": 12883854,
+    "pswpout": 26111548
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 74.3,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Discharging",
+      "capacity": "80"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 4440
+  }
+ },
+ "started": "2026-12-12T10:50:48",
+ "memory_gate": {
+  "available_mb": 5626,
+  "swap_free_mb": 3360,
+  "psi_memory_some_avg60": 1.6,
+  "need_mb": 2050,
+  "at_first_check": {
+   "available_mb": 6050,
+   "swap_free_mb": 3319,
+   "psi_memory_some_avg60": 1.98,
+   "need_mb": 2050
+  },
+  "waited_s": 30.0,
+  "tm_configured_mb": 4096,
+  "tm_current_mb": 3046
+ },
+ "flink_tm": [
+  {
+   "slots": 4,
+   "frameworkHeap": 134217728,
+   "taskHeap": 3014530163,
+   "frameworkOffHeap": 134217728,
+   "taskOffHeap": 0,
+   "networkMemory": 134217728,
+   "managedMemory": 179851757,
+   "jvmMetaspace": 268435456,
+   "jvmOverhead": 429496736,
+   "totalFlinkMemory": 3597035104,
+   "totalProcessMemory": 4294967296
+  }
+ ],
+ "input": {
+  "tpch": "duckdb 1.5.6 tpch sf=2.0",
+  "csv_bytes": {
+   "customer": 49103120,
+   "lineitem": 1556340483,
+   "nation": 2199,
+   "orders": 348760490,
+   "part": 49580536,
+   "partsupp": 237578674,
+   "region": 384,
+   "supplier": 2846802
+  }
+ },
+ "catalog_start": {
+  "namespace_existed": true,
+  "tables": [
+   "part",
+   "partsupp",
+   "region",
+   "nation",
+   "supplier",
+   "customer",
+   "orders",
+   "lineitem"
+  ],
+  "objects_under_prefixes": 9
+ },
+ "ddl_wall_s": 5.264179944992065,
+ "cpu": {
+  "wall_s": 112.7833480834961,
+  "host_cores": 3.6843204875632316,
+  "pib_cores": 1.314236778023883,
+  "foreign_cores": 2.3700837095393483,
+  "psi": {
+   "memory_some": 0.2678,
+   "memory_full": 0.2402,
+   "io_some": 0.4675,
+   "io_full": 0.3881,
+   "cpu_some": 0.0626,
+   "cpu_full": 0.0
+  },
+  "busy": true
+ },
+ "swap_during_insert": {
+  "pswpin": 415167,
+  "pswpout": 657390
+ },
+ "insert_wall_s": 112.78209924697876,
+ "tables": {
+  "part": {
+   "job_id": "3f0d3e348a4bdeea8df99b718a3697cf",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.part",
+   "state": "FINISHED",
+   "duration_ms": 1462,
+   "start_ms": 1797072689287,
+   "end_ms": 1797072690749,
+   "vertices": [
+    {
+     "name": "Source: src_part[1] -> ConstraintEnforcer[2]",
+     "role": "source",
+     "start_ms": 1797072689383,
+     "end_ms": 1797072689870,
+     "duration_ms": 487,
+     "parallelism": 1,
+     "read_records": 400000,
+     "write_records": 400000,
+     "read_bytes": 0,
+     "write_bytes": 77895628
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072689874,
+     "end_ms": 1797072690594,
+     "duration_ms": 720,
+     "parallelism": 2,
+     "read_records": 400000,
+     "write_records": 2,
+     "read_bytes": 77895620,
+     "write_bytes": 2737
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.part: Writer",
+     "role": "committer",
+     "start_ms": 1797072690597,
+     "end_ms": 1797072690749,
+     "duration_ms": 152,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2737,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "partsupp": {
+   "job_id": "966f0be77bbb06ddf1d1df0e2f5f98d6",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.partsupp",
+   "state": "FINISHED",
+   "duration_ms": 6519,
+   "start_ms": 1797072692110,
+   "end_ms": 1797072698629,
+   "vertices": [
+    {
+     "name": "Source: src_partsupp[3] -> ConstraintEnforcer[4]",
+     "role": "source",
+     "start_ms": 1797072692202,
+     "end_ms": 1797072693825,
+     "duration_ms": 1623,
+     "parallelism": 1,
+     "read_records": 1600000,
+     "write_records": 1600000,
+     "read_bytes": 0,
+     "write_bytes": 294526388
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072693828,
+     "end_ms": 1797072698471,
+     "duration_ms": 4643,
+     "parallelism": 2,
+     "read_records": 1600000,
+     "write_records": 2,
+     "read_bytes": 294526380,
+     "write_bytes": 2148
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.partsupp: Writer",
+     "role": "committer",
+     "start_ms": 1797072698476,
+     "end_ms": 1797072698629,
+     "duration_ms": 153,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2148,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "region": {
+   "job_id": "212bd6b39955995f49146dd1c2ac5d88",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.region",
+   "state": "FINISHED",
+   "duration_ms": 380,
+   "start_ms": 1797072698913,
+   "end_ms": 1797072699293,
+   "vertices": [
+    {
+     "name": "Source: src_region[5] -> ConstraintEnforcer[6]",
+     "role": "source",
+     "start_ms": 1797072699014,
+     "end_ms": 1797072699056,
+     "duration_ms": 42,
+     "parallelism": 1,
+     "read_records": 5,
+     "write_records": 5,
+     "read_bytes": 0,
+     "write_bytes": 617
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072699059,
+     "end_ms": 1797072699138,
+     "duration_ms": 79,
+     "parallelism": 2,
+     "read_records": 5,
+     "write_records": 2,
+     "read_bytes": 609,
+     "write_bytes": 1881
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.region: Writer",
+     "role": "committer",
+     "start_ms": 1797072699143,
+     "end_ms": 1797072699293,
+     "duration_ms": 150,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 1881,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "nation": {
+   "job_id": "494b59d36677225aff7c96b2de37f6d0",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.nation",
+   "state": "FINISHED",
+   "duration_ms": 370,
+   "start_ms": 1797072699526,
+   "end_ms": 1797072699896,
+   "vertices": [
+    {
+     "name": "Source: src_nation[7] -> ConstraintEnforcer[8]",
+     "role": "source",
+     "start_ms": 1797072699633,
+     "end_ms": 1797072699650,
+     "duration_ms": 17,
+     "parallelism": 1,
+     "read_records": 25,
+     "write_records": 25,
+     "read_bytes": 0,
+     "write_bytes": 3333
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072699654,
+     "end_ms": 1797072699723,
+     "duration_ms": 69,
+     "parallelism": 2,
+     "read_records": 25,
+     "write_records": 2,
+     "read_bytes": 3325,
+     "write_bytes": 2015
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.nation: Writer",
+     "role": "committer",
+     "start_ms": 1797072699728,
+     "end_ms": 1797072699896,
+     "duration_ms": 168,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2015,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "supplier": {
+   "job_id": "9e933cabc92faff1b4072ba0dd6af998",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.supplier",
+   "state": "FINISHED",
+   "duration_ms": 491,
+   "start_ms": 1797072700063,
+   "end_ms": 1797072700554,
+   "vertices": [
+    {
+     "name": "Source: src_supplier[9] -> ConstraintEnforcer[10]",
+     "role": "source",
+     "start_ms": 1797072700159,
+     "end_ms": 1797072700206,
+     "duration_ms": 47,
+     "parallelism": 1,
+     "read_records": 20000,
+     "write_records": 20000,
+     "read_bytes": 0,
+     "write_bytes": 4147468
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072700210,
+     "end_ms": 1797072700368,
+     "duration_ms": 158,
+     "parallelism": 2,
+     "read_records": 20000,
+     "write_records": 2,
+     "read_bytes": 4147460,
+     "write_bytes": 2521
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.supplier: Writer",
+     "role": "committer",
+     "start_ms": 1797072700381,
+     "end_ms": 1797072700554,
+     "duration_ms": 173,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2521,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "customer": {
+   "job_id": "d3b043c182585af9032a6e01d1a5efe2",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.customer",
+   "state": "FINISHED",
+   "duration_ms": 2055,
+   "start_ms": 1797072700977,
+   "end_ms": 1797072703032,
+   "vertices": [
+    {
+     "name": "Source: src_customer[11] -> ConstraintEnforcer[12]",
+     "role": "source",
+     "start_ms": 1797072701072,
+     "end_ms": 1797072701508,
+     "duration_ms": 436,
+     "parallelism": 1,
+     "read_records": 300000,
+     "write_records": 300000,
+     "read_bytes": 0,
+     "write_bytes": 71952756
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072701511,
+     "end_ms": 1797072702866,
+     "duration_ms": 1355,
+     "parallelism": 2,
+     "read_records": 300000,
+     "write_records": 2,
+     "read_bytes": 71952748,
+     "write_bytes": 2667
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.customer: Writer",
+     "role": "committer",
+     "start_ms": 1797072702869,
+     "end_ms": 1797072703032,
+     "duration_ms": 163,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2667,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "orders": {
+   "job_id": "e5c7bbd5c4442b5610995e2dadaad9ca",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.orders",
+   "state": "FINISHED",
+   "duration_ms": 10589,
+   "start_ms": 1797072703792,
+   "end_ms": 1797072714381,
+   "vertices": [
+    {
+     "name": "Source: src_orders[13] -> ConstraintEnforcer[14]",
+     "role": "source",
+     "start_ms": 1797072703879,
+     "end_ms": 1797072706859,
+     "duration_ms": 2980,
+     "parallelism": 1,
+     "read_records": 3000000,
+     "write_records": 3000000,
+     "read_bytes": 0,
+     "write_bytes": 490213228
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072706862,
+     "end_ms": 1797072714198,
+     "duration_ms": 7336,
+     "parallelism": 2,
+     "read_records": 3000000,
+     "write_records": 2,
+     "read_bytes": 490213220,
+     "write_bytes": 2680
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.orders: Writer",
+     "role": "committer",
+     "start_ms": 1797072714202,
+     "end_ms": 1797072714380,
+     "duration_ms": 178,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2680,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "lineitem": {
+   "job_id": "d899cdc42f0c1334d876ae8ecb276ce1",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.lineitem",
+   "state": "FINISHED",
+   "duration_ms": 81475,
+   "start_ms": 1797072714611,
+   "end_ms": 1797072796086,
+   "vertices": [
+    {
+     "name": "Source: src_lineitem[15] -> ConstraintEnforcer[16]",
+     "role": "source",
+     "start_ms": 1797072714719,
+     "end_ms": 1797072750553,
+     "duration_ms": 35834,
+     "parallelism": 1,
+     "read_records": 11997996,
+     "write_records": 11997996,
+     "read_bytes": 0,
+     "write_bytes": 2269030496
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797072750623,
+     "end_ms": 1797072795545,
+     "duration_ms": 44922,
+     "parallelism": 2,
+     "read_records": 11997996,
+     "write_records": 2,
+     "read_bytes": 2269030488,
+     "write_bytes": 3482
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.lineitem: Writer",
+     "role": "committer",
+     "start_ms": 1797072795552,
+     "end_ms": 1797072796085,
+     "duration_ms": 533,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 3482,
+     "write_bytes": 0
+    }
+   ]
+  }
+ },
+ "tm_heap": {
+  "peak_used_mb": 2529.1767578125,
+  "max_mb": 3004.0,
+  "samples": [
+   [
+    1797072684865,
+    585
+   ],
+   [
+    1797072685867,
+    585
+   ],
+   [
+    1797072686866,
+    585
+   ],
+   [
+    1797072687875,
+    585
+   ],
+   [
+    1797072688865,
+    585
+   ],
+   [
+    1797072689867,
+    585
+   ],
+   [
+    1797072690866,
+    585
+   ],
+   [
+    1797072691865,
+    585
+   ],
+   [
+    1797072692866,
+    585
+   ],
+   [
+    1797072693868,
+    585
+   ],
+   [
+    1797072694867,
+    585
+   ],
+   [
+    1797072695868,
+    585
+   ],
+   [
+    1797072696868,
+    585
+   ],
+   [
+    1797072697867,
+    585
+   ],
+   [
+    1797072698868,
+    585
+   ],
+   [
+    1797072699868,
+    660
+   ],
+   [
+    1797072700869,
+    660
+   ],
+   [
+    1797072701871,
+    660
+   ],
+   [
+    1797072702868,
+    660
+   ],
+   [
+    1797072703868,
+    660
+   ],
+   [
+    1797072704868,
+    660
+   ],
+   [
+    1797072705869,
+    660
+   ],
+   [
+    1797072706870,
+    660
+   ],
+   [
+    1797072707871,
+    660
+   ],
+   [
+    1797072708956,
+    660
+   ],
+   [
+    1797072709991,
+    660
+   ],
+   [
+    1797072710886,
+    1931
+   ],
+   [
+    1797072711868,
+    1931
+   ],
+   [
+    1797072712870,
+    1931
+   ],
+   [
+    1797072713869,
+    1931
+   ],
+   [
+    1797072714868,
+    1931
+   ],
+   [
+    1797072715870,
+    1931
+   ],
+   [
+    1797072716869,
+    1931
+   ],
+   [
+    1797072717872,
+    1931
+   ],
+   [
+    1797072718870,
+    1931
+   ],
+   [
+    1797072719873,
+    1931
+   ],
+   [
+    1797072720871,
+    1528
+   ],
+   [
+    1797072721871,
+    1528
+   ],
+   [
+    1797072722871,
+    1528
+   ],
+   [
+    1797072723878,
+    1528
+   ],
+   [
+    1797072724873,
+    1528
+   ],
+   [
+    1797072725871,
+    1528
+   ],
+   [
+    1797072726872,
+    1528
+   ],
+   [
+    1797072727872,
+    1528
+   ],
+   [
+    1797072728992,
+    1528
+   ],
+   [
+    1797072729993,
+    1528
+   ],
+   [
+    1797072730872,
+    167
+   ],
+   [
+    1797072731872,
+    167
+   ],
+   [
+    1797072732872,
+    167
+   ],
+   [
+    1797072733873,
+    167
+   ],
+   [
+    1797072734897,
+    167
+   ],
+   [
+    1797072735872,
+    167
+   ],
+   [
+    1797072736882,
+    167
+   ],
+   [
+    1797072738425,
+    167
+   ],
+   [
+    1797072738873,
+    167
+   ],
+   [
+    1797072739873,
+    167
+   ],
+   [
+    1797072740914,
+    167
+   ],
+   [
+    1797072741908,
+    527
+   ],
+   [
+    1797072742873,
+    527
+   ],
+   [
+    1797072743873,
+    527
+   ],
+   [
+    1797072744873,
+    527
+   ],
+   [
+    1797072745874,
+    527
+   ],
+   [
+    1797072746874,
+    527
+   ],
+   [
+    1797072747876,
+    527
+   ],
+   [
+    1797072748877,
+    527
+   ],
+   [
+    1797072749899,
+    527
+   ],
+   [
+    1797072750875,
+    527
+   ],
+   [
+    1797072753295,
+    527
+   ],
+   [
+    1797072753673,
+    527
+   ],
+   [
+    1797072754300,
+    782
+   ],
+   [
+    1797072755299,
+    782
+   ],
+   [
+    1797072756299,
+    782
+   ],
+   [
+    1797072757300,
+    782
+   ],
+   [
+    1797072758344,
+    782
+   ],
+   [
+    1797072759301,
+    782
+   ],
+   [
+    1797072760299,
+    782
+   ],
+   [
+    1797072761353,
+    782
+   ],
+   [
+    1797072762300,
+    782
+   ],
+   [
+    1797072763527,
+    782
+   ],
+   [
+    1797072764330,
+    782
+   ],
+   [
+    1797072765342,
+    218
+   ],
+   [
+    1797072766768,
+    218
+   ],
+   [
+    1797072767311,
+    218
+   ],
+   [
+    1797072768315,
+    218
+   ],
+   [
+    1797072769313,
+    218
+   ],
+   [
+    1797072770301,
+    218
+   ],
+   [
+    1797072771326,
+    218
+   ],
+   [
+    1797072772303,
+    218
+   ],
+   [
+    1797072773327,
+    218
+   ],
+   [
+    1797072774445,
+    218
+   ],
+   [
+    1797072778477,
+    218
+   ],
+   [
+    1797072778490,
+    1684
+   ],
+   [
+    1797072779482,
+    1684
+   ],
+   [
+    1797072780482,
+    1684
+   ],
+   [
+    1797072781482,
+    1684
+   ],
+   [
+    1797072782484,
+    1684
+   ],
+   [
+    1797072783485,
+    1684
+   ],
+   [
+    1797072784505,
+    1684
+   ],
+   [
+    1797072785484,
+    1098
+   ],
+   [
+    1797072786484,
+    1098
+   ],
+   [
+    1797072787486,
+    1098
+   ],
+   [
+    1797072788485,
+    1098
+   ],
+   [
+    1797072789487,
+    1098
+   ],
+   [
+    1797072790488,
+    1098
+   ],
+   [
+    1797072791486,
+    1098
+   ],
+   [
+    1797072792488,
+    1098
+   ],
+   [
+    1797072793490,
+    1098
+   ],
+   [
+    1797072794499,
+    1098
+   ],
+   [
+    1797072795488,
+    1098
+   ],
+   [
+    1797072796488,
+    2529
+   ],
+   [
+    1797072797490,
+    2529
+   ]
+  ],
+  "peak_used_mb_by_table": {
+   "part": 585.4780883789062,
+   "partsupp": 585.4780883789062,
+   "region": 0.0,
+   "nation": 660.0710601806641,
+   "supplier": 0.0,
+   "customer": 660.0710601806641,
+   "orders": 1930.638427734375,
+   "lineitem": 1930.638427734375
+  }
+ },
+ "job_seconds_sum": 103.341,
+ "makespan_s": 106.799,
+ "commits": [
+  {
+   "type": "iceberg_commit",
+   "t": 1797072690.737,
+   "table": "part",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 85.0,
+   "data_files": 2,
+   "data_records": 400000,
+   "data_bytes": 9284285,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072698.619,
+   "table": "partsupp",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 84.0,
+   "data_files": 2,
+   "data_records": 1600000,
+   "data_bytes": 63638085,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072699.272,
+   "table": "region",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 83.0,
+   "data_files": 2,
+   "data_records": 5,
+   "data_bytes": 2675,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072699.872,
+   "table": "nation",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 83.0,
+   "data_files": 2,
+   "data_records": 25,
+   "data_bytes": 4243,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072700.532,
+   "table": "supplier",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 109.0,
+   "data_files": 2,
+   "data_records": 20000,
+   "data_bytes": 1091398,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072703.011,
+   "table": "customer",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 85.0,
+   "data_files": 2,
+   "data_records": 300000,
+   "data_bytes": 17098785,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072714.359,
+   "table": "orders",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 96.0,
+   "data_files": 2,
+   "data_records": 3000000,
+   "data_bytes": 77230987,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797072796.062,
+   "table": "lineitem",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 164.0,
+   "data_files": 2,
+   "data_records": 11997996,
+   "data_bytes": 313811727,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  }
+ ],
+ "polaris": [
+  {
+   "type": "polaris_create",
+   "t": 1797072682.529,
+   "table": null,
+   "status": 200,
+   "duration_ms": 27.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072682.634,
+   "table": null,
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072682.756,
+   "table": null,
+   "status": 200,
+   "duration_ms": 19.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072682.881,
+   "table": null,
+   "status": 200,
+   "duration_ms": 16.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072683.025,
+   "table": null,
+   "status": 200,
+   "duration_ms": 35.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072683.134,
+   "table": null,
+   "status": 200,
+   "duration_ms": 14.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072683.261,
+   "table": null,
+   "status": 200,
+   "duration_ms": 15.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797072683.394,
+   "table": null,
+   "status": 200,
+   "duration_ms": 17.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072690.719,
+   "table": "part",
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072698.602,
+   "table": "partsupp",
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072699.255,
+   "table": "region",
+   "status": 200,
+   "duration_ms": 17.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072699.856,
+   "table": "nation",
+   "status": 200,
+   "duration_ms": 16.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072700.513,
+   "table": "supplier",
+   "status": 200,
+   "duration_ms": 17.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072702.992,
+   "table": "customer",
+   "status": 200,
+   "duration_ms": 16.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072714.342,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797072796.033,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 65.0
+  }
+ ],
+ "layout": {
+  "iceberg": {
+   "data": {
+    "files": 16,
+    "bytes": 482162185
+   },
+   "iceberg_metadata_json": {
+    "files": 16,
+    "bytes": 30489
+   },
+   "iceberg_manifest": {
+    "files": 8,
+    "bytes": 61996
+   },
+   "iceberg_manifest_list": {
+    "files": 8,
+    "bytes": 35711
+   }
+  }
+ },
+ "layout_by_table": {
+  "part": {
+   "data": {
+    "files": 2,
+    "bytes": 9284285
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3941
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7877
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4463
+   }
+  },
+  "partsupp": {
+   "data": {
+    "files": 2,
+    "bytes": 63638085
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3505
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7474
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4464
+   }
+  },
+  "region": {
+   "data": {
+    "files": 2,
+    "bytes": 2675
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3205
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7283
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4461
+   }
+  },
+  "nation": {
+   "data": {
+    "files": 2,
+    "bytes": 4243
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3329
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7393
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4461
+   }
+  },
+  "supplier": {
+   "data": {
+    "files": 2,
+    "bytes": 1091398
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3723
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7753
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4465
+   }
+  },
+  "customer": {
+   "data": {
+    "files": 2,
+    "bytes": 17098785
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3855
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7854
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4465
+   }
+  },
+  "orders": {
+   "data": {
+    "files": 2,
+    "bytes": 77230987
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 3994
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 7873
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4464
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 2,
+    "bytes": 313811727
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 4937
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 8489
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4468
+   }
+  }
+ },
+ "layout_total": {
+  "files": 48,
+  "bytes": 482290381
+ },
+ "interference": true,
+ "verify": {
+  "duckdb": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "400000",
+    "fingerprint": [
+     "400000",
+     "80000200000",
+     "13101427",
+     "5600000",
+     "3200000",
+     "8238887",
+     "10193062",
+     "3030176",
+     "599798200.09",
+     "5403351"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "1600000",
+    "fingerprint": [
+     "1600000",
+     "320000800000",
+     "16000800000",
+     "8007485632",
+     "800872677.84",
+     "197660866"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "360000",
+     "499051",
+     "239623",
+     "300000",
+     "90450178.17",
+     "1249093"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "300000",
+    "fingerprint": [
+     "300000",
+     "45000150000",
+     "5400000",
+     "7515858",
+     "3599292",
+     "4500000",
+     "1350057836.82",
+     "2699228",
+     "21752377"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "3000000",
+    "fingerprint": [
+     "3000000",
+     "17999974500000",
+     "449921467776",
+     "3000000",
+     "453371845498.50",
+     "2226844308007",
+     "25203975",
+     "45000000",
+     "0",
+     "145507901"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "11997996",
+    "fingerprint": [
+     "11997996",
+     "71977308765272",
+     "2399441552823",
+     "119999823233",
+     "35994729",
+     "305976330.00",
+     "458868270841.39",
+     "599750.88",
+     "479960.53",
+     "11997996",
+     "11997996",
+     "8906633907690",
+     "8906621894890",
+     "8906823280045",
+     "143982919",
+     "51422695",
+     "317924705"
+    ]
+   },
+   "all_ok": true
+  },
+  "flink-iceberg": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "400000",
+    "fingerprint": [
+     "400000",
+     "80000200000",
+     "13101427",
+     "5600000",
+     "3200000",
+     "8238887",
+     "10193062",
+     "3030176",
+     "599798200.09",
+     "5403351"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "1600000",
+    "fingerprint": [
+     "1600000",
+     "320000800000",
+     "16000800000",
+     "8007485632",
+     "800872677.84",
+     "197660866"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "360000",
+     "499051",
+     "239623",
+     "300000",
+     "90450178.17",
+     "1249093"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "300000",
+    "fingerprint": [
+     "300000",
+     "45000150000",
+     "5400000",
+     "7515858",
+     "3599292",
+     "4500000",
+     "1350057836.82",
+     "2699228",
+     "21752377"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "3000000",
+    "fingerprint": [
+     "3000000",
+     "17999974500000",
+     "449921467776",
+     "3000000",
+     "453371845498.50",
+     "2226844308007",
+     "25203975",
+     "45000000",
+     "0",
+     "145507901"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "11997996",
+    "fingerprint": [
+     "11997996",
+     "71977308765272",
+     "2399441552823",
+     "119999823233",
+     "35994729",
+     "305976330.00",
+     "458868270841.39",
+     "599750.88",
+     "479960.53",
+     "11997996",
+     "11997996",
+     "8906633907690",
+     "8906621894890",
+     "8906823280045",
+     "143982919",
+     "51422695",
+     "317924705"
+    ]
+   },
+   "all_ok": true
+  },
+  "all_ok": true
+ },
+ "finished": "2026-12-12T10:53:58",
+ "invalid_reason": "host disturbed during the measured window: foreign CPU 2.37 cores, stall shares {'memory_some': 0.2678, 'memory_full': 0.2402, 'io_some': 0.4675, 'io_full': 0.3881, 'cpu_some': 0.0626, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []"
+}

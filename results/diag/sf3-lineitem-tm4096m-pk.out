@@ -1,0 +1,12 @@
+[10:11:27] == bulk C sf=3.0 rep=1
+[10:11:28] [host] waiting: {'available_mb': 5576, 'swap_free_mb': 3539, 'psi_memory_some_avg60': 1.0, 'need_mb': 1535}
+FAILED C 3.0 1 attempt 1 flink sql 'bulk_c-c10' failed (644s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf3_0.lineitem']
+connector'='filesystem','path'='/data/sf3_0/csv/region.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_nation (
+>   `n_nationkey` BIGINT,
+>   `n_name` STRING,
+>   `n_regionkey` BIGINT,
+>   `n_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf3_0/csv/nat
+exit 0

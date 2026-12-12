@@ -55,6 +55,8 @@ def run(variant, sf, rep, secs):
         "commits": [{"type": "paimon_commit", "duration_ms": 50.0, "publish_ms": 100.0}],
         "polaris": [{"type": "polaris_commit", "duration_ms": 20}],
         "verify": {"all_ok": True},
+        "cpu": {"foreign_cores": 0.1, "psi": {"memory_some": 0.01}},
+        "flink_tm": [{"totalProcessMemory": 4096 * 2**20}],
     }
 
 
@@ -83,3 +85,15 @@ def test_rows_equal_compare():
     assert readers.rows_equal(a, readers.normalize([(1, "x ", "2.50")]))[0]
     assert not readers.rows_equal(a, readers.normalize([(1, "x ", 2.6)]))[0]
     assert not readers.rows_equal(a, [])[0]
+
+
+def test_paired_ratios_and_ranking_note():
+    runs = [run("A", 1.0, i, x) for i, x in enumerate([10, 12, 14])] + [
+        run("C", 1.0, i, x) for i, x in enumerate([20, 18, 30])
+    ]
+    ratios = report.paired_ratios(runs)
+    assert [round(r["ratio"], 2) for r in ratios] == [2.0, 1.5, 2.14]
+    notes = report.ranking_note(report.bulk_summary(runs))
+    assert notes == ["SF1: A and C do not overlap (10.0-14.0 s vs 18.0-30.0 s): A faster in every run"]
+    runs.append(run("C", 1.0, 3, 11))
+    assert "no ranking" in report.ranking_note(report.bulk_summary(runs))[0]

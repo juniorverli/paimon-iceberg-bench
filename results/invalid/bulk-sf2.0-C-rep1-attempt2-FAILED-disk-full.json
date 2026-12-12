@@ -1,0 +1,314 @@
+{
+ "phase": "bulk",
+ "spec": {
+  "variant": "C",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 2.0,
+  "paimon_buckets": 2,
+  "pk": true
+ },
+ "run_id": "c-c10",
+ "rep": 1,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 0.2
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    7.07763671875,
+    7.607421875,
+    7.6796875
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi        10Gi       521Mi       430Mi       4.5Gi       4.1Gi\nSwap:          8.0Gi       4.6Gi       3.4Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 4185,
+    "SwapTotal": 8191,
+    "SwapFree": 3489
+   },
+   "swap_pages": {
+    "pswpin": 12378206,
+    "pswpout": 25323686
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 69.1,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Discharging",
+      "capacity": "80"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 4238
+  }
+ },
+ "started": "2026-12-12T10:50:04",
+ "memory_gate": {
+  "available_mb": 4217,
+  "swap_free_mb": 3488,
+  "psi_memory_some_avg60": 1.88,
+  "need_mb": 1849,
+  "at_first_check": {
+   "available_mb": 5258,
+   "swap_free_mb": 3745,
+   "psi_memory_some_avg60": 2.65,
+   "need_mb": 1849
+  },
+  "waited_s": 30.0,
+  "tm_configured_mb": 4096,
+  "tm_current_mb": 3247
+ },
+ "flink_tm": [
+  {
+   "slots": 4,
+   "frameworkHeap": 134217728,
+   "taskHeap": 3014530163,
+   "frameworkOffHeap": 134217728,
+   "taskOffHeap": 0,
+   "networkMemory": 134217728,
+   "managedMemory": 179851757,
+   "jvmMetaspace": 268435456,
+   "jvmOverhead": 429496736,
+   "totalFlinkMemory": 3597035104,
+   "totalProcessMemory": 4294967296
+  }
+ ],
+ "input": {
+  "tpch": "duckdb 1.5.6 tpch sf=2.0",
+  "csv_bytes": {
+   "customer": 49103120,
+   "lineitem": 1556340483,
+   "nation": 2199,
+   "orders": 348760490,
+   "part": 49580536,
+   "partsupp": 237578674,
+   "region": 384,
+   "supplier": 2846802
+  }
+ },
+ "catalog_start": {
+  "namespace_existed": true,
+  "tables": [
+   "part",
+   "partsupp",
+   "region",
+   "nation",
+   "supplier",
+   "customer",
+   "orders",
+   "lineitem"
+  ],
+  "objects_under_prefixes": 13
+ },
+ "ddl_wall_s": 5.066606283187866,
+ "error": "RuntimeError: flink sql 'bulk_c-c10' failed (7s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf2_0.part']\n  `r_comment` STRING\n> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/region.csv','format'='csv','csv.field-delimiter'='|')\u001b[34;1m[INFO] Execute statement succeeded.\u001b[0m\n\nFlink SQL> CREATE TEMPORARY TABLE src_nation (\n>   `n_nationkey` BIGINT,\n>   `n_name` STRING,\n>   `n_regionkey` BIGINT,\n>   `n_comment` STRING\n> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/nation.csv','format'='csv','csv.field-delimiter'='|')\u001b[34;1m[INFO] Execute statement succeeded.\u001b[0m\n\nFlink SQL> CREATE TEMPORARY TABLE src_supplier (\n>   `s_suppkey` BIGINT,\n>   `s_name` STRING,\n>   `s_address` STRING,\n>   `s_nationkey` BIGINT,\n>   `s_phone` STRING,\n>   `s_acctbal` DECIMAL(15,2),\n>   `s_comment` STRING\n> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/supplier.csv','format'='csv','csv.field-delimiter'='|')\u001b[34;1m[INFO] Execute statement succeeded.\u001b[0m\n\nFlink SQL> CREATE TEMPORARY TABLE src_customer (\n>   `c_custkey` BIGINT,\n>   `c_name` STRING,\n>   `c_address` STRING,\n>   `c_nationkey` BIGINT,\n>   `c_phone` STRING,\n>   `c_acctbal` DECIMAL(15,2),\n>   `c_mktsegment` STRING,\n>   `c_comment` STRING\n> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/customer.csv','format'='csv','csv.field-delimiter'='|')\u001b[34;1m[INFO] Execute statement succeeded.\u001b[0m\n\nFlink SQL> CREATE TEMPORARY TABLE src_orders (\n>   `o_orderkey` BIGINT,\n>   `o_custkey` BIGINT,\n>   `o_orderstatus` STRING,\n>   `o_totalprice` DECIMAL(15,2),\n>   `o_orderdate` DATE,\n>   `o_orderpriority` STRING,\n>   `o_clerk` STRING,\n>   `o_shippriority` INT,\n>   `o_comment` STRING\n> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/orders.csv','format'='csv','csv.field-delimiter'='|')\u001b[34;1m[INFO] Execute statement succeeded.\u001b[0m\n\nFlink SQL> CREATE TEMPORARY TABLE src_lineitem (\n>   `l_orderkey` BIGINT,\n>   `l_partkey` BIGINT,\n>   `l_suppkey` BIGINT,\n>   `l_linenumber` INT,\n>   `l_quantity` DECIMAL(15,2),\n>   `l_extendedprice` DECIMAL(15,2),\n>   `l_discount` DECIMAL(15,2),\n>   `l_tax` DECIMAL(15,2),\n>   `l_returnflag` STRING,\n>   `l_linestatus` STRING,\n>   `l_shipdate` DATE,\n>   `l_commitdate` DATE,\n>   `l_receiptdate` DATE,\n>   `l_shipinstruct` STRING,\n>   `l_shipmode` STRING,\n>   `l_comment` STRING\n> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/lineitem.csv','format'='csv','csv.field-delimiter'='|')\u001b[34;1m[INFO] Execute statement succeeded.\u001b[0m\n\nFlink SQL> \u001b[31;1m[ERROR] Could not execute SQL statement. Reason:\njava.io.IOException: No space left on device\u001b[0m\n\nShutting down the session...\ndone.\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nWARNING: Unknown module: jdk.compiler specified to --add-exports\nDec 12, 2026 10:50:41 AM org.jline.utils.Log logr\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)\n",
+ "failed_after_s": 7.0333075523376465,
+ "tm_heap": {
+  "peak_used_mb": 1589.4868774414062,
+  "max_mb": 3004.0,
+  "samples": [
+   [
+    1797072640460,
+    1135
+   ],
+   [
+    1797072641461,
+    1135
+   ],
+   [
+    1797072642461,
+    1135
+   ],
+   [
+    1797072643461,
+    1135
+   ],
+   [
+    1797072644463,
+    1135
+   ],
+   [
+    1797072645462,
+    1135
+   ],
+   [
+    1797072646462,
+    1589
+   ],
+   [
+    1797072647463,
+    1589
+   ]
+  ]
+ },
+ "swap_during_insert": {
+  "pswpin": 24572,
+  "pswpout": 10850
+ },
+ "env_end": {
+  "load_avg": [
+   7.3671875,
+   7.6533203125,
+   7.6943359375
+  ],
+  "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       8.5Gi       2.4Gi       433Mi       4.4Gi       5.9Gi\nSwap:          8.0Gi       4.8Gi       3.2Gi",
+  "meminfo_mb": {
+   "MemTotal": 14781,
+   "MemAvailable": 6085,
+   "SwapTotal": 8191,
+   "SwapFree": 3318
+  },
+  "swap_pages": {
+   "pswpin": 12410071,
+   "pswpout": 25398367
+  },
+  "all_foreign_containers": [
+   "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+  ],
+  "thermal_power": {
+   "max_temp_c": 68.5,
+   "power_supply": {
+    "ucsi-source-psy-pmic_glink.ucsi.01": {
+     "status": "Not charging",
+     "online": "0"
+    },
+    "BAT1": {
+     "status": "Unknown",
+     "capacity": "80"
+    },
+    "ucsi-source-psy-pmic_glink.ucsi.02": {
+     "status": "Not charging",
+     "online": "0"
+    },
+    "ADP1": {
+     "online": "1"
+    }
+   }
+  },
+  "foreign_containers": [],
+  "mem_available_mb": 6055
+ },
+ "tm_log_tail": [
+  "\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedConsumer$3(FunctionUtils.java:93)",
+  "\t... 3 more",
+  "2026-12-12 10:50:46,224 ERROR org.apache.flink.runtime.io.disk.iomanager.IOManager         [] - I/O writing thread encountered an error: java.io.IOException: No space left on device",
+  "java.lang.RuntimeException: java.io.IOException: No space left on device",
+  "\tat org.apache.flink.util.ExceptionUtils.rethrow(ExceptionUtils.java:321)",
+  "\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedConsumer$3(FunctionUtils.java:95)",
+  "\tat org.apache.flink.core.memory.MemorySegment.processAsByteBuffer(MemorySegment.java:1669)",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.SegmentWriteRequest.write(AsynchronousFileIOChannel.java:350)",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.IOManagerAsync$WriterThread.run(IOManagerAsync.java:521)",
+  "Caused by: java.io.IOException: No space left on device",
+  "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method)",
+  "\tat java.base/sun.nio.ch.FileDispatcherImpl.write(Unknown Source)",
+  "\tat java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(Unknown Source)",
+  "\tat java.base/sun.nio.ch.IOUtil.write(Unknown Source)",
+  "\tat java.base/sun.nio.ch.IOUtil.write(Unknown Source)",
+  "\tat java.base/sun.nio.ch.FileChannelImpl.write(Unknown Source)",
+  "\tat org.apache.flink.util.FileUtils.writeCompletely(FileUtils.java:100)",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.SegmentWriteRequest.lambda$write$0(AsynchronousFileIOChannel.java:353)",
+  "\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedConsumer$3(FunctionUtils.java:93)",
+  "\t... 3 more",
+  "2026-12-12 10:50:46,225 WARN  org.apache.flink.runtime.taskmanager.Task                    [] - IcebergStreamWriter (2/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_1_0) switched from RUNNING to FAILED with failure cause:",
+  "java.util.concurrent.ExecutionException: java.lang.RuntimeException: Error obtaining the sorted input: Thread 'SortMerger spilling thread' terminated due to an exception: The buffer could not be written: java.io.IOException: No space left on device",
+  "\tat java.base/java.util.concurrent.CompletableFuture.reportGet(Unknown Source)",
+  "\tat java.base/java.util.concurrent.CompletableFuture.get(Unknown Source)",
+  "\tat org.apache.flink.runtime.operators.sort.ExternalSorter.getIterator(ExternalSorter.java:259)",
+  "\tat org.apache.flink.runtime.operators.sort.ExternalSorterBuilder$1.getIterator(ExternalSorterBuilder.java:209)",
+  "\tat org.apache.flink.streaming.api.operators.sort.SortingDataInput.endSorting(SortingDataInput.java:235)",
+  "\tat org.apache.flink.streaming.api.operators.sort.SortingDataInput.emitNext(SortingDataInput.java:207)",
+  "\tat org.apache.flink.streaming.runtime.io.StreamOneInputProcessor.processInput(StreamOneInputProcessor.java:65)",
+  "\tat org.apache.flink.streaming.runtime.tasks.StreamTask.processInput(StreamTask.java:649)",
+  "\tat org.apache.flink.streaming.runtime.tasks.mailbox.MailboxProcessor.runMailboxLoop(MailboxProcessor.java:231)",
+  "\tat org.apache.flink.streaming.runtime.tasks.StreamTask.runMailboxLoop(StreamTask.java:991)",
+  "\tat org.apache.flink.streaming.runtime.tasks.StreamTask.invoke(StreamTask.java:928)",
+  "\tat org.apache.flink.runtime.taskmanager.Task.runWithSystemExitMonitoring(Task.java:981)",
+  "\tat org.apache.flink.runtime.taskmanager.Task.restoreAndInvoke(Task.java:963)",
+  "\tat org.apache.flink.runtime.taskmanager.Task.doRun(Task.java:768)",
+  "\tat org.apache.flink.runtime.taskmanager.Task.run(Task.java:576)",
+  "\tat java.base/java.lang.Thread.run(Unknown Source)",
+  "Caused by: java.lang.RuntimeException: Error obtaining the sorted input: Thread 'SortMerger spilling thread' terminated due to an exception: The buffer could not be written: java.io.IOException: No space left on device",
+  "\tat org.apache.flink.runtime.operators.sort.ExternalSorter.lambda$getIterator$1(ExternalSorter.java:256)",
+  "\tat java.base/java.util.concurrent.CompletableFuture.uniExceptionally(Unknown Source)",
+  "\tat java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(Unknown Source)",
+  "\tat java.base/java.util.concurrent.CompletableFuture.postComplete(Unknown Source)",
+  "\tat java.base/java.util.concurrent.CompletableFuture.completeExceptionally(Unknown Source)",
+  "\tat org.apache.flink.runtime.operators.sort.ExternalSorterBuilder.lambda$doBuild$1(ExternalSorterBuilder.java:397)",
+  "\tat org.apache.flink.runtime.operators.sort.ThreadBase.internalHandleException(ThreadBase.java:121)",
+  "\tat org.apache.flink.runtime.operators.sort.ThreadBase.run(ThreadBase.java:75)",
+  "Caused by: java.io.IOException: Thread 'SortMerger spilling thread' terminated due to an exception: The buffer could not be written: java.io.IOException: No space left on device",
+  "\tat org.apache.flink.runtime.operators.sort.ThreadBase.run(ThreadBase.java:80)",
+  "Caused by: java.io.IOException: The buffer could not be written: java.io.IOException: No space left on device",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.IOManagerAsync$WriterThread.run(IOManagerAsync.java:525)",
+  "Caused by: java.lang.RuntimeException: java.io.IOException: No space left on device",
+  "\tat org.apache.flink.util.ExceptionUtils.rethrow(ExceptionUtils.java:321)",
+  "\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedConsumer$3(FunctionUtils.java:95)",
+  "\tat org.apache.flink.core.memory.MemorySegment.processAsByteBuffer(MemorySegment.java:1669)",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.SegmentWriteRequest.write(AsynchronousFileIOChannel.java:350)",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.IOManagerAsync$WriterThread.run(IOManagerAsync.java:521)",
+  "Caused by: java.io.IOException: No space left on device",
+  "\tat java.base/sun.nio.ch.FileDispatcherImpl.write0(Native Method)",
+  "\tat java.base/sun.nio.ch.FileDispatcherImpl.write(Unknown Source)",
+  "\tat java.base/sun.nio.ch.IOUtil.writeFromNativeBuffer(Unknown Source)",
+  "\tat java.base/sun.nio.ch.IOUtil.write(Unknown Source)",
+  "\tat java.base/sun.nio.ch.IOUtil.write(Unknown Source)",
+  "\tat java.base/sun.nio.ch.FileChannelImpl.write(Unknown Source)",
+  "\tat org.apache.flink.util.FileUtils.writeCompletely(FileUtils.java:100)",
+  "\tat org.apache.flink.runtime.io.disk.iomanager.SegmentWriteRequest.lambda$write$0(AsynchronousFileIOChannel.java:353)",
+  "\tat org.apache.flink.util.function.FunctionUtils.lambda$uncheckedConsumer$3(FunctionUtils.java:93)",
+  "\t... 3 more",
+  "2026-12-12 10:50:46,233 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - Freeing task resources for IcebergStreamWriter (2/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_1_0).",
+  "2026-12-12 10:50:46,236 INFO  org.apache.flink.runtime.taskexecutor.TaskExecutor           [] - Un-registering task and sending final execution state FAILED to JobManager for task IcebergStreamWriter (2/2)#0 79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_1_0.",
+  "2026-12-12 10:50:46,248 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - Attempting to cancel task IcebergStreamWriter (1/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_0_0).",
+  "2026-12-12 10:50:46,248 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - IcebergStreamWriter (1/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_0_0) switched from RUNNING to CANCELING.",
+  "2026-12-12 10:50:46,248 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - Triggering cancellation of task code IcebergStreamWriter (1/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_0_0).",
+  "2026-12-12 10:50:46,261 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - IcebergStreamWriter (1/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_0_0) switched from CANCELING to CANCELED.",
+  "2026-12-12 10:50:46,292 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - Freeing task resources for IcebergStreamWriter (1/2)#0 (79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_0_0).",
+  "2026-12-12 10:50:46,293 INFO  org.apache.flink.runtime.taskexecutor.TaskExecutor           [] - Un-registering task and sending final execution state CANCELED to JobManager for task IcebergStreamWriter (1/2)#0 79c031ed8fedb6fa99c29c4ba6246946_9dd63673dd41ea021b896d5203f3ba7c_0_0.",
+  "2026-12-12 10:50:46,302 INFO  org.apache.flink.runtime.taskexecutor.slot.TaskSlotTableImpl [] - Free slot TaskSlot(index:151, state:ACTIVE, resource profile: ResourceProfile{cpuCores=1, taskHeapMemory=718.720mb (753632540 bytes), taskOffHeapMemory=0 bytes, managedMemory=42.880mb (44962939 bytes), networkMemory=32.000mb (33554432 bytes)}, allocationId: dbf8e5b7445eebbebce5254357094e09, jobId: 0c8cba22ec8579f06d492709a9798975).",
+  "2026-12-12 10:50:46,302 INFO  org.apache.flink.runtime.taskexecutor.slot.TaskSlotTableImpl [] - Free slot TaskSlot(index:150, state:ACTIVE, resource profile: ResourceProfile{cpuCores=1, taskHeapMemory=718.720mb (753632540 bytes), taskOffHeapMemory=0 bytes, managedMemory=42.880mb (44962939 bytes), networkMemory=32.000mb (33554432 bytes)}, allocationId: ef1d1d91c3a9c494f18a52a1cd419e00, jobId: 0c8cba22ec8579f06d492709a9798975).",
+  "2026-12-12 10:50:46,303 INFO  org.apache.flink.runtime.taskexecutor.DefaultJobLeaderService [] - Remove job 0c8cba22ec8579f06d492709a9798975 from job leader monitoring.",
+  "2026-12-12 10:50:46,303 INFO  org.apache.flink.runtime.taskexecutor.TaskExecutor           [] - Close JobManager connection for job 0c8cba22ec8579f06d492709a9798975."
+ ]
+}

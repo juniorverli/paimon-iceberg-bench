@@ -1,0 +1,639 @@
+{
+ "phase": "bulk",
+ "spec": {
+  "variant": "C",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 2.0,
+  "paimon_buckets": 2,
+  "pk": true
+ },
+ "run_id": "c-c10",
+ "rep": 1,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 34.0
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    5.5322265625,
+    7.1650390625,
+    6.56884765625
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       8.1Gi       1.8Gi       545Mi       5.4Gi       6.3Gi\nSwap:          8.0Gi       3.8Gi       4.2Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 6474,
+    "SwapTotal": 8191,
+    "SwapFree": 4289
+   },
+   "swap_pages": {
+    "pswpin": 8994861,
+    "pswpout": 20247400
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 61.0,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Discharging",
+      "capacity": "100"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 6502
+  },
+  "end": {
+   "load_avg": [
+    8.806640625,
+    7.77099609375,
+    6.8173828125
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi        10Gi       2.0Gi       522Mi       2.5Gi       3.5Gi\nSwap:          8.0Gi       3.9Gi       4.1Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 3631,
+    "SwapTotal": 8191,
+    "SwapFree": 4189
+   },
+   "swap_pages": {
+    "pswpin": 9006706,
+    "pswpout": 20295284
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 67.4,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Discharging",
+      "capacity": "100"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 3596
+  }
+ },
+ "started": "2026-12-12T10:08:22",
+ "memory_gate": {
+  "available_mb": 6478,
+  "swap_free_mb": 4289,
+  "psi_memory_some_avg60": 1.87,
+  "need_mb": 4553,
+  "at_first_check": {
+   "available_mb": 7411,
+   "swap_free_mb": 4190,
+   "psi_memory_some_avg60": 2.14,
+   "need_mb": 4553
+  },
+  "waited_s": 30.0,
+  "tm_configured_mb": 4096,
+  "tm_current_mb": 542
+ },
+ "flink_tm": [
+  {
+   "slots": 4,
+   "frameworkHeap": 134217728,
+   "taskHeap": 3014530163,
+   "frameworkOffHeap": 134217728,
+   "taskOffHeap": 0,
+   "networkMemory": 134217728,
+   "managedMemory": 179851757,
+   "jvmMetaspace": 268435456,
+   "jvmOverhead": 429496736,
+   "totalFlinkMemory": 3597035104,
+   "totalProcessMemory": 4294967296
+  }
+ ],
+ "input": {
+  "tpch": "duckdb 1.5.6 tpch sf=2.0",
+  "csv_bytes": {
+   "customer": 49103120,
+   "lineitem": 1556340483,
+   "nation": 2199,
+   "orders": 348760490,
+   "part": 49580536,
+   "partsupp": 237578674,
+   "region": 384,
+   "supplier": 2846802
+  }
+ },
+ "catalog_start": {
+  "namespace_existed": false,
+  "tables": [],
+  "objects_under_prefixes": 0
+ },
+ "ddl_wall_s": 5.107494831085205,
+ "cpu": {
+  "wall_s": 52.939027309417725,
+  "host_cores": 3.6645932095825997,
+  "pib_cores": 2.323851216248445,
+  "foreign_cores": 1.3407419933341551,
+  "psi": {
+   "memory_some": 0.0141,
+   "memory_full": 0.0136,
+   "io_some": 0.1905,
+   "io_full": 0.1531,
+   "cpu_some": 0.0468,
+   "cpu_full": 0.0
+  },
+  "busy": false
+ },
+ "swap_during_insert": {
+  "pswpin": 11712,
+  "pswpout": 46336
+ },
+ "insert_wall_s": 52.937777042388916,
+ "tables": {
+  "lineitem": {
+   "job_id": "ed65366acc3a0a0d09f3b99e4239dc5e",
+   "name": "insert-into_tgt.r_c_c10_sf2_0.lineitem",
+   "state": "FINISHED",
+   "duration_ms": 45947,
+   "start_ms": 1797070143422,
+   "end_ms": 1797070189369,
+   "vertices": [
+    {
+     "name": "Source: src_lineitem[1] -> ConstraintEnforcer[2]",
+     "role": "source",
+     "start_ms": 1797070143759,
+     "end_ms": 1797070161997,
+     "duration_ms": 18238,
+     "parallelism": 1,
+     "read_records": 11997996,
+     "write_records": 11997996,
+     "read_bytes": 0,
+     "write_bytes": 2269030496
+    },
+    {
+     "name": "IcebergStreamWriter",
+     "role": "writer",
+     "start_ms": 1797070162012,
+     "end_ms": 1797070188810,
+     "duration_ms": 26798,
+     "parallelism": 2,
+     "read_records": 11997996,
+     "write_records": 2,
+     "read_bytes": 2269030488,
+     "write_bytes": 3482
+    },
+    {
+     "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf2_0.lineitem: Writer",
+     "role": "committer",
+     "start_ms": 1797070188820,
+     "end_ms": 1797070189366,
+     "duration_ms": 546,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 3482,
+     "write_bytes": 0
+    }
+   ]
+  }
+ },
+ "tm_heap": {
+  "peak_used_mb": 2092.85546875,
+  "max_mb": 3004.0,
+  "samples": [
+   [
+    1797070138741,
+    79
+   ],
+   [
+    1797070139734,
+    79
+   ],
+   [
+    1797070140750,
+    79
+   ],
+   [
+    1797070141732,
+    79
+   ],
+   [
+    1797070142734,
+    79
+   ],
+   [
+    1797070143736,
+    79
+   ],
+   [
+    1797070144733,
+    79
+   ],
+   [
+    1797070145735,
+    79
+   ],
+   [
+    1797070146733,
+    79
+   ],
+   [
+    1797070147734,
+    79
+   ],
+   [
+    1797070148735,
+    79
+   ],
+   [
+    1797070149734,
+    79
+   ],
+   [
+    1797070150734,
+    79
+   ],
+   [
+    1797070151734,
+    79
+   ],
+   [
+    1797070152734,
+    79
+   ],
+   [
+    1797070153734,
+    922
+   ],
+   [
+    1797070154734,
+    922
+   ],
+   [
+    1797070155735,
+    922
+   ],
+   [
+    1797070156734,
+    922
+   ],
+   [
+    1797070157735,
+    922
+   ],
+   [
+    1797070158735,
+    922
+   ],
+   [
+    1797070159735,
+    922
+   ],
+   [
+    1797070160735,
+    922
+   ],
+   [
+    1797070161735,
+    922
+   ],
+   [
+    1797070162736,
+    922
+   ],
+   [
+    1797070163735,
+    149
+   ],
+   [
+    1797070164735,
+    149
+   ],
+   [
+    1797070165735,
+    149
+   ],
+   [
+    1797070166735,
+    149
+   ],
+   [
+    1797070167736,
+    149
+   ],
+   [
+    1797070168735,
+    149
+   ],
+   [
+    1797070169735,
+    149
+   ],
+   [
+    1797070170735,
+    149
+   ],
+   [
+    1797070171736,
+    149
+   ],
+   [
+    1797070172736,
+    149
+   ],
+   [
+    1797070173736,
+    907
+   ],
+   [
+    1797070174736,
+    907
+   ],
+   [
+    1797070175738,
+    907
+   ],
+   [
+    1797070176737,
+    907
+   ],
+   [
+    1797070177737,
+    907
+   ],
+   [
+    1797070178737,
+    907
+   ],
+   [
+    1797070179737,
+    907
+   ],
+   [
+    1797070180742,
+    907
+   ],
+   [
+    1797070181744,
+    907
+   ],
+   [
+    1797070182743,
+    907
+   ],
+   [
+    1797070183752,
+    2093
+   ],
+   [
+    1797070184743,
+    2093
+   ],
+   [
+    1797070185753,
+    2093
+   ],
+   [
+    1797070187035,
+    2093
+   ],
+   [
+    1797070187749,
+    2093
+   ],
+   [
+    1797070188743,
+    2093
+   ],
+   [
+    1797070189743,
+    2093
+   ],
+   [
+    1797070190743,
+    2093
+   ]
+  ],
+  "peak_used_mb_by_table": {
+   "lineitem": 2092.85546875
+  }
+ },
+ "job_seconds_sum": 45.947,
+ "makespan_s": 45.947,
+ "commits": [
+  {
+   "type": "iceberg_commit",
+   "t": 1797070189.345,
+   "table": "lineitem",
+   "checkpoint": 9223372036854775807,
+   "op": "append",
+   "duration_ms": 189.0,
+   "data_files": 2,
+   "data_records": 11997996,
+   "data_bytes": 313811727,
+   "delete_files": 0,
+   "delete_records": 0,
+   "delete_bytes": 0
+  }
+ ],
+ "polaris": [
+  {
+   "type": "polaris_create",
+   "t": 1797070136.283,
+   "table": null,
+   "status": 200,
+   "duration_ms": 461.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070136.357,
+   "table": null,
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070136.477,
+   "table": null,
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070136.597,
+   "table": null,
+   "status": 200,
+   "duration_ms": 19.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070136.72,
+   "table": null,
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070136.842,
+   "table": null,
+   "status": 200,
+   "duration_ms": 17.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070136.97,
+   "table": null,
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797070137.107,
+   "table": null,
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797070189.291,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 55.0
+  }
+ ],
+ "layout": {
+  "iceberg": {
+   "iceberg_metadata_json": {
+    "files": 9,
+    "bytes": 13463
+   },
+   "data": {
+    "files": 2,
+    "bytes": 313811727
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 8490
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4468
+   }
+  }
+ },
+ "layout_by_table": {
+  "part": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1364
+   }
+  },
+  "partsupp": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1140
+   }
+  },
+  "region": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1002
+   }
+  },
+  "nation": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1063
+   }
+  },
+  "supplier": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1252
+   }
+  },
+  "customer": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1316
+   }
+  },
+  "orders": {
+   "iceberg_metadata_json": {
+    "files": 1,
+    "bytes": 1389
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 2,
+    "bytes": 313811727
+   },
+   "iceberg_metadata_json": {
+    "files": 2,
+    "bytes": 4937
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 8490
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 4468
+   }
+  }
+ },
+ "layout_total": {
+  "files": 13,
+  "bytes": 313838148
+ },
+ "interference": false,
+ "finished": "2026-12-12T10:09:53"
+}

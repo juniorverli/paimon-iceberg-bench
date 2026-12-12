@@ -129,9 +129,56 @@ def bulk_summary(runs: list[dict]) -> list[dict]:
                 "polaris_commit_ms_median": med(polaris),
                 "verified": all(r.get("verify", {}).get("all_ok") for r in rs),
                 "interference_runs": sum(bool(r["interference"]) for r in rs),
+                "tm_process_mb": med([tm_mb(r) for r in rs]),
+                "psi_memory_some_max": max(
+                    (r["cpu"].get("psi", {}).get("memory_some", 0) for r in rs), default=None
+                ),
+                "foreign_cores_max": max(r["cpu"]["foreign_cores"] for r in rs),
             }
         )
     return out
+
+
+def tm_mb(r: dict) -> float | None:
+    cfg = r.get("flink_tm") or []
+    return sum(c.get("totalProcessMemory", 0) for c in cfg) / 2**20 if cfg else None
+
+
+def paired_ratios(runs: list[dict], ref: str = "A") -> list[dict]:
+    """Per scale factor and repetition: each variant's write time divided by the reference variant's in the same
+    repetition (runs of one repetition are back to back, so they share the host's state more than runs far apart)."""
+    by = {(r["spec"]["sf"], r["rep"], r["spec"]["variant"]): r["job_seconds_sum"] for r in runs}
+    out = []
+    for (sf, rep, v), secs in sorted(by.items()):
+        base = by.get((sf, rep, ref))
+        if v != ref and base:
+            out.append({"sf": sf, "rep": rep, "variant": v, "reference": ref, "ratio": secs / base})
+    return out
+
+
+def overlap(a: tuple[float, float], b: tuple[float, float]) -> bool:
+    return a[0] <= b[1] and b[0] <= a[1]
+
+
+def ranking_note(summary: list[dict]) -> list[str]:
+    """For each scale factor: which pairs of variants have non-overlapping write-time ranges (min-max)."""
+    notes = []
+    for sf in sorted({s["sf"] for s in summary}):
+        rows = {s["variant"]: s for s in summary if s["sf"] == sf}
+        for a, b in (("A", "B"), ("A", "C"), ("B", "C")):
+            if a in rows and b in rows:
+                ra = (rows[a]["job_seconds_sum_min"], rows[a]["job_seconds_sum_max"])
+                rb = (rows[b]["job_seconds_sum_min"], rows[b]["job_seconds_sum_max"])
+                if overlap(ra, rb):
+                    notes.append(
+                        f"SF{sf:g}: {a} and {b} overlap ({ra[0]:.1f}-{ra[1]:.1f} s vs {rb[0]:.1f}-{rb[1]:.1f} s): no ranking"
+                    )
+                else:
+                    faster = a if ra[1] < rb[0] else b
+                    notes.append(
+                        f"SF{sf:g}: {a} and {b} do not overlap ({ra[0]:.1f}-{ra[1]:.1f} s vs {rb[0]:.1f}-{rb[1]:.1f} s): {faster} faster in every run"
+                    )
+    return notes
 
 
 def _bar_groups(ax, data: dict[tuple[float, str], list[float]], ylabel: str, title: str) -> None:
@@ -148,7 +195,11 @@ def _bar_groups(ax, data: dict[tuple[float, str], list[float]], ylabel: str, tit
             ys.append(m)
             lo.append(m - min(vals))
             hi.append(max(vals) - m)
-        ax.bar(xs, ys, w, yerr=[lo, hi], color=COLORS[v], label=LABEL[v], capsize=3)
+        ax.bar(xs, ys, w, yerr=[lo, hi], color=COLORS[v], label=LABEL[v], capsize=3, alpha=0.85)
+        # every run as a point on its bar
+        for x, sf in zip(xs, [sf for sf in sfs if data.get((sf, v))], strict=True):
+            vals = data[(sf, v)]
+            ax.scatter([x] * len(vals), vals, s=9, color="#222", zorder=3)
     ax.set_xticks(range(len(sfs)), [f"SF{sf:g}" for sf in sfs])
     ax.set_ylabel(ylabel)
     ax.set_title(title)
@@ -241,9 +292,16 @@ def render(runs_dir: Path, out_dir: Path) -> None:
     bulk = load(runs_dir, "bulk-")
     if bulk:
         write_csv(out_dir / "bulk_per_table.csv", bulk_tables(bulk))
-        write_csv(out_dir / "bulk_summary.csv", bulk_summary(bulk))
+        summ = bulk_summary(bulk)
+        write_csv(out_dir / "bulk_summary.csv", summ)
+        write_csv(out_dir / "bulk_paired_ratios.csv", paired_ratios(bulk))
         chart_bulk(bulk, out_dir, run_meta(bulk))
-        (out_dir / "bulk_summary.md").write_text(bulk_markdown(bulk))
+        (out_dir / "bulk_summary.md").write_text(
+            bulk_markdown(bulk) + "\n" + "\n".join(f"- {n}" for n in ranking_note(summ)) + "\n"
+        )
+    sf3 = out_dir / "sf3-tm6144m"
+    if sf3.is_dir() and load(sf3, "bulk-"):
+        (sf3 / "bulk_summary.md").write_text(bulk_markdown(load(sf3, "bulk-")))
     try:
         from . import report_stream
     except ImportError:

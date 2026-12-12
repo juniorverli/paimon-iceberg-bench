@@ -162,6 +162,7 @@ def container_mem_mb(name: str) -> float | None:
 # Pre-run gate: a timed run starts only when the host is not paging.
 PSI_SOME_AVG60_MAX = 5.0  # percent, /proc/pressure/memory "some avg60"
 SWAP_FREE_MIN_MB = 1024
+DISK_FREE_MIN_GB = 20.0  # free space on the filesystem that holds the container storage and data/
 
 
 def psi_avg60(resource: str = "memory", kind: str = "some") -> float:
@@ -177,12 +178,14 @@ def host_ok(need_mb: int) -> tuple[bool, dict]:
         "available_mb": m.get("MemAvailable", 0),
         "swap_free_mb": m.get("SwapFree", 0),
         "psi_memory_some_avg60": psi_avg60(),
+        "disk_free_gb": round(shutil.disk_usage(str(config.ROOT)).free / 1e9, 1),
         "need_mb": need_mb,
     }
     ok = (
         state["available_mb"] >= need_mb
         and state["psi_memory_some_avg60"] < PSI_SOME_AVG60_MAX
         and state["swap_free_mb"] >= SWAP_FREE_MIN_MB
+        and state["disk_free_gb"] >= DISK_FREE_MIN_GB
     )
     return ok, state
 

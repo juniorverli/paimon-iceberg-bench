@@ -63,8 +63,6 @@ def paimon_table_options(spec: RunSpec, table: str) -> str:
         "file.compression": "zstd",
         "file.compression.zstd-level": "1",
         "parquet.block.size": str(ROW_GROUP_BYTES),
-        "snapshot.num-retained.min": "5",
-        "snapshot.num-retained.max": "20",
     }
     if spec.fc_delta_commits is not None:
         opts["full-compaction.delta-commits"] = str(spec.fc_delta_commits)
@@ -123,8 +121,16 @@ def insert_sql(spec: RunSpec, sf_dir_in_container: str, tables: list[str] | None
     ns = spec.namespace
     tables = tables or config.TABLES
     cat, _ = target_catalog(spec)
+    # Diagnostic only (PIB_BULK_STREAMING_CHECKPOINT_S): run the same load as a bounded streaming job with periodic
+    # checkpoints, to show that Iceberg's per-checkpoint writer state, not the data volume, sets its heap need.
+    ck = os.environ.get("PIB_BULK_STREAMING_CHECKPOINT_S")
+    mode = (
+        ["SET 'execution.runtime-mode' = 'streaming';", f"SET 'execution.checkpointing.interval' = '{ck}s';"]
+        if ck
+        else ["SET 'execution.runtime-mode' = 'batch';"]
+    )
     out = [
-        "SET 'execution.runtime-mode' = 'batch';",
+        *mode,
         "SET 'table.dml-sync' = 'true';",
         "SET 'parallelism.default' = '2';",
         cat,

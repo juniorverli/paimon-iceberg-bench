@@ -24,7 +24,7 @@ from . import (
 from .config import RunSpec
 
 # Host memory that must stay free on top of what the task manager can still grow into.
-MEM_MARGIN_MB = int(__import__("os").environ.get("PIB_MEM_MARGIN_MB", "1500"))
+MEM_MARGIN_MB = int(__import__("os").environ.get("PIB_MEM_MARGIN_MB", "1000"))
 
 
 def log(msg: str) -> None:
@@ -213,7 +213,7 @@ def bulk_run(
     }
     log(f"== bulk {spec.variant} sf={spec.sf} rep={rep}")
     flink.ensure_cluster()
-    res["memory_gate"] = memory_gate()
+    res["memory_gate"] = memory_gate() if rep > 0 else None  # rep 0 = untimed warm-up
     res["flink_tm"] = flinkmetrics.tm_memory_config()
     res["env"]["start"] = env.snapshot()  # after any wait for memory
     res["input"] = input_record(spec.sf)

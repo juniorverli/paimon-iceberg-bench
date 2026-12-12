@@ -81,10 +81,18 @@ def checkpoint_history(job_id: str) -> dict:
     return {"counts": c.get("counts", {}), "history": hist}
 
 
+def live_taskmanagers(max_silence_ms: int = 30_000) -> list[dict]:
+    """Registered task managers with a recent heartbeat. A dead one stays registered until the heartbeat
+    timeout (600 s here) expires, so it must not be counted."""
+    import time
+
+    now = time.time() * 1000
+    tms = requests.get(f"{config.FLINK_REST}/taskmanagers", timeout=5).json()["taskmanagers"]
+    return [t for t in tms if now - t.get("timeSinceLastHeartbeat", 0) < max_silence_ms]
+
+
 def _tm_ids() -> list[str]:
-    return [
-        t["id"] for t in requests.get(f"{config.FLINK_REST}/taskmanagers", timeout=5).json()["taskmanagers"]
-    ]
+    return [t["id"] for t in live_taskmanagers()]
 
 
 def tm_heap() -> dict:

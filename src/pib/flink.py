@@ -131,9 +131,10 @@ def ensure_cluster(timeout: float = 120) -> None:
     """Make sure a task manager with free slots is registered; restart the container if it died."""
 
     def slots() -> int:
+        from . import flinkmetrics
+
         try:
-            tms = requests.get(f"{config.FLINK_REST}/taskmanagers", timeout=5).json()["taskmanagers"]
-            return sum(t["freeSlots"] for t in tms)
+            return sum(t["freeSlots"] for t in flinkmetrics.live_taskmanagers())
         except (requests.RequestException, KeyError):
             return 0
 

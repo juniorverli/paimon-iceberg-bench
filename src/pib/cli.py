@@ -180,6 +180,18 @@ def cmd_stream(a) -> None:
                     pass
 
 
+def cmd_interop(a) -> None:
+    from . import interop
+
+    res = interop.run(a.duckdb, config.RESULTS_DIR / "interop" / "duckdb_read_check.json")
+    for v, per in res["results"].items():
+        for ver, r in per.items():
+            bad = {t: c.get("error", c.get("detail")) for t, c in r.get("tables", {}).items() if not c["ok"]}
+            print(
+                f"{v} read by DuckDB {ver}: {'ok' if r['ok'] else 'FAILED'} {r.get('error', '')[:300]} {str(bad)[:600]}"
+            )
+
+
 def cmd_report(a) -> None:
     from . import report
 
@@ -232,6 +244,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", help="directory for the run JSON files (default: results/runs)")
     p.add_argument("--force", action="store_true")
     p.set_defaults(fn=cmd_stream)
+    p = sub.add_parser("interop", help="can other DuckDB versions read B's Iceberg view and C's tables?")
+    p.add_argument(
+        "--duckdb", nargs="+", default=["2.0.1"], help="DuckDB versions to try besides the project's"
+    )
+    p.set_defaults(fn=cmd_interop)
     sub.add_parser("report", help="render CSV, charts and tables from results/runs").set_defaults(
         fn=cmd_report
     )
