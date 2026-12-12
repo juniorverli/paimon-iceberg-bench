@@ -32,8 +32,8 @@ def compose_cmd() -> list[str]:
 STACK_ENV = config.ROOT / "build" / "stack.env"
 
 # Memory limits (MB) per service; the task manager's follows FLINK_TM_MEM. See compose.yaml.
-LIMITS_MB = {"RUSTFS": 256, "POLARIS": 512, "KAFKA": 1024, "JM": 1152, "SPARK": 1536}
-TM_LIMIT_EXTRA_MB = 128
+LIMITS_MB = {"RUSTFS": 256, "POLARIS": 512, "KAFKA": 640, "JM": 1152, "SPARK": 1536}
+TM_LIMIT_EXTRA_MB = 512
 
 
 def stack_settings(tm_mb: int, swap: bool) -> dict[str, str]:

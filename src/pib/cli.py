@@ -202,6 +202,17 @@ def cmd_interop(a) -> None:
             )
 
 
+def cmd_queue(a) -> int:
+    from . import runqueue
+
+    return {
+        "run": lambda: runqueue.cmd_run(keep_stack=a.keep_stack),
+        "start": runqueue.cmd_start,
+        "status": runqueue.cmd_status,
+        "stop": runqueue.cmd_stop,
+    }[a.action]()
+
+
 def cmd_report(a) -> None:
     from . import report
 
@@ -265,16 +276,23 @@ def main(argv: list[str] | None = None) -> int:
         "--duckdb", nargs="+", default=["2.0.1"], help="DuckDB versions to try besides the project's"
     )
     p.set_defaults(fn=cmd_interop)
+    p = sub.add_parser("queue", help="run the plan in queue.toml unattended and resumably")
+    p.add_argument(
+        "action", choices=["run", "start", "status", "stop"],
+        help="run: in this terminal; start: detached, logging to results/queue.log; status; stop",
+    )  # fmt: skip
+    p.add_argument("--keep-stack", action="store_true", help="run: leave the stack up at the end")
+    p.set_defaults(fn=cmd_queue)
     sub.add_parser("report", help="render CSV, charts and tables from results/runs").set_defaults(
         fn=cmd_report
     )
     a = ap.parse_args(argv)
     try:
-        a.fn(a)
+        rc = a.fn(a)
     except env.HostNotReady as exc:
         print(f"STOPPED: {exc}", file=sys.stderr, flush=True)
         return 3
-    return 0
+    return rc if isinstance(rc, int) else 0
 
 
 if __name__ == "__main__":

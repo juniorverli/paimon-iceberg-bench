@@ -61,8 +61,8 @@ Identical for all variants unless a row says otherwise. Everything not listed is
 | Setting | Value | Why |
 |---|---|---|
 | Parallelism | 2 (one task manager, 4 slots) | fits the laptop; equal for all |
-| Task manager memory | phase 1: 4096 MB for SF1 and SF2, 6144 MB for the SF3 runs; phase 2 at SF0.1: 2048 MB with a 2176 MB container limit and no swap (the SF0.01 correctness runs used 4096 MB) | phase 1: see "The SF3 Iceberg out-of-memory failure"; phase 2: the host was evicting pages during 4096 MB runs, and SF0.1 needs far less (C's peak heap scales with rows per checkpoint) |
-| Container memory limits (phase 2) | job manager 1152 MB, Kafka 1024 MB, Polaris 512 MB, RustFS 256 MB, no swap for any container of the stack | see "Host control and invalid runs" |
+| Task manager memory | phase 1: 4096 MB for SF1 and SF2, 6144 MB for the SF3 runs; phase 2 at SF0.1: 2048 MB with a 2560 MB container limit and no swap (the SF0.01 correctness runs used 4096 MB) | phase 1: see "The SF3 Iceberg out-of-memory failure"; phase 2: the host was evicting pages during 4096 MB runs, and SF0.1 needs far less (C's peak heap scales with rows per checkpoint) |
+| Container memory limits (phase 2) | task manager 2560 MB, job manager 1152 MB, Kafka 640 MB, Polaris 512 MB, RustFS 256 MB, no swap for any container of the stack | see "Host control and invalid runs" |
 | `taskmanager.memory.managed.fraction` | 0.05 (default 0.4) | none of the sinks use Flink managed memory here; the writers need task heap |
 | `taskmanager.memory.network.max` | 128 MB | small job graphs; leaves heap for the writers |
 | `heartbeat.timeout` | 600 s (default 50 s) | the host is shared; a task manager stalled by paging should not be declared dead |
@@ -124,7 +124,7 @@ The laptop is shared with other work that this benchmark does not control. The h
 
 1. Waits before every timed run until the host has room for the task manager to grow to its configured size plus 1 GB, memory pressure (PSI "some", 60 s average) is below 5 %, the kernel is not evicting pages (swap-out at most 25 pages/s over a 30 s window, from `/proc/vmstat`) and at least 20 GB of disk is free. Swap occupancy and host swap-in are recorded but not gated on: on this host swap stays full of stale pages for hours, and other processes touching their old pages keep swap-in at 50 to 1000 pages/s even when nothing is evicted. The gate gives up after 20 minutes and the command stops with a message rather than holding the stack up. If this project's idle Flink JVMs hold more than 300 MB of swap, they are restarted first (the untimed initial load of every change-stream run warms them up again); a run that starts on paged-out JVMs would pay the swap-ins inside its measured window. The state at start, how long it waited and any restart are stored with the run. The DuckDB read-back after a run waits behind the same gate.
 2. Measures, during the measured window, CPU time of everything that is not this stack (cgroups), pressure-stall time (PSI) of the host and of each of this stack's containers, and paging of the host and of each container. **Validity rule** (`src/pib/validity.py`, frozen on 2026-12-12 before the decisive change-stream series was measured; every run of a series is judged by the same rule, also when the report is rebuilt): a run is rejected if, during its measured window, any container of the stack was stalled on memory for more than 5 %, on CPU for more than 2 % or on IO for more than 5 % of the window (cgroup PSI "some"), the stack's containers paged more than 25 pages/s on average, other processes used more than 3 cores, or another container was busy at the start or end. The CPU and IO thresholds are about 3 to 4 times the highest per-container value of a baseline taken on the quietest stretch available (`results/diag/baseline-psi/`). Host-wide PSI and paging are stored next to every verdict but are not part of the rule: with no swap for the stack they mostly count other processes stalling on their own swapped-out pages. Rejected runs are kept in `results/invalid/` with the reason and listed in the results. Runs recorded before the per-container measurements existed cannot be judged by this rule and count as rejected.
-3. Phase 2 runs with a hard memory limit on every container and no swap for them (compose `mem_limit`, and `memswap_limit` equal to it, which gives `memory.swap.max = 0` on each container's cgroup): task manager 2176 MB (process size 2048 MB), job manager 1152 MB (process size 896 MB, plus the SQL client that runs inside it), Kafka 1024 MB (heap 320 MB; its limit also covers metaspace, direct buffers and the page cache charged to its cgroup: at 512 MB it was OOM-killed by its own limit once, and that run is rejected), Polaris 512 MB (heap 256 MB), RustFS 256 MB; 5 GiB in total, the same for every variant. Why: the host is shared and evicted pages continuously while other work ran; before this, the measured JVMs were paged out and back in during every run window (up to about 1000 pages/s for the stack's own containers), and every such run was invalid. Without swap the measured services stay resident, as on a server without swap; under pressure the host pages other processes instead, or its `earlyoom` stops this stack, which counts as a failed run. The setting exists only in `compose.yaml` and disappears with the stack. The limits and each container's memory use are stored with every run.
+3. Phase 2 runs with a hard memory limit on every container and no swap for them (compose `mem_limit`, and `memswap_limit` equal to it, which gives `memory.swap.max = 0` on each container's cgroup): task manager 2560 MB (process size 2048 MB), job manager 1152 MB (process size 896 MB, plus the SQL client that runs inside it), Kafka 640 MB (heap 320 MB; its limit also covers metaspace, direct buffers and the page cache charged to its cgroup), Polaris 512 MB (heap 256 MB), RustFS 256 MB; 5 GiB in total, the same for every variant. The limits were adjusted twice while the decisive series ran, each time after a container was OOM-killed by its own limit and the run aborted: Kafka 512 MB to 1024 MB (15:35), then task manager 2176 MB to 2560 MB and Kafka 1024 MB to 640 MB (16:3x; the task manager's JVM settings did not change, and a warm task manager uses about 2 GB of anonymous memory, so C's batch initial load had pushed it over 2176 MB). Runs completed before a change recorded no stopped container and no OOM kill in any container, so they are kept. Why: the host is shared and evicted pages continuously while other work ran; before this, the measured JVMs were paged out and back in during every run window (up to about 1000 pages/s for the stack's own containers), and every such run was invalid. Without swap the measured services stay resident, as on a server without swap; under pressure the host pages other processes instead, or its `earlyoom` stops this stack, which counts as a failed run. The setting exists only in `compose.yaml` and disappears with the stack. The limits and each container's memory use are stored with every run.
 4. Records every foreign container and `free -h` at the start and end of each run.
 
 ### Statistics
@@ -156,21 +156,23 @@ INTEROP_SECTION
 
 ## Reproduce
 
-Requirements: Linux (arm64 or amd64), Docker or rootless Podman with a compose implementation, [uv](https://docs.astral.sh/uv/), about 10 GB of free RAM (12 GB for the SF3 runs) and 40 GB of free disk.
+Requirements: Linux (arm64 or amd64), Docker or rootless Podman with a compose implementation, [uv](https://docs.astral.sh/uv/), about 6 GB of free RAM for the change-stream steps (the stack is capped at 5 GiB), about 8 GB for the bulk steps (4 GB task manager), and 40 GB of free disk. Python and all tools are pinned by `uv.lock`.
+
+The whole measurement plan is one declarative file, [`queue.toml`](queue.toml), run by one command that needs no supervision:
 
 ```sh
 uv sync
-uv run pib up --tm-mem 4096m                 # build the Flink image, start RustFS, Polaris, Kafka, Flink; bootstrap Polaris
-uv run pib bulk --sf 2 1 --reps 3            # phase 1 (includes an untimed warm-up)
-uv run pib bulk --sf 1 --reps 5 --no-warmup
-docker compose --profile maintenance build spark   # only for --maintenance
-uv run pib stream catchup --sf 1 --events 300000 --reps 3 --maintenance
-uv run pib stream sweep --sf 0.1 --rate 500 --duration 300 --reps 3
-uv run pib interop --duckdb 2.0.1            # which DuckDB versions read B's and C's Iceberg tables
-uv run pib report                            # CSV, charts and tables under results/
-uv run pib down -v                           # stop the stack and delete its volumes
-uv run pytest                                # unit tests (no stack needed)
+uv run pib queue start      # detached: survives the terminal; log in results/queue.log
+uv run pib queue status     # per step and configuration: valid/needed, attempts/cap, last outcome and reason
+uv run pib queue stop       # SIGTERM: the runner brings the stack down and exits
+uv run pib queue run        # the same in the foreground
+uv run pib report           # CSV, charts and tables under results/ from the stored runs
+uv run pytest               # unit tests (no stack needed)
 ```
+
+The queue brings the stack up with each step's settings (and recreates it when a step needs other ones), warms it up, runs every missing repetition, and brings the stack down with its volumes at the end (`data/` is kept). It is resumable: state is on disk, a repetition counts as done when its run file exists and the frozen validity rule accepts it, stored runs the rule rejects are set aside at start and repeated, and each configuration has an attempt cap (2 x the repetitions it needs). When the host gate gives up (20 minutes) the queue waits and tries the same run again, up to an overall deadline (`deadline_hours` in `queue.toml`). It can be started by hand, also overnight; a second runner refuses to start while one is active.
+
+Single runs, for development: `pib up [--tm-mem 4096m] [--stack-swap]`, `pib bulk --sf 1`, `pib stream sweep|catchup ...`, `pib interop --duckdb 2.0.1`, `pib down -v`.
 
 With Podman and no `docker` binary, the harness uses the Podman socket and a standalone `docker-compose` binary (`src/pib/stack.py`). Every run is a JSON file under `results/runs/` with its full environment record. All credentials in `compose.yaml` and `src/pib/config.py` are throwaway local defaults for a stack bound to 127.0.0.1; they are not secrets and must not be reused.
 
