@@ -40,7 +40,7 @@
    "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
    "device_model": null,
    "rotational": null,
-   "free_gb": 66.9
+   "free_gb": 69.2
   },
   "versions": {
    "flink": "2.2.2",
@@ -55,33 +55,33 @@
   },
   "start": {
    "load_avg": [
-    2.3251953125,
-    3.3505859375,
-    3.9033203125
+    7.18017578125,
+    6.20068359375,
+    6.7294921875
    ],
-   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       9.5Gi       3.3Gi       1.2Gi       3.3Gi       5.0Gi\nSwap:          8.0Gi       6.9Gi       1.1Gi",
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       7.8Gi       803Mi       781Mi       7.1Gi       6.7Gi\nSwap:          8.0Gi       4.3Gi       3.7Gi",
    "meminfo_mb": {
     "MemTotal": 14781,
-    "MemAvailable": 5080,
+    "MemAvailable": 6842,
     "SwapTotal": 8191,
-    "SwapFree": 1104
+    "SwapFree": 3772
    },
    "swap_pages": {
-    "pswpin": 19075892,
-    "pswpout": 35622402
+    "pswpin": 24305168,
+    "pswpout": 43908365
    },
    "all_foreign_containers": [
     "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
    ],
    "thermal_power": {
-    "max_temp_c": 54.6,
+    "max_temp_c": 61.0,
     "power_supply": {
      "ucsi-source-psy-pmic_glink.ucsi.01": {
       "status": "Not charging",
       "online": "0"
      },
      "BAT1": {
-      "status": "Discharging",
+      "status": "Unknown",
       "capacity": "80"
      },
      "ucsi-source-psy-pmic_glink.ucsi.02": {
@@ -94,30 +94,30 @@
     }
    },
    "foreign_containers": [],
-   "mem_available_mb": 5080
+   "mem_available_mb": 6809
   },
   "end": {
    "load_avg": [
-    7.7060546875,
-    6.3173828125,
-    5.0263671875
+    6.947265625,
+    9.60400390625,
+    8.29736328125
    ],
-   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       9.7Gi       1.0Gi       692Mi       4.9Gi       4.7Gi\nSwap:          8.0Gi       7.5Gi       483Mi",
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       9.8Gi       353Mi       763Mi       5.6Gi       4.6Gi\nSwap:          8.0Gi       5.5Gi       2.5Gi",
    "meminfo_mb": {
     "MemTotal": 14781,
-    "MemAvailable": 4860,
+    "MemAvailable": 4752,
     "SwapTotal": 8191,
-    "SwapFree": 483
+    "SwapFree": 2601
    },
    "swap_pages": {
-    "pswpin": 19584356,
-    "pswpout": 36469669
+    "pswpin": 24903503,
+    "pswpout": 45434606
    },
    "all_foreign_containers": [
     "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
    ],
    "thermal_power": {
-    "max_temp_c": 54.6,
+    "max_temp_c": 66.2,
     "power_supply": {
      "ucsi-source-psy-pmic_glink.ucsi.01": {
       "status": "Not charging",
@@ -137,26 +137,40 @@
     }
    },
    "foreign_containers": [],
-   "mem_available_mb": 4880
+   "mem_available_mb": 4754
   }
  },
- "started": "2026-12-12T12:24:15",
+ "started": "2026-12-12T13:40:08",
  "memory_gate": {
-  "available_mb": 5080,
-  "swap_free_mb": 1103,
-  "psi_memory_some_avg60": 0.18,
-  "disk_free_gb": 69.3,
-  "need_mb": 2490,
-  "at_first_check": {
-   "available_mb": 4915,
-   "swap_free_mb": 692,
-   "psi_memory_some_avg60": 4.89,
-   "disk_free_gb": 66.9,
-   "need_mb": 2490
+  "available_mb": 6854,
+  "psi_memory_some_avg60": 4.16,
+  "paging_per_s": {
+   "pswpin": 597.1,
+   "pswpout": 12.8
   },
-  "waited_s": 450.0,
+  "disk_free_gb": 72.2,
+  "swap_free_mb": 3772,
+  "need_mb": 4547,
+  "at_first_check": {
+   "available_mb": 6854,
+   "psi_memory_some_avg60": 4.16,
+   "paging_per_s": {
+    "pswpin": 597.1,
+    "pswpout": 12.8
+   },
+   "disk_free_gb": 72.2,
+   "swap_free_mb": 3772,
+   "need_mb": 4547
+  },
+  "waited_s": 30.0,
   "tm_configured_mb": 4096,
-  "tm_current_mb": 2606
+  "tm_current_mb": 549,
+  "flink_restarted": {
+   "swap_held_mb": {
+    "pib-flink-jobmanager-1": 778,
+    "pib-flink-taskmanager-1": 1830
+   }
+  }
  },
  "flink_tm": [
   {
@@ -208,11 +222,11 @@
  "catalog_start": {
   "namespace_existed": false,
   "tables": [],
-  "objects_under_prefixes": 9
+  "objects_under_prefixes": 0
  },
  "initial_load": {
-  "wall_s": 19.79327917098999,
-  "job_seconds_sum": 9.081
+  "wall_s": 20.315128087997437,
+  "job_seconds_sum": 9.829
  },
  "layout_after_load": {
   "paimon": {
@@ -226,11 +240,11 @@
    },
    "paimon_manifest": {
     "files": 8,
-    "bytes": 19069
+    "bytes": 19054
    },
    "paimon_manifest_list": {
     "files": 16,
-    "bytes": 19374
+    "bytes": 19362
    },
    "paimon_schema": {
     "files": 8,
@@ -247,102 +261,107 @@
   "lineitem": 119909
  },
  "cpu": {
-  "wall_s": 310.4364275932312,
-  "host_cores": 2.7382740053749246,
-  "pib_cores": 0.5509856086352204,
-  "foreign_cores": 2.187288396739704,
+  "wall_s": 309.7519042491913,
+  "host_cores": 2.722565990495285,
+  "pib_cores": 0.5653049314561467,
+  "foreign_cores": 2.157261059039138,
   "psi": {
-   "memory_some": 0.0732,
-   "memory_full": 0.0664,
-   "io_some": 0.2215,
-   "io_full": 0.181,
-   "cpu_some": 0.1297,
+   "memory_some": 0.0914,
+   "memory_full": 0.0817,
+   "io_some": 0.2232,
+   "io_full": 0.1696,
+   "cpu_some": 0.0964,
    "cpu_full": 0.0
   },
+  "paging_per_s": {
+   "pswpin": 1863.5,
+   "pswpout": 4747.5
+  },
+  "stack_paging_per_s": 1072.8,
   "busy": true
  },
  "swap_during_stream": {
-  "pswpin": 335639,
-  "pswpout": 818812
+  "pswpin": 577244,
+  "pswpout": 1470537
  },
  "job": {
-  "job_id": "d88b7efd4cbb100e3a77c2f7270f96eb",
+  "job_id": "9a27866e72f6a36cecc867ddc73ddcdb",
   "name": "pib-stream-a-c10-fc0",
   "state": "FINISHED",
-  "duration_ms": 304998,
-  "start_ms": 1797078738173,
-  "end_ms": 1797079043171,
+  "duration_ms": 301833,
+  "start_ms": 1797082893313,
+  "end_ms": 1797083195146,
   "vertices": [
    {
     "name": "Source: k_orders[1] -> Calc[2] -> ConstraintEnforcer[3] -> Map",
     "role": "source",
-    "start_ms": 1797078738434,
-    "end_ms": 1797079042905,
-    "duration_ms": 304471,
+    "start_ms": 1797082893554,
+    "end_ms": 1797083195141,
+    "duration_ms": 301587,
     "parallelism": 2,
     "read_records": 30242,
     "write_records": 39973,
-    "read_bytes": 10338637,
-    "write_bytes": 5591815
+    "read_bytes": 10339932,
+    "write_bytes": 5590905
    },
    {
     "name": "Source: k_lineitem[4] -> Calc[5] -> ConstraintEnforcer[6] -> Map",
     "role": "source",
-    "start_ms": 1797078738435,
-    "end_ms": 1797079042895,
-    "duration_ms": 304460,
+    "start_ms": 1797082893555,
+    "end_ms": 1797083195144,
+    "duration_ms": 301589,
     "parallelism": 2,
     "read_records": 119909,
     "write_records": 158122,
-    "read_bytes": 62983476,
-    "write_bytes": 29710432
+    "read_bytes": 62988348,
+    "write_bytes": 29709392
    },
    {
     "name": "Writer : orders",
     "role": "writer",
-    "start_ms": 1797078738435,
-    "end_ms": 1797079042906,
-    "duration_ms": 304471,
+    "start_ms": 1797082893555,
+    "end_ms": 1797083195146,
+    "duration_ms": 301591,
     "parallelism": 2,
     "read_records": 39973,
     "write_records": 62,
-    "read_bytes": 5594299,
-    "write_bytes": 158454
+    "read_bytes": 5593389,
+    "write_bytes": 157568
    },
    {
     "name": "Global Committer : orders -> end: Writer",
     "role": "committer",
-    "start_ms": 1797078738435,
-    "end_ms": 1797079043138,
-    "duration_ms": 304703,
+    "start_ms": 1797082893555,
+    "end_ms": 1797083195144,
+    "duration_ms": 301589,
     "parallelism": 1,
     "read_records": 62,
     "write_records": 0,
-    "read_bytes": 160836,
+    "read_bytes": 159950,
     "write_bytes": 0
    },
    {
     "name": "Writer : lineitem",
     "role": "writer",
-    "start_ms": 1797078738435,
-    "end_ms": 1797079042910,
-    "duration_ms": 304475,
+    "start_ms": 1797082893555,
+    "end_ms": 1797083195144,
+    "duration_ms": 301589,
     "parallelism": 2,
     "read_records": 158122,
     "write_records": 62,
-    "read_bytes": 29712916,
-    "write_bytes": 198630
+    "read_bytes": 29711876,
+    "write_bytes": 194746
    },
    {
     "name": "Global Committer : lineitem -> end: Writer",
     "role": "committer",
-    "start_ms": 1797078738435,
-    "end_ms": 1797079043169,
-    "duration_ms": 304734,
+    "start_ms": 1797082893555,
+    "end_ms": 1797083195144,
+    "duration_ms": 301589,
     "parallelism": 1,
     "read_records": 62,
     "write_records": 0,
-    "read_bytes": 201012,
+    "read_bytes": 197128,
     "write_bytes": 0
    }
   ]
@@ -359,9 +378,9 @@
    {
     "id": 31,
     "status": "COMPLETED",
-    "trigger_ms": 1797079042842,
-    "e2e_ms": 8,
-    "state_bytes": 19846,
+    "trigger_ms": 1797083194741,
+    "e2e_ms": 6,
+    "state_bytes": 17542,
     "processed_bytes": 0,
     "persisted_bytes": 0,
     "final": false
@@ -369,1158 +388,1122 @@
    {
     "id": 30,
     "status": "COMPLETED",
-    "trigger_ms": 1797079036986,
-    "e2e_ms": 5550,
-    "state_bytes": 14946,
-    "processed_bytes": 4706,
+    "trigger_ms": 1797083185974,
+    "e2e_ms": 53,
+    "state_bytes": 13582,
+    "processed_bytes": 1875,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 29,
     "status": "COMPLETED",
-    "trigger_ms": 1797079026986,
-    "e2e_ms": 706,
-    "state_bytes": 17674,
-    "processed_bytes": 0,
+    "trigger_ms": 1797083175975,
+    "e2e_ms": 46,
+    "state_bytes": 15754,
+    "processed_bytes": 1039,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 28,
     "status": "COMPLETED",
-    "trigger_ms": 1797079016986,
-    "e2e_ms": 1167,
-    "state_bytes": 16378,
-    "processed_bytes": 0,
+    "trigger_ms": 1797083165975,
+    "e2e_ms": 49,
+    "state_bytes": 24934,
+    "processed_bytes": 9746,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 27,
     "status": "COMPLETED",
-    "trigger_ms": 1797079006986,
-    "e2e_ms": 42,
-    "state_bytes": 21674,
-    "processed_bytes": 4831,
+    "trigger_ms": 1797083155975,
+    "e2e_ms": 47,
+    "state_bytes": 14830,
+    "processed_bytes": 4706,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 26,
     "status": "COMPLETED",
-    "trigger_ms": 1797078996986,
-    "e2e_ms": 97,
-    "state_bytes": 11338,
-    "processed_bytes": 1052,
+    "trigger_ms": 1797083145975,
+    "e2e_ms": 34,
+    "state_bytes": 20718,
+    "processed_bytes": 3751,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 25,
     "status": "COMPLETED",
-    "trigger_ms": 1797078986986,
-    "e2e_ms": 834,
-    "state_bytes": 15778,
-    "processed_bytes": 4706,
+    "trigger_ms": 1797083135975,
+    "e2e_ms": 52,
+    "state_bytes": 9142,
+    "processed_bytes": 1870,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 24,
     "status": "COMPLETED",
-    "trigger_ms": 1797078976986,
-    "e2e_ms": 4296,
-    "state_bytes": 15030,
-    "processed_bytes": 4830,
+    "trigger_ms": 1797083125974,
+    "e2e_ms": 40,
+    "state_bytes": 18946,
+    "processed_bytes": 5667,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 23,
     "status": "COMPLETED",
-    "trigger_ms": 1797078966986,
-    "e2e_ms": 66,
-    "state_bytes": 16726,
-    "processed_bytes": 831,
+    "trigger_ms": 1797083115975,
+    "e2e_ms": 54,
+    "state_bytes": 12802,
+    "processed_bytes": 1883,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 22,
     "status": "COMPLETED",
-    "trigger_ms": 1797078956986,
-    "e2e_ms": 47,
-    "state_bytes": 11338,
-    "processed_bytes": 1052,
+    "trigger_ms": 1797083105975,
+    "e2e_ms": 55,
+    "state_bytes": 18530,
+    "processed_bytes": 8427,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 21,
     "status": "COMPLETED",
-    "trigger_ms": 1797078946986,
-    "e2e_ms": 2154,
-    "state_bytes": 21166,
-    "processed_bytes": 3883,
+    "trigger_ms": 1797083095975,
+    "e2e_ms": 34,
+    "state_bytes": 9142,
+    "processed_bytes": 1039,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 20,
     "status": "COMPLETED",
-    "trigger_ms": 1797078936986,
-    "e2e_ms": 443,
-    "state_bytes": 12802,
-    "processed_bytes": 4483,
+    "trigger_ms": 1797083085975,
+    "e2e_ms": 44,
+    "state_bytes": 24502,
+    "processed_bytes": 10288,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 19,
     "status": "COMPLETED",
-    "trigger_ms": 1797078926986,
-    "e2e_ms": 2942,
-    "state_bytes": 17998,
-    "processed_bytes": 3883,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 18,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078916986,
-    "e2e_ms": 40,
-    "state_bytes": 9142,
-    "processed_bytes": 1039,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 17,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078906985,
-    "e2e_ms": 52,
-    "state_bytes": 18822,
-    "processed_bytes": 8622,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 16,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078896986,
-    "e2e_ms": 2825,
-    "state_bytes": 14830,
-    "processed_bytes": 1870,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 15,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078886986,
-    "e2e_ms": 1390,
-    "state_bytes": 9142,
-    "processed_bytes": 1870,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 14,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078876986,
-    "e2e_ms": 43,
-    "state_bytes": 26506,
-    "processed_bytes": 11942,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 13,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078866986,
-    "e2e_ms": 365,
-    "state_bytes": 9142,
-    "processed_bytes": 0,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 12,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078856985,
-    "e2e_ms": 75,
-    "state_bytes": 12934,
-    "processed_bytes": 5654,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 11,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078847587,
-    "e2e_ms": 317,
-    "state_bytes": 9142,
-    "processed_bytes": 1870,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 10,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078836986,
-    "e2e_ms": 46,
-    "state_bytes": 21974,
-    "processed_bytes": 10994,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 9,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078826986,
-    "e2e_ms": 110,
-    "state_bytes": 13882,
-    "processed_bytes": 6628,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 8,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078816986,
-    "e2e_ms": 41,
-    "state_bytes": 9142,
-    "processed_bytes": 1888,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 7,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078806986,
-    "e2e_ms": 79,
-    "state_bytes": 9142,
-    "processed_bytes": 1883,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 6,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078796985,
-    "e2e_ms": 39,
-    "state_bytes": 20966,
-    "processed_bytes": 13720,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 5,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078786986,
-    "e2e_ms": 50,
-    "state_bytes": 19238,
-    "processed_bytes": 5231,
-    "persisted_bytes": 0,
-    "final": false
-   },
-   {
-    "id": 4,
-    "status": "COMPLETED",
-    "trigger_ms": 1797078776986,
-    "e2e_ms": 62,
+    "trigger_ms": 1797083075975,
+    "e2e_ms": 59,
     "state_bytes": 9142,
     "processed_bytes": 1862,
     "persisted_bytes": 0,
     "final": false
    },
    {
+    "id": 18,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083065976,
+    "e2e_ms": 117,
+    "state_bytes": 12102,
+    "processed_bytes": 4830,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 17,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083055974,
+    "e2e_ms": 2432,
+    "state_bytes": 16726,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 16,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083045975,
+    "e2e_ms": 67,
+    "state_bytes": 13534,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 15,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083035975,
+    "e2e_ms": 3846,
+    "state_bytes": 13582,
+    "processed_bytes": 1862,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 14,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083025974,
+    "e2e_ms": 44,
+    "state_bytes": 22714,
+    "processed_bytes": 9746,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 13,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083015975,
+    "e2e_ms": 881,
+    "state_bytes": 9142,
+    "processed_bytes": 831,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 12,
+    "status": "COMPLETED",
+    "trigger_ms": 1797083005975,
+    "e2e_ms": 74,
+    "state_bytes": 12070,
+    "processed_bytes": 1870,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 11,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082995975,
+    "e2e_ms": 61,
+    "state_bytes": 13582,
+    "processed_bytes": 1862,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 10,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082985975,
+    "e2e_ms": 4270,
+    "state_bytes": 18622,
+    "processed_bytes": 6610,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 9,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082975975,
+    "e2e_ms": 61,
+    "state_bytes": 12802,
+    "processed_bytes": 1870,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 8,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082965975,
+    "e2e_ms": 48,
+    "state_bytes": 9142,
+    "processed_bytes": 823,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 7,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082955975,
+    "e2e_ms": 7088,
+    "state_bytes": 9142,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 6,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082945975,
+    "e2e_ms": 8156,
+    "state_bytes": 27602,
+    "processed_bytes": 8498,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 5,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082935975,
+    "e2e_ms": 109,
+    "state_bytes": 13550,
+    "processed_bytes": 6270,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 4,
+    "status": "COMPLETED",
+    "trigger_ms": 1797082925975,
+    "e2e_ms": 3724,
+    "state_bytes": 9142,
+    "processed_bytes": 823,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
     "id": 3,
     "status": "COMPLETED",
-    "trigger_ms": 1797078766986,
-    "e2e_ms": 54,
+    "trigger_ms": 1797082915975,
+    "e2e_ms": 63,
     "state_bytes": 9142,
-    "processed_bytes": 1039,
+    "processed_bytes": 831,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 2,
     "status": "COMPLETED",
-    "trigger_ms": 1797078756986,
-    "e2e_ms": 50,
+    "trigger_ms": 1797082905975,
+    "e2e_ms": 55,
     "state_bytes": 9142,
-    "processed_bytes": 1883,
+    "processed_bytes": 831,
     "persisted_bytes": 0,
     "final": false
    },
    {
     "id": 1,
     "status": "COMPLETED",
-    "trigger_ms": 1797078746987,
-    "e2e_ms": 53,
+    "trigger_ms": 1797082895976,
+    "e2e_ms": 63,
     "state_bytes": 9610,
-    "processed_bytes": 2247,
+    "processed_bytes": 2621,
     "persisted_bytes": 0,
     "final": false
    }
   ]
  },
- "replay_end_ms": 1797079039854,
+ "replay_end_ms": 1797083194637,
  "throughput": {
-  "job_duration_s": 304.998,
+  "job_duration_s": 301.833,
   "events": 150000,
-  "events_per_s": 491.8065036492043,
-  "drain_after_replay_s": 3.748178720474243
+  "events_per_s": 496.9635526930455,
+  "drain_after_replay_s": 3.0565693378448486
  },
  "commits": [
   {
    "type": "paimon_commit",
-   "t": 1797078747.147,
+   "t": 1797082896.221,
    "table": "orders",
    "snapshot": 2,
    "identifier": 1,
-   "kind": "APPEND",
-   "duration_ms": 90.00015258789062
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078747.149,
-   "table": "lineitem",
-   "snapshot": 2,
-   "identifier": 1,
-   "kind": "APPEND",
-   "duration_ms": 92.00000762939453
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078757.156,
-   "table": "lineitem",
-   "snapshot": 3,
-   "identifier": 2,
-   "kind": "APPEND",
-   "duration_ms": 106.99987411499023
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078757.158,
-   "table": "orders",
-   "snapshot": 3,
-   "identifier": 2,
-   "kind": "APPEND",
-   "duration_ms": 109.9998950958252
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078767.127,
-   "table": "lineitem",
-   "snapshot": 4,
-   "identifier": 3,
-   "kind": "APPEND",
-   "duration_ms": 81.00008964538574
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078767.128,
-   "table": "orders",
-   "snapshot": 4,
-   "identifier": 3,
-   "kind": "APPEND",
-   "duration_ms": 82.0000171661377
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078777.207,
-   "table": "lineitem",
-   "snapshot": 5,
-   "identifier": 4,
-   "kind": "APPEND",
-   "duration_ms": 154.00004386901855
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078777.234,
-   "table": "orders",
-   "snapshot": 5,
-   "identifier": 4,
-   "kind": "APPEND",
-   "duration_ms": 181.99992179870605
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078787.235,
-   "table": "lineitem",
-   "snapshot": 6,
-   "identifier": 5,
-   "kind": "APPEND",
-   "duration_ms": 178.9999008178711
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078787.235,
-   "table": "orders",
-   "snapshot": 6,
-   "identifier": 5,
-   "kind": "APPEND",
-   "duration_ms": 178.9999008178711
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078787.377,
-   "table": "lineitem",
-   "snapshot": 7,
-   "identifier": 5,
-   "kind": "COMPACT",
-   "duration_ms": 321.0000991821289
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078787.378,
-   "table": "orders",
-   "snapshot": 7,
-   "identifier": 5,
-   "kind": "COMPACT",
-   "duration_ms": 322.00002670288086
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078797.122,
-   "table": "lineitem",
-   "snapshot": 8,
-   "identifier": 6,
-   "kind": "APPEND",
-   "duration_ms": 92.99993515014648
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078797.126,
-   "table": "orders",
-   "snapshot": 8,
-   "identifier": 6,
-   "kind": "APPEND",
-   "duration_ms": 97.99981117248535
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078797.244,
-   "table": "lineitem",
-   "snapshot": 9,
-   "identifier": 6,
-   "kind": "COMPACT",
-   "duration_ms": 214.99991416931152
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078797.248,
-   "table": "orders",
-   "snapshot": 9,
-   "identifier": 6,
-   "kind": "COMPACT",
-   "duration_ms": 219.9997901916504
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078807.368,
-   "table": "lineitem",
-   "snapshot": 10,
-   "identifier": 7,
-   "kind": "APPEND",
-   "duration_ms": 289.0000343322754
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078807.37,
-   "table": "orders",
-   "snapshot": 10,
-   "identifier": 7,
-   "kind": "APPEND",
-   "duration_ms": 291.99981689453125
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078817.147,
-   "table": "orders",
-   "snapshot": 11,
-   "identifier": 8,
-   "kind": "APPEND",
-   "duration_ms": 113.00015449523926
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078817.147,
-   "table": "lineitem",
-   "snapshot": 11,
-   "identifier": 8,
-   "kind": "APPEND",
-   "duration_ms": 111.9999885559082
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078827.207,
-   "table": "lineitem",
-   "snapshot": 12,
-   "identifier": 9,
-   "kind": "APPEND",
-   "duration_ms": 98.9999771118164
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078827.212,
-   "table": "orders",
-   "snapshot": 12,
-   "identifier": 9,
-   "kind": "APPEND",
-   "duration_ms": 105.99994659423828
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078827.384,
-   "table": "lineitem",
-   "snapshot": 13,
-   "identifier": 9,
-   "kind": "COMPACT",
-   "duration_ms": 276.0000228881836
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078837.159,
-   "table": "orders",
-   "snapshot": 13,
-   "identifier": 10,
-   "kind": "APPEND",
-   "duration_ms": 116.99986457824707
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078837.163,
-   "table": "lineitem",
-   "snapshot": 14,
-   "identifier": 10,
-   "kind": "APPEND",
-   "duration_ms": 121.00005149841309
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078837.307,
-   "table": "orders",
-   "snapshot": 14,
-   "identifier": 10,
-   "kind": "COMPACT",
-   "duration_ms": 264.9998664855957
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078837.326,
-   "table": "lineitem",
-   "snapshot": 15,
-   "identifier": 10,
-   "kind": "COMPACT",
-   "duration_ms": 283.9999198913574
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078848.353,
-   "table": "orders",
-   "snapshot": 15,
-   "identifier": 11,
-   "kind": "APPEND",
-   "duration_ms": 375.99992752075195
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078848.353,
-   "table": "lineitem",
-   "snapshot": 16,
-   "identifier": 11,
-   "kind": "APPEND",
-   "duration_ms": 375.99992752075195
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078857.187,
-   "table": "lineitem",
-   "snapshot": 17,
-   "identifier": 12,
-   "kind": "APPEND",
-   "duration_ms": 121.00005149841309
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078857.187,
-   "table": "orders",
-   "snapshot": 16,
-   "identifier": 12,
-   "kind": "APPEND",
-   "duration_ms": 121.99997901916504
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078857.3,
-   "table": "lineitem",
-   "snapshot": 18,
-   "identifier": 12,
-   "kind": "COMPACT",
-   "duration_ms": 233.99996757507324
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078867.476,
-   "table": "orders",
-   "snapshot": 17,
-   "identifier": 13,
-   "kind": "APPEND",
-   "duration_ms": 120.00012397766113
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078867.491,
-   "table": "lineitem",
-   "snapshot": 19,
-   "identifier": 13,
-   "kind": "APPEND",
-   "duration_ms": 134.99999046325684
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078877.15,
-   "table": "orders",
-   "snapshot": 18,
-   "identifier": 14,
-   "kind": "APPEND",
-   "duration_ms": 104.00009155273438
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078877.15,
-   "table": "lineitem",
-   "snapshot": 20,
-   "identifier": 14,
-   "kind": "APPEND",
-   "duration_ms": 104.00009155273438
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078877.272,
-   "table": "lineitem",
-   "snapshot": 21,
-   "identifier": 14,
-   "kind": "COMPACT",
-   "duration_ms": 226.0000705718994
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078877.306,
-   "table": "orders",
-   "snapshot": 19,
-   "identifier": 14,
-   "kind": "COMPACT",
-   "duration_ms": 259.99999046325684
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078890.854,
-   "table": "orders",
-   "snapshot": 20,
-   "identifier": 15,
-   "kind": "APPEND",
-   "duration_ms": 2472.0001220703125
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078890.865,
-   "table": "lineitem",
-   "snapshot": 22,
-   "identifier": 15,
-   "kind": "APPEND",
-   "duration_ms": 2483.0000400543213
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078899.962,
-   "table": "lineitem",
-   "snapshot": 23,
-   "identifier": 16,
-   "kind": "APPEND",
-   "duration_ms": 144.99998092651367
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078899.965,
-   "table": "orders",
-   "snapshot": 21,
-   "identifier": 16,
-   "kind": "APPEND",
-   "duration_ms": 148.00000190734863
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078900.142,
-   "table": "lineitem",
-   "snapshot": 24,
-   "identifier": 16,
-   "kind": "COMPACT",
-   "duration_ms": 325.0000476837158
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078907.189,
-   "table": "orders",
-   "snapshot": 22,
-   "identifier": 17,
-   "kind": "APPEND",
-   "duration_ms": 143.99981498718262
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078907.193,
-   "table": "lineitem",
-   "snapshot": 25,
-   "identifier": 17,
-   "kind": "APPEND",
-   "duration_ms": 148.00000190734863
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078907.36,
-   "table": "lineitem",
-   "snapshot": 26,
-   "identifier": 17,
-   "kind": "COMPACT",
-   "duration_ms": 314.9998188018799
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078907.384,
-   "table": "orders",
-   "snapshot": 23,
-   "identifier": 17,
-   "kind": "COMPACT",
-   "duration_ms": 338.99998664855957
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078917.163,
-   "table": "orders",
-   "snapshot": 24,
-   "identifier": 18,
-   "kind": "APPEND",
-   "duration_ms": 132.00020790100098
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078917.164,
-   "table": "lineitem",
-   "snapshot": 27,
-   "identifier": 18,
-   "kind": "APPEND",
-   "duration_ms": 133.00013542175293
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078930.254,
-   "table": "orders",
-   "snapshot": 25,
-   "identifier": 19,
-   "kind": "APPEND",
-   "duration_ms": 320.9998607635498
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078930.255,
-   "table": "lineitem",
-   "snapshot": 28,
-   "identifier": 19,
-   "kind": "APPEND",
-   "duration_ms": 322.00002670288086
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078930.461,
-   "table": "orders",
-   "snapshot": 26,
-   "identifier": 19,
-   "kind": "COMPACT",
-   "duration_ms": 527.9998779296875
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078930.463,
-   "table": "lineitem",
-   "snapshot": 29,
-   "identifier": 19,
-   "kind": "COMPACT",
-   "duration_ms": 529.9999713897705
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078937.568,
-   "table": "lineitem",
-   "snapshot": 30,
-   "identifier": 20,
-   "kind": "APPEND",
-   "duration_ms": 133.00013542175293
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078937.568,
-   "table": "orders",
-   "snapshot": 27,
-   "identifier": 20,
-   "kind": "APPEND",
-   "duration_ms": 134.00006294250488
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078937.674,
-   "table": "orders",
-   "snapshot": 28,
-   "identifier": 20,
-   "kind": "COMPACT",
-   "duration_ms": 240.00000953674316
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078952.362,
-   "table": "orders",
-   "snapshot": 29,
-   "identifier": 21,
-   "kind": "APPEND",
-   "duration_ms": 3178.999900817871
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078952.366,
-   "table": "lineitem",
-   "snapshot": 31,
-   "identifier": 21,
-   "kind": "APPEND",
-   "duration_ms": 3182.999849319458
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078952.437,
-   "table": "lineitem",
-   "snapshot": 32,
-   "identifier": 21,
-   "kind": "COMPACT",
-   "duration_ms": 3253.999948501587
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078952.442,
-   "table": "orders",
-   "snapshot": 30,
-   "identifier": 21,
-   "kind": "COMPACT",
-   "duration_ms": 3258.999824523926
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078957.156,
-   "table": "lineitem",
-   "snapshot": 33,
-   "identifier": 22,
-   "kind": "APPEND",
-   "duration_ms": 115.99993705749512
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078957.205,
-   "table": "orders",
-   "snapshot": 31,
-   "identifier": 22,
    "kind": "APPEND",
    "duration_ms": 165.9998893737793
   },
   {
    "type": "paimon_commit",
-   "t": 1797078957.3,
-   "table": "orders",
-   "snapshot": 32,
-   "identifier": 22,
-   "kind": "COMPACT",
-   "duration_ms": 260.9999179840088
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078967.166,
-   "table": "orders",
-   "snapshot": 33,
-   "identifier": 23,
-   "kind": "APPEND",
-   "duration_ms": 103.99985313415527
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078967.167,
+   "t": 1797082896.227,
    "table": "lineitem",
-   "snapshot": 34,
-   "identifier": 23,
+   "snapshot": 2,
+   "identifier": 1,
    "kind": "APPEND",
-   "duration_ms": 105.00001907348633
+   "duration_ms": 168.99991035461426
   },
   {
    "type": "paimon_commit",
-   "t": 1797078967.262,
-   "table": "lineitem",
-   "snapshot": 35,
-   "identifier": 23,
-   "kind": "COMPACT",
-   "duration_ms": 200.00004768371582
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078981.382,
-   "table": "lineitem",
-   "snapshot": 36,
-   "identifier": 24,
-   "kind": "APPEND",
-   "duration_ms": 88.00005912780762
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078981.382,
+   "t": 1797082906.161,
    "table": "orders",
-   "snapshot": 34,
-   "identifier": 24,
-   "kind": "APPEND",
-   "duration_ms": 88.00005912780762
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078982.103,
-   "table": "orders",
-   "snapshot": 35,
-   "identifier": 24,
-   "kind": "COMPACT",
-   "duration_ms": 809.0000152587891
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078987.927,
-   "table": "orders",
-   "snapshot": 36,
-   "identifier": 25,
-   "kind": "APPEND",
-   "duration_ms": 100.00014305114746
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078987.927,
-   "table": "lineitem",
-   "snapshot": 37,
-   "identifier": 25,
-   "kind": "APPEND",
-   "duration_ms": 100.00014305114746
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078988.041,
-   "table": "lineitem",
-   "snapshot": 38,
-   "identifier": 25,
-   "kind": "COMPACT",
-   "duration_ms": 213.99998664855957
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078997.213,
-   "table": "lineitem",
-   "snapshot": 39,
-   "identifier": 26,
-   "kind": "APPEND",
-   "duration_ms": 121.99997901916504
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797078997.214,
-   "table": "orders",
-   "snapshot": 37,
-   "identifier": 26,
+   "snapshot": 3,
+   "identifier": 2,
    "kind": "APPEND",
    "duration_ms": 122.99990653991699
   },
   {
    "type": "paimon_commit",
-   "t": 1797078997.329,
-   "table": "orders",
-   "snapshot": 38,
-   "identifier": 26,
-   "kind": "COMPACT",
-   "duration_ms": 237.99991607666016
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079007.157,
-   "table": "orders",
-   "snapshot": 39,
-   "identifier": 27,
-   "kind": "APPEND",
-   "duration_ms": 115.00000953674316
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079007.157,
+   "t": 1797082906.161,
    "table": "lineitem",
-   "snapshot": 40,
-   "identifier": 27,
-   "kind": "APPEND",
-   "duration_ms": 115.00000953674316
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079007.282,
-   "table": "orders",
-   "snapshot": 40,
-   "identifier": 27,
-   "kind": "COMPACT",
-   "duration_ms": 240.00000953674316
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079007.282,
-   "table": "lineitem",
-   "snapshot": 41,
-   "identifier": 27,
-   "kind": "COMPACT",
-   "duration_ms": 240.00000953674316
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079018.304,
-   "table": "lineitem",
-   "snapshot": 42,
-   "identifier": 28,
+   "snapshot": 3,
+   "identifier": 2,
    "kind": "APPEND",
    "duration_ms": 121.99997901916504
   },
   {
    "type": "paimon_commit",
-   "t": 1797079018.304,
+   "t": 1797082916.191,
    "table": "orders",
-   "snapshot": 41,
-   "identifier": 28,
+   "snapshot": 4,
+   "identifier": 3,
    "kind": "APPEND",
-   "duration_ms": 125.0
+   "duration_ms": 145.99990844726562
   },
   {
    "type": "paimon_commit",
-   "t": 1797079018.445,
+   "t": 1797082916.213,
+   "table": "lineitem",
+   "snapshot": 4,
+   "identifier": 3,
+   "kind": "APPEND",
+   "duration_ms": 167.00005531311035
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082929.864,
    "table": "orders",
-   "snapshot": 42,
-   "identifier": 28,
+   "snapshot": 5,
+   "identifier": 4,
+   "kind": "APPEND",
+   "duration_ms": 153.0001163482666
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082929.891,
+   "table": "lineitem",
+   "snapshot": 5,
+   "identifier": 4,
+   "kind": "APPEND",
+   "duration_ms": 177.99997329711914
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082937.323,
+   "table": "orders",
+   "snapshot": 6,
+   "identifier": 5,
+   "kind": "APPEND",
+   "duration_ms": 1226.0000705718994
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082937.342,
+   "table": "lineitem",
+   "snapshot": 6,
+   "identifier": 5,
+   "kind": "APPEND",
+   "duration_ms": 1246.000051498413
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082937.489,
+   "table": "orders",
+   "snapshot": 7,
+   "identifier": 5,
    "kind": "COMPACT",
-   "duration_ms": 266.00003242492676
+   "duration_ms": 1392.0001983642578
   },
   {
    "type": "paimon_commit",
-   "t": 1797079018.459,
-   "table": "lineitem",
-   "snapshot": 43,
-   "identifier": 28,
-   "kind": "COMPACT",
-   "duration_ms": 277.00018882751465
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079027.786,
+   "t": 1797082958.326,
    "table": "orders",
-   "snapshot": 43,
-   "identifier": 29,
+   "snapshot": 8,
+   "identifier": 6,
    "kind": "APPEND",
-   "duration_ms": 88.99998664855957
+   "duration_ms": 4171.999931335449
   },
   {
    "type": "paimon_commit",
-   "t": 1797079027.801,
+   "t": 1797082958.351,
    "table": "lineitem",
-   "snapshot": 44,
-   "identifier": 29,
+   "snapshot": 7,
+   "identifier": 6,
    "kind": "APPEND",
-   "duration_ms": 103.00016403198242
+   "duration_ms": 4197.000026702881
   },
   {
    "type": "paimon_commit",
-   "t": 1797079027.891,
+   "t": 1797082962.583,
    "table": "lineitem",
-   "snapshot": 45,
-   "identifier": 29,
+   "snapshot": 8,
+   "identifier": 6,
    "kind": "COMPACT",
-   "duration_ms": 193.00007820129395
+   "duration_ms": 8428.999900817871
   },
   {
    "type": "paimon_commit",
-   "t": 1797079042.668,
+   "t": 1797082963.025,
    "table": "orders",
-   "snapshot": 44,
-   "identifier": 30,
-   "kind": "APPEND",
-   "duration_ms": 106.99987411499023
+   "snapshot": 9,
+   "identifier": 6,
+   "kind": "COMPACT",
+   "duration_ms": 8871.000051498413
   },
   {
    "type": "paimon_commit",
-   "t": 1797079042.705,
+   "t": 1797082963.492,
    "table": "lineitem",
-   "snapshot": 46,
-   "identifier": 30,
+   "snapshot": 9,
+   "identifier": 7,
+   "kind": "APPEND",
+   "duration_ms": 233.0000400543213
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082963.494,
+   "table": "orders",
+   "snapshot": 10,
+   "identifier": 7,
+   "kind": "APPEND",
+   "duration_ms": 233.99996757507324
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082966.185,
+   "table": "orders",
+   "snapshot": 11,
+   "identifier": 8,
+   "kind": "APPEND",
+   "duration_ms": 145.99990844726562
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082966.204,
+   "table": "lineitem",
+   "snapshot": 10,
+   "identifier": 8,
+   "kind": "APPEND",
+   "duration_ms": 164.99996185302734
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082976.258,
+   "table": "orders",
+   "snapshot": 12,
+   "identifier": 9,
+   "kind": "APPEND",
+   "duration_ms": 213.99998664855957
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082976.258,
+   "table": "lineitem",
+   "snapshot": 11,
+   "identifier": 9,
+   "kind": "APPEND",
+   "duration_ms": 213.99998664855957
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082976.51,
+   "table": "orders",
+   "snapshot": 13,
+   "identifier": 9,
+   "kind": "COMPACT",
+   "duration_ms": 466.0000801086426
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082991.618,
+   "table": "orders",
+   "snapshot": 14,
+   "identifier": 10,
+   "kind": "APPEND",
+   "duration_ms": 1360.0001335144043
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082991.643,
+   "table": "lineitem",
+   "snapshot": 12,
+   "identifier": 10,
+   "kind": "APPEND",
+   "duration_ms": 1384.9999904632568
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082991.841,
+   "table": "lineitem",
+   "snapshot": 13,
+   "identifier": 10,
+   "kind": "COMPACT",
+   "duration_ms": 1583.0001831054688
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082996.173,
+   "table": "lineitem",
+   "snapshot": 14,
+   "identifier": 11,
+   "kind": "APPEND",
+   "duration_ms": 132.00020790100098
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082996.205,
+   "table": "orders",
+   "snapshot": 15,
+   "identifier": 11,
+   "kind": "APPEND",
+   "duration_ms": 164.99996185302734
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797082996.389,
+   "table": "orders",
+   "snapshot": 16,
+   "identifier": 11,
+   "kind": "COMPACT",
+   "duration_ms": 348.9999771118164
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083006.202,
+   "table": "lineitem",
+   "snapshot": 15,
+   "identifier": 12,
+   "kind": "APPEND",
+   "duration_ms": 145.99990844726562
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083006.202,
+   "table": "orders",
+   "snapshot": 17,
+   "identifier": 12,
+   "kind": "APPEND",
+   "duration_ms": 146.99983596801758
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083006.339,
+   "table": "orders",
+   "snapshot": 18,
+   "identifier": 12,
+   "kind": "COMPACT",
+   "duration_ms": 283.9999198913574
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083022.395,
+   "table": "lineitem",
+   "snapshot": 16,
+   "identifier": 13,
+   "kind": "APPEND",
+   "duration_ms": 5254.999876022339
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083023.689,
+   "table": "orders",
+   "snapshot": 19,
+   "identifier": 13,
+   "kind": "APPEND",
+   "duration_ms": 6547.999858856201
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083026.183,
+   "table": "lineitem",
+   "snapshot": 17,
+   "identifier": 14,
+   "kind": "APPEND",
+   "duration_ms": 150.00009536743164
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083026.183,
+   "table": "orders",
+   "snapshot": 20,
+   "identifier": 14,
+   "kind": "APPEND",
+   "duration_ms": 150.00009536743164
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083026.334,
+   "table": "lineitem",
+   "snapshot": 18,
+   "identifier": 14,
+   "kind": "COMPACT",
+   "duration_ms": 301.00011825561523
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083026.367,
+   "table": "orders",
+   "snapshot": 21,
+   "identifier": 14,
+   "kind": "COMPACT",
+   "duration_ms": 334.0001106262207
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083044.053,
+   "table": "lineitem",
+   "snapshot": 19,
+   "identifier": 15,
+   "kind": "APPEND",
+   "duration_ms": 3854.0000915527344
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083044.057,
+   "table": "orders",
+   "snapshot": 22,
+   "identifier": 15,
+   "kind": "APPEND",
+   "duration_ms": 3858.9999675750732
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083044.22,
+   "table": "orders",
+   "snapshot": 23,
+   "identifier": 15,
+   "kind": "COMPACT",
+   "duration_ms": 4022.0000743865967
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083046.357,
+   "table": "orders",
+   "snapshot": 24,
+   "identifier": 16,
+   "kind": "APPEND",
+   "duration_ms": 309.00001525878906
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083046.362,
+   "table": "lineitem",
+   "snapshot": 20,
+   "identifier": 16,
+   "kind": "APPEND",
+   "duration_ms": 312.000036239624
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083046.535,
+   "table": "orders",
+   "snapshot": 25,
+   "identifier": 16,
+   "kind": "COMPACT",
+   "duration_ms": 486.9999885559082
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083058.776,
+   "table": "orders",
+   "snapshot": 26,
+   "identifier": 17,
+   "kind": "APPEND",
+   "duration_ms": 364.0000820159912
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083058.809,
+   "table": "lineitem",
+   "snapshot": 21,
+   "identifier": 17,
+   "kind": "APPEND",
+   "duration_ms": 397.0000743865967
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083058.93,
+   "table": "lineitem",
+   "snapshot": 22,
+   "identifier": 17,
+   "kind": "COMPACT",
+   "duration_ms": 518.0001258850098
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083066.258,
+   "table": "lineitem",
+   "snapshot": 23,
+   "identifier": 18,
+   "kind": "APPEND",
+   "duration_ms": 141.9999599456787
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083066.273,
+   "table": "orders",
+   "snapshot": 27,
+   "identifier": 18,
+   "kind": "APPEND",
+   "duration_ms": 161.99994087219238
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083066.437,
+   "table": "orders",
+   "snapshot": 28,
+   "identifier": 18,
+   "kind": "COMPACT",
+   "duration_ms": 325.9999752044678
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083076.183,
+   "table": "lineitem",
+   "snapshot": 24,
+   "identifier": 19,
+   "kind": "APPEND",
+   "duration_ms": 143.00012588500977
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083076.208,
+   "table": "orders",
+   "snapshot": 29,
+   "identifier": 19,
+   "kind": "APPEND",
+   "duration_ms": 168.99991035461426
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083086.143,
+   "table": "orders",
+   "snapshot": 30,
+   "identifier": 20,
+   "kind": "APPEND",
+   "duration_ms": 117.99979209899902
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083086.143,
+   "table": "lineitem",
+   "snapshot": 25,
+   "identifier": 20,
+   "kind": "APPEND",
+   "duration_ms": 117.99979209899902
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083086.297,
+   "table": "lineitem",
+   "snapshot": 26,
+   "identifier": 20,
+   "kind": "COMPACT",
+   "duration_ms": 271.9998359680176
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083086.389,
+   "table": "orders",
+   "snapshot": 31,
+   "identifier": 20,
+   "kind": "COMPACT",
+   "duration_ms": 363.9998435974121
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083096.131,
+   "table": "orders",
+   "snapshot": 32,
+   "identifier": 21,
+   "kind": "APPEND",
+   "duration_ms": 118.00003051757812
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083096.143,
+   "table": "lineitem",
+   "snapshot": 27,
+   "identifier": 21,
+   "kind": "APPEND",
+   "duration_ms": 129.99987602233887
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083106.161,
+   "table": "lineitem",
+   "snapshot": 28,
+   "identifier": 22,
+   "kind": "APPEND",
+   "duration_ms": 125.99992752075195
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083106.178,
+   "table": "orders",
+   "snapshot": 33,
+   "identifier": 22,
    "kind": "APPEND",
    "duration_ms": 142.99988746643066
   },
   {
    "type": "paimon_commit",
-   "t": 1797079042.816,
+   "t": 1797083106.323,
+   "table": "orders",
+   "snapshot": 34,
+   "identifier": 22,
+   "kind": "COMPACT",
+   "duration_ms": 287.99986839294434
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083106.324,
+   "table": "lineitem",
+   "snapshot": 29,
+   "identifier": 22,
+   "kind": "COMPACT",
+   "duration_ms": 288.9997959136963
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083116.248,
+   "table": "lineitem",
+   "snapshot": 30,
+   "identifier": 23,
+   "kind": "APPEND",
+   "duration_ms": 212.99982070922852
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083116.248,
+   "table": "orders",
+   "snapshot": 35,
+   "identifier": 23,
+   "kind": "APPEND",
+   "duration_ms": 213.99998664855957
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083116.38,
+   "table": "orders",
+   "snapshot": 36,
+   "identifier": 23,
+   "kind": "COMPACT",
+   "duration_ms": 346.00019454956055
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083126.106,
+   "table": "orders",
+   "snapshot": 37,
+   "identifier": 24,
+   "kind": "APPEND",
+   "duration_ms": 88.00005912780762
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083126.133,
+   "table": "lineitem",
+   "snapshot": 31,
+   "identifier": 24,
+   "kind": "APPEND",
+   "duration_ms": 115.00000953674316
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083126.209,
+   "table": "orders",
+   "snapshot": 38,
+   "identifier": 24,
+   "kind": "COMPACT",
+   "duration_ms": 191.00022315979004
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083126.223,
+   "table": "lineitem",
+   "snapshot": 32,
+   "identifier": 24,
+   "kind": "COMPACT",
+   "duration_ms": 205.0001621246338
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083136.304,
+   "table": "lineitem",
+   "snapshot": 33,
+   "identifier": 25,
+   "kind": "APPEND",
+   "duration_ms": 266.9999599456787
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083136.304,
+   "table": "orders",
+   "snapshot": 39,
+   "identifier": 25,
+   "kind": "APPEND",
+   "duration_ms": 267.99988746643066
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083146.095,
+   "table": "lineitem",
+   "snapshot": 34,
+   "identifier": 26,
+   "kind": "APPEND",
+   "duration_ms": 79.99992370605469
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083146.095,
+   "table": "orders",
+   "snapshot": 40,
+   "identifier": 26,
+   "kind": "APPEND",
+   "duration_ms": 81.00008964538574
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083146.182,
+   "table": "lineitem",
+   "snapshot": 35,
+   "identifier": 26,
+   "kind": "COMPACT",
+   "duration_ms": 166.99981689453125
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083146.191,
+   "table": "orders",
+   "snapshot": 41,
+   "identifier": 26,
+   "kind": "COMPACT",
+   "duration_ms": 177.0000457763672
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083156.163,
+   "table": "orders",
+   "snapshot": 42,
+   "identifier": 27,
+   "kind": "APPEND",
+   "duration_ms": 133.00013542175293
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083156.181,
+   "table": "lineitem",
+   "snapshot": 36,
+   "identifier": 27,
+   "kind": "APPEND",
+   "duration_ms": 150.00009536743164
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083156.372,
+   "table": "lineitem",
+   "snapshot": 37,
+   "identifier": 27,
+   "kind": "COMPACT",
+   "duration_ms": 341.0000801086426
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083166.167,
+   "table": "lineitem",
+   "snapshot": 38,
+   "identifier": 28,
+   "kind": "APPEND",
+   "duration_ms": 138.0000114440918
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083166.179,
+   "table": "orders",
+   "snapshot": 43,
+   "identifier": 28,
+   "kind": "APPEND",
+   "duration_ms": 149.99985694885254
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083166.318,
+   "table": "lineitem",
+   "snapshot": 39,
+   "identifier": 28,
+   "kind": "COMPACT",
+   "duration_ms": 289.0000343322754
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083166.32,
+   "table": "orders",
+   "snapshot": 44,
+   "identifier": 28,
+   "kind": "COMPACT",
+   "duration_ms": 290.9998893737793
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083176.173,
+   "table": "lineitem",
+   "snapshot": 40,
+   "identifier": 29,
+   "kind": "APPEND",
+   "duration_ms": 149.0001678466797
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083176.193,
    "table": "orders",
    "snapshot": 45,
-   "identifier": 30,
-   "kind": "COMPACT",
-   "duration_ms": 254.99987602233887
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079042.822,
-   "table": "lineitem",
-   "snapshot": 47,
-   "identifier": 30,
-   "kind": "COMPACT",
-   "duration_ms": 259.99999046325684
-  },
-  {
-   "type": "paimon_commit",
-   "t": 1797079043.012,
-   "table": "lineitem",
-   "snapshot": 48,
-   "identifier": 9223372036854775807,
+   "identifier": 29,
    "kind": "APPEND",
-   "duration_ms": 128.00002098083496
+   "duration_ms": 169.00014877319336
   },
   {
    "type": "paimon_commit",
-   "t": 1797079043.012,
+   "t": 1797083176.326,
    "table": "orders",
    "snapshot": 46,
-   "identifier": 9223372036854775807,
-   "kind": "APPEND",
-   "duration_ms": 129.00018692016602
+   "identifier": 29,
+   "kind": "COMPACT",
+   "duration_ms": 302.0000457763672
   },
   {
    "type": "paimon_commit",
-   "t": 1797079043.118,
+   "t": 1797083186.128,
+   "table": "lineitem",
+   "snapshot": 41,
+   "identifier": 30,
+   "kind": "APPEND",
+   "duration_ms": 97.0001220703125
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083186.128,
    "table": "orders",
    "snapshot": 47,
-   "identifier": 9223372036854775807,
-   "kind": "COMPACT",
-   "duration_ms": 235.0001335144043
+   "identifier": 30,
+   "kind": "APPEND",
+   "duration_ms": 97.0001220703125
   },
   {
    "type": "paimon_commit",
-   "t": 1797079043.154,
+   "t": 1797083186.31,
+   "table": "orders",
+   "snapshot": 48,
+   "identifier": 30,
+   "kind": "COMPACT",
+   "duration_ms": 279.00004386901855
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083194.851,
    "table": "lineitem",
+   "snapshot": 42,
+   "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 82.0000171661377
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083194.852,
+   "table": "orders",
    "snapshot": 49,
    "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 85.00003814697266
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797083194.965,
+   "table": "lineitem",
+   "snapshot": 43,
+   "identifier": 9223372036854775807,
    "kind": "COMPACT",
-   "duration_ms": 269.9999809265137
+   "duration_ms": 195.9998607635498
   }
  ],
  "polaris": [],
@@ -1530,1566 +1513,1526 @@
     {
      "id": 2,
      "commitKind": "APPEND",
-     "timeMillis": 1797078747114,
-     "watermark": 1797078746925,
+     "timeMillis": 1797082896151,
+     "watermark": 1797082895925,
      "commitIdentifier": 1,
-     "totalRecordCount": 150741,
-     "deltaRecordCount": 741,
-     "lag_ms": 127
+     "totalRecordCount": 150134,
+     "deltaRecordCount": 134,
+     "lag_ms": 175
     },
     {
      "id": 3,
      "commitKind": "APPEND",
-     "timeMillis": 1797078757122,
-     "watermark": 1797078756925,
+     "timeMillis": 1797082906107,
+     "watermark": 1797082905935,
      "commitIdentifier": 2,
-     "totalRecordCount": 151755,
-     "deltaRecordCount": 1014,
-     "lag_ms": 136
+     "totalRecordCount": 151139,
+     "deltaRecordCount": 1005,
+     "lag_ms": 132
     },
     {
      "id": 4,
      "commitKind": "APPEND",
-     "timeMillis": 1797078767098,
-     "watermark": 1797078766939,
+     "timeMillis": 1797082916125,
+     "watermark": 1797082915941,
      "commitIdentifier": 3,
-     "totalRecordCount": 152752,
-     "deltaRecordCount": 997,
-     "lag_ms": 112
+     "totalRecordCount": 152131,
+     "deltaRecordCount": 992,
+     "lag_ms": 150
     },
     {
      "id": 5,
      "commitKind": "APPEND",
-     "timeMillis": 1797078777137,
-     "watermark": 1797078776945,
+     "timeMillis": 1797082929788,
+     "watermark": 1797082925575,
      "commitIdentifier": 4,
-     "totalRecordCount": 153766,
-     "deltaRecordCount": 1014,
-     "lag_ms": 151
+     "totalRecordCount": 153108,
+     "deltaRecordCount": 977,
+     "lag_ms": 3813
     },
     {
      "id": 6,
      "commitKind": "APPEND",
-     "timeMillis": 1797078787148,
-     "watermark": 1797078786947,
+     "timeMillis": 1797082936227,
+     "watermark": 1797082935951,
      "commitIdentifier": 5,
-     "totalRecordCount": 154722,
-     "deltaRecordCount": 956,
-     "lag_ms": 162
+     "totalRecordCount": 154128,
+     "deltaRecordCount": 1020,
+     "lag_ms": 252
     },
     {
      "id": 7,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078787342,
-     "watermark": 1797078786947,
+     "timeMillis": 1797082937450,
+     "watermark": 1797082935951,
      "commitIdentifier": 5,
-     "totalRecordCount": 153291,
-     "deltaRecordCount": -1431,
-     "lag_ms": 356
+     "totalRecordCount": 152949,
+     "deltaRecordCount": -1179,
+     "lag_ms": 1475
     },
     {
      "id": 8,
      "commitKind": "APPEND",
-     "timeMillis": 1797078797076,
-     "watermark": 1797078796961,
+     "timeMillis": 1797082955603,
+     "watermark": 1797082945965,
      "commitIdentifier": 6,
-     "totalRecordCount": 154296,
-     "deltaRecordCount": 1005,
-     "lag_ms": 91
+     "totalRecordCount": 153934,
+     "deltaRecordCount": 985,
+     "lag_ms": 9628
     },
     {
      "id": 9,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078797215,
-     "watermark": 1797078796961,
+     "timeMillis": 1797082962306,
+     "watermark": 1797082945965,
      "commitIdentifier": 6,
-     "totalRecordCount": 152484,
-     "deltaRecordCount": -1812,
-     "lag_ms": 230
+     "totalRecordCount": 152332,
+     "deltaRecordCount": -1602,
+     "lag_ms": 16331
     },
     {
      "id": 10,
      "commitKind": "APPEND",
-     "timeMillis": 1797078807203,
-     "watermark": 1797078806969,
+     "timeMillis": 1797082963391,
+     "watermark": 1797082955957,
      "commitIdentifier": 7,
-     "totalRecordCount": 153511,
-     "deltaRecordCount": 1027,
-     "lag_ms": 217
+     "totalRecordCount": 153340,
+     "deltaRecordCount": 1008,
+     "lag_ms": 7416
     },
     {
      "id": 11,
      "commitKind": "APPEND",
-     "timeMillis": 1797078817107,
-     "watermark": 1797078816963,
+     "timeMillis": 1797082966117,
+     "watermark": 1797082965771,
      "commitIdentifier": 8,
-     "totalRecordCount": 154508,
-     "deltaRecordCount": 997,
-     "lag_ms": 121
+     "totalRecordCount": 154369,
+     "deltaRecordCount": 1029,
+     "lag_ms": 142
     },
     {
      "id": 12,
      "commitKind": "APPEND",
-     "timeMillis": 1797078827176,
-     "watermark": 1797078826969,
+     "timeMillis": 1797082976170,
+     "watermark": 1797082975783,
      "commitIdentifier": 9,
-     "totalRecordCount": 155510,
-     "deltaRecordCount": 1002,
-     "lag_ms": 190
+     "totalRecordCount": 155353,
+     "deltaRecordCount": 984,
+     "lag_ms": 195
     },
     {
      "id": 13,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078837115,
-     "watermark": 1797078836775,
-     "commitIdentifier": 10,
-     "totalRecordCount": 156545,
-     "deltaRecordCount": 1035,
-     "lag_ms": 129
+     "commitKind": "COMPACT",
+     "timeMillis": 1797082976445,
+     "watermark": 1797082975783,
+     "commitIdentifier": 9,
+     "totalRecordCount": 155345,
+     "deltaRecordCount": -8,
+     "lag_ms": 470
     },
     {
      "id": 14,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078837255,
-     "watermark": 1797078836775,
+     "commitKind": "APPEND",
+     "timeMillis": 1797082990344,
+     "watermark": 1797082985039,
      "commitIdentifier": 10,
-     "totalRecordCount": 156527,
-     "deltaRecordCount": -18,
-     "lag_ms": 269
+     "totalRecordCount": 156266,
+     "deltaRecordCount": 921,
+     "lag_ms": 4369
     },
     {
      "id": 15,
      "commitKind": "APPEND",
-     "timeMillis": 1797078848305,
-     "watermark": 1797078847599,
+     "timeMillis": 1797082996126,
+     "watermark": 1797082995494,
      "commitIdentifier": 11,
-     "totalRecordCount": 157572,
-     "deltaRecordCount": 1045,
-     "lag_ms": 718
+     "totalRecordCount": 157380,
+     "deltaRecordCount": 1114,
+     "lag_ms": 151
     },
     {
      "id": 16,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078857124,
-     "watermark": 1797078856377,
-     "commitIdentifier": 12,
-     "totalRecordCount": 158500,
-     "deltaRecordCount": 928,
-     "lag_ms": 139
+     "commitKind": "COMPACT",
+     "timeMillis": 1797082996321,
+     "watermark": 1797082995494,
+     "commitIdentifier": 11,
+     "totalRecordCount": 157368,
+     "deltaRecordCount": -12,
+     "lag_ms": 346
     },
     {
      "id": 17,
      "commitKind": "APPEND",
-     "timeMillis": 1797078867428,
-     "watermark": 1797078866811,
-     "commitIdentifier": 13,
-     "totalRecordCount": 159469,
-     "deltaRecordCount": 969,
-     "lag_ms": 442
+     "timeMillis": 1797083006137,
+     "watermark": 1797083005821,
+     "commitIdentifier": 12,
+     "totalRecordCount": 158333,
+     "deltaRecordCount": 965,
+     "lag_ms": 162
     },
     {
      "id": 18,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078877108,
-     "watermark": 1797078876805,
-     "commitIdentifier": 14,
-     "totalRecordCount": 160481,
-     "deltaRecordCount": 1012,
-     "lag_ms": 122
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083006299,
+     "watermark": 1797083005821,
+     "commitIdentifier": 12,
+     "totalRecordCount": 158328,
+     "deltaRecordCount": -5,
+     "lag_ms": 324
     },
     {
      "id": 19,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078877250,
-     "watermark": 1797078876805,
-     "commitIdentifier": 14,
-     "totalRecordCount": 160425,
-     "deltaRecordCount": -56,
-     "lag_ms": 264
+     "commitKind": "APPEND",
+     "timeMillis": 1797083021412,
+     "watermark": 1797083015819,
+     "commitIdentifier": 13,
+     "totalRecordCount": 159315,
+     "deltaRecordCount": 987,
+     "lag_ms": 5437
     },
     {
      "id": 20,
      "commitKind": "APPEND",
-     "timeMillis": 1797078888435,
-     "watermark": 1797078886815,
-     "commitIdentifier": 15,
-     "totalRecordCount": 161424,
-     "deltaRecordCount": 999,
-     "lag_ms": 1449
+     "timeMillis": 1797083026109,
+     "watermark": 1797083025825,
+     "commitIdentifier": 14,
+     "totalRecordCount": 160326,
+     "deltaRecordCount": 1011,
+     "lag_ms": 135
     },
     {
      "id": 21,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078899909,
-     "watermark": 1797078896595,
-     "commitIdentifier": 16,
-     "totalRecordCount": 162446,
-     "deltaRecordCount": 1022,
-     "lag_ms": 2923
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083026299,
+     "watermark": 1797083025825,
+     "commitIdentifier": 14,
+     "totalRecordCount": 160324,
+     "deltaRecordCount": -2,
+     "lag_ms": 325
     },
     {
      "id": 22,
      "commitKind": "APPEND",
-     "timeMillis": 1797078907112,
-     "watermark": 1797078906825,
-     "commitIdentifier": 17,
-     "totalRecordCount": 163422,
-     "deltaRecordCount": 976,
-     "lag_ms": 127
+     "timeMillis": 1797083043607,
+     "watermark": 1797083035221,
+     "commitIdentifier": 15,
+     "totalRecordCount": 161374,
+     "deltaRecordCount": 1050,
+     "lag_ms": 7632
     },
     {
      "id": 23,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078907324,
-     "watermark": 1797078906825,
-     "commitIdentifier": 17,
-     "totalRecordCount": 163418,
-     "deltaRecordCount": -4,
-     "lag_ms": 339
+     "timeMillis": 1797083044176,
+     "watermark": 1797083035221,
+     "commitIdentifier": 15,
+     "totalRecordCount": 161346,
+     "deltaRecordCount": -28,
+     "lag_ms": 8201
     },
     {
      "id": 24,
      "commitKind": "APPEND",
-     "timeMillis": 1797078917111,
-     "watermark": 1797078916853,
-     "commitIdentifier": 18,
-     "totalRecordCount": 164399,
-     "deltaRecordCount": 981,
-     "lag_ms": 125
+     "timeMillis": 1797083046187,
+     "watermark": 1797083045837,
+     "commitIdentifier": 16,
+     "totalRecordCount": 162308,
+     "deltaRecordCount": 962,
+     "lag_ms": 212
     },
     {
      "id": 25,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078930130,
-     "watermark": 1797078926867,
-     "commitIdentifier": 19,
-     "totalRecordCount": 165398,
-     "deltaRecordCount": 999,
-     "lag_ms": 3144
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083046477,
+     "watermark": 1797083045837,
+     "commitIdentifier": 16,
+     "totalRecordCount": 162259,
+     "deltaRecordCount": -49,
+     "lag_ms": 502
     },
     {
      "id": 26,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078930380,
-     "watermark": 1797078926867,
-     "commitIdentifier": 19,
-     "totalRecordCount": 165397,
-     "deltaRecordCount": -1,
-     "lag_ms": 3394
+     "commitKind": "APPEND",
+     "timeMillis": 1797083058744,
+     "watermark": 1797083055697,
+     "commitIdentifier": 17,
+     "totalRecordCount": 163299,
+     "deltaRecordCount": 1040,
+     "lag_ms": 2770
     },
     {
      "id": 27,
      "commitKind": "APPEND",
-     "timeMillis": 1797078937501,
-     "watermark": 1797078936863,
-     "commitIdentifier": 20,
-     "totalRecordCount": 166426,
-     "deltaRecordCount": 1029,
-     "lag_ms": 515
+     "timeMillis": 1797083066195,
+     "watermark": 1797083065859,
+     "commitIdentifier": 18,
+     "totalRecordCount": 164236,
+     "deltaRecordCount": 937,
+     "lag_ms": 219
     },
     {
      "id": 28,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078937632,
-     "watermark": 1797078936863,
-     "commitIdentifier": 20,
-     "totalRecordCount": 166414,
-     "deltaRecordCount": -12,
-     "lag_ms": 646
+     "timeMillis": 1797083066372,
+     "watermark": 1797083065859,
+     "commitIdentifier": 18,
+     "totalRecordCount": 164235,
+     "deltaRecordCount": -1,
+     "lag_ms": 396
     },
     {
      "id": 29,
      "commitKind": "APPEND",
-     "timeMillis": 1797078952336,
-     "watermark": 1797078945829,
-     "commitIdentifier": 21,
-     "totalRecordCount": 167417,
-     "deltaRecordCount": 1003,
-     "lag_ms": 5350
+     "timeMillis": 1797083076125,
+     "watermark": 1797083075869,
+     "commitIdentifier": 19,
+     "totalRecordCount": 165208,
+     "deltaRecordCount": 973,
+     "lag_ms": 150
     },
     {
      "id": 30,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078952417,
-     "watermark": 1797078945829,
-     "commitIdentifier": 21,
-     "totalRecordCount": 167346,
-     "deltaRecordCount": -71,
-     "lag_ms": 5431
+     "commitKind": "APPEND",
+     "timeMillis": 1797083086090,
+     "watermark": 1797083085881,
+     "commitIdentifier": 20,
+     "totalRecordCount": 166244,
+     "deltaRecordCount": 1036,
+     "lag_ms": 115
     },
     {
      "id": 31,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078957161,
-     "watermark": 1797078956883,
-     "commitIdentifier": 22,
-     "totalRecordCount": 168372,
-     "deltaRecordCount": 1026,
-     "lag_ms": 175
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083086349,
+     "watermark": 1797083085881,
+     "commitIdentifier": 20,
+     "totalRecordCount": 166236,
+     "deltaRecordCount": -8,
+     "lag_ms": 374
     },
     {
      "id": 32,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078957266,
-     "watermark": 1797078956883,
-     "commitIdentifier": 22,
-     "totalRecordCount": 168371,
-     "deltaRecordCount": -1,
-     "lag_ms": 280
+     "commitKind": "APPEND",
+     "timeMillis": 1797083096090,
+     "watermark": 1797083095889,
+     "commitIdentifier": 21,
+     "totalRecordCount": 167248,
+     "deltaRecordCount": 1012,
+     "lag_ms": 115
     },
     {
      "id": 33,
      "commitKind": "APPEND",
-     "timeMillis": 1797078967113,
-     "watermark": 1797078966889,
-     "commitIdentifier": 23,
-     "totalRecordCount": 169366,
-     "deltaRecordCount": 995,
-     "lag_ms": 127
+     "timeMillis": 1797083106107,
+     "watermark": 1797083105889,
+     "commitIdentifier": 22,
+     "totalRecordCount": 168270,
+     "deltaRecordCount": 1022,
+     "lag_ms": 132
     },
     {
      "id": 34,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078981348,
-     "watermark": 1797078976887,
-     "commitIdentifier": 24,
-     "totalRecordCount": 170361,
-     "deltaRecordCount": 995,
-     "lag_ms": 4362
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083106261,
+     "watermark": 1797083105889,
+     "commitIdentifier": 22,
+     "totalRecordCount": 168255,
+     "deltaRecordCount": -15,
+     "lag_ms": 286
     },
     {
      "id": 35,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078981866,
-     "watermark": 1797078976887,
-     "commitIdentifier": 24,
-     "totalRecordCount": 170349,
-     "deltaRecordCount": -12,
-     "lag_ms": 4880
+     "commitKind": "APPEND",
+     "timeMillis": 1797083116158,
+     "watermark": 1797083115897,
+     "commitIdentifier": 23,
+     "totalRecordCount": 169249,
+     "deltaRecordCount": 994,
+     "lag_ms": 183
     },
     {
      "id": 36,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078987897,
-     "watermark": 1797078986899,
-     "commitIdentifier": 25,
-     "totalRecordCount": 171355,
-     "deltaRecordCount": 1006,
-     "lag_ms": 911
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083116324,
+     "watermark": 1797083115897,
+     "commitIdentifier": 23,
+     "totalRecordCount": 169235,
+     "deltaRecordCount": -14,
+     "lag_ms": 349
     },
     {
      "id": 37,
      "commitKind": "APPEND",
-     "timeMillis": 1797078997163,
-     "watermark": 1797078996911,
-     "commitIdentifier": 26,
-     "totalRecordCount": 172387,
-     "deltaRecordCount": 1032,
-     "lag_ms": 177
+     "timeMillis": 1797083126063,
+     "watermark": 1797083125897,
+     "commitIdentifier": 24,
+     "totalRecordCount": 170240,
+     "deltaRecordCount": 1005,
+     "lag_ms": 89
     },
     {
      "id": 38,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078997284,
-     "watermark": 1797078996911,
-     "commitIdentifier": 26,
-     "totalRecordCount": 172385,
-     "deltaRecordCount": -2,
-     "lag_ms": 298
+     "timeMillis": 1797083126182,
+     "watermark": 1797083125897,
+     "commitIdentifier": 24,
+     "totalRecordCount": 170240,
+     "deltaRecordCount": 0,
+     "lag_ms": 208
     },
     {
      "id": 39,
      "commitKind": "APPEND",
-     "timeMillis": 1797079007118,
-     "watermark": 1797079006911,
-     "commitIdentifier": 27,
-     "totalRecordCount": 173419,
-     "deltaRecordCount": 1034,
-     "lag_ms": 132
+     "timeMillis": 1797083136154,
+     "watermark": 1797083135885,
+     "commitIdentifier": 25,
+     "totalRecordCount": 171220,
+     "deltaRecordCount": 980,
+     "lag_ms": 179
     },
     {
      "id": 40,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079007230,
-     "watermark": 1797079006911,
-     "commitIdentifier": 27,
-     "totalRecordCount": 173408,
-     "deltaRecordCount": -11,
-     "lag_ms": 244
+     "commitKind": "APPEND",
+     "timeMillis": 1797083146068,
+     "watermark": 1797083145909,
+     "commitIdentifier": 26,
+     "totalRecordCount": 172228,
+     "deltaRecordCount": 1008,
+     "lag_ms": 93
     },
     {
      "id": 41,
-     "commitKind": "APPEND",
-     "timeMillis": 1797079018267,
-     "watermark": 1797079016917,
-     "commitIdentifier": 28,
-     "totalRecordCount": 174446,
-     "deltaRecordCount": 1038,
-     "lag_ms": 1281
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083146158,
+     "watermark": 1797083145909,
+     "commitIdentifier": 26,
+     "totalRecordCount": 172222,
+     "deltaRecordCount": -6,
+     "lag_ms": 183
     },
     {
      "id": 42,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079018381,
-     "watermark": 1797079016917,
-     "commitIdentifier": 28,
-     "totalRecordCount": 174264,
-     "deltaRecordCount": -182,
-     "lag_ms": 1395
+     "commitKind": "APPEND",
+     "timeMillis": 1797083156106,
+     "watermark": 1797083155905,
+     "commitIdentifier": 27,
+     "totalRecordCount": 173274,
+     "deltaRecordCount": 1052,
+     "lag_ms": 131
     },
     {
      "id": 43,
      "commitKind": "APPEND",
-     "timeMillis": 1797079027750,
-     "watermark": 1797079026743,
-     "commitIdentifier": 29,
-     "totalRecordCount": 175209,
-     "deltaRecordCount": 945,
-     "lag_ms": 764
+     "timeMillis": 1797083166094,
+     "watermark": 1797083165917,
+     "commitIdentifier": 28,
+     "totalRecordCount": 174310,
+     "deltaRecordCount": 1036,
+     "lag_ms": 119
     },
     {
      "id": 44,
-     "commitKind": "APPEND",
-     "timeMillis": 1797079042614,
-     "watermark": 1797079036763,
-     "commitIdentifier": 30,
-     "totalRecordCount": 176226,
-     "deltaRecordCount": 1017,
-     "lag_ms": 5628
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083166269,
+     "watermark": 1797083165917,
+     "commitIdentifier": 28,
+     "totalRecordCount": 174309,
+     "deltaRecordCount": -1,
+     "lag_ms": 294
     },
     {
      "id": 45,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079042760,
-     "watermark": 1797079036763,
-     "commitIdentifier": 30,
-     "totalRecordCount": 176224,
-     "deltaRecordCount": -2,
-     "lag_ms": 5774
+     "commitKind": "APPEND",
+     "timeMillis": 1797083176114,
+     "watermark": 1797083175921,
+     "commitIdentifier": 29,
+     "totalRecordCount": 175321,
+     "deltaRecordCount": 1012,
+     "lag_ms": 139
     },
     {
      "id": 46,
-     "commitKind": "APPEND",
-     "timeMillis": 1797079042942,
-     "watermark": 1797079039381,
-     "commitIdentifier": 9223372036854775807,
-     "totalRecordCount": 176481,
-     "deltaRecordCount": 257,
-     "lag_ms": null
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083176274,
+     "watermark": 1797083175921,
+     "commitIdentifier": 29,
+     "totalRecordCount": 175132,
+     "deltaRecordCount": -189,
+     "lag_ms": 299
     },
     {
      "id": 47,
+     "commitKind": "APPEND",
+     "timeMillis": 1797083186076,
+     "watermark": 1797083185931,
+     "commitIdentifier": 30,
+     "totalRecordCount": 176135,
+     "deltaRecordCount": 1003,
+     "lag_ms": 102
+    },
+    {
+     "id": 48,
      "commitKind": "COMPACT",
-     "timeMillis": 1797079043073,
-     "watermark": 1797079039381,
+     "timeMillis": 1797083186195,
+     "watermark": 1797083185931,
+     "commitIdentifier": 30,
+     "totalRecordCount": 175940,
+     "deltaRecordCount": -195,
+     "lag_ms": 221
+    },
+    {
+     "id": 49,
+     "commitKind": "APPEND",
+     "timeMillis": 1797083194821,
+     "watermark": 1797083194529,
      "commitIdentifier": 9223372036854775807,
-     "totalRecordCount": 176475,
-     "deltaRecordCount": -6,
+     "totalRecordCount": 176777,
+     "deltaRecordCount": 837,
      "lag_ms": null
     }
    ],
-   "paimon_total": 47
+   "paimon_total": 49
   },
   "lineitem": {
    "paimon": [
     {
      "id": 2,
      "commitKind": "APPEND",
-     "timeMillis": 1797078747117,
-     "watermark": 1797078746919,
+     "timeMillis": 1797082896152,
+     "watermark": 1797082895943,
      "commitIdentifier": 1,
-     "totalRecordCount": 603577,
-     "deltaRecordCount": 3005,
-     "lag_ms": 130
+     "totalRecordCount": 601119,
+     "deltaRecordCount": 547,
+     "lag_ms": 176
     },
     {
      "id": 3,
      "commitKind": "APPEND",
-     "timeMillis": 1797078757122,
-     "watermark": 1797078756921,
+     "timeMillis": 1797082906107,
+     "watermark": 1797082905953,
      "commitIdentifier": 2,
-     "totalRecordCount": 607550,
-     "deltaRecordCount": 3973,
-     "lag_ms": 136
+     "totalRecordCount": 605099,
+     "deltaRecordCount": 3980,
+     "lag_ms": 132
     },
     {
      "id": 4,
      "commitKind": "APPEND",
-     "timeMillis": 1797078767098,
-     "watermark": 1797078766937,
+     "timeMillis": 1797082916146,
+     "watermark": 1797082915959,
      "commitIdentifier": 3,
-     "totalRecordCount": 611549,
-     "deltaRecordCount": 3999,
-     "lag_ms": 112
+     "totalRecordCount": 609101,
+     "deltaRecordCount": 4002,
+     "lag_ms": 171
     },
     {
      "id": 5,
      "commitKind": "APPEND",
-     "timeMillis": 1797078777126,
-     "watermark": 1797078776943,
+     "timeMillis": 1797082929832,
+     "watermark": 1797082925577,
      "commitIdentifier": 4,
-     "totalRecordCount": 615529,
-     "deltaRecordCount": 3980,
-     "lag_ms": 140
+     "totalRecordCount": 612935,
+     "deltaRecordCount": 3834,
+     "lag_ms": 3857
     },
     {
      "id": 6,
      "commitKind": "APPEND",
-     "timeMillis": 1797078787145,
-     "watermark": 1797078786953,
+     "timeMillis": 1797082936260,
+     "watermark": 1797082935965,
      "commitIdentifier": 5,
-     "totalRecordCount": 619567,
-     "deltaRecordCount": 4038,
-     "lag_ms": 159
+     "totalRecordCount": 617096,
+     "deltaRecordCount": 4161,
+     "lag_ms": 285
     },
     {
      "id": 7,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078787342,
-     "watermark": 1797078786953,
-     "commitIdentifier": 5,
-     "totalRecordCount": 613853,
-     "deltaRecordCount": -5714,
-     "lag_ms": 356
+     "commitKind": "APPEND",
+     "timeMillis": 1797082955190,
+     "watermark": 1797082945777,
+     "commitIdentifier": 6,
+     "totalRecordCount": 621103,
+     "deltaRecordCount": 4007,
+     "lag_ms": 9215
     },
     {
      "id": 8,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078797078,
-     "watermark": 1797078796959,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797082961498,
+     "watermark": 1797082945777,
      "commitIdentifier": 6,
-     "totalRecordCount": 617842,
-     "deltaRecordCount": 3989,
-     "lag_ms": 93
+     "totalRecordCount": 608458,
+     "deltaRecordCount": -12645,
+     "lag_ms": 15523
     },
     {
      "id": 9,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078797208,
-     "watermark": 1797078796959,
-     "commitIdentifier": 6,
-     "totalRecordCount": 610615,
-     "deltaRecordCount": -7227,
-     "lag_ms": 223
+     "commitKind": "APPEND",
+     "timeMillis": 1797082963391,
+     "watermark": 1797082955655,
+     "commitIdentifier": 7,
+     "totalRecordCount": 612444,
+     "deltaRecordCount": 3986,
+     "lag_ms": 7416
     },
     {
      "id": 10,
      "commitKind": "APPEND",
-     "timeMillis": 1797078807202,
-     "watermark": 1797078806961,
-     "commitIdentifier": 7,
-     "totalRecordCount": 614587,
-     "deltaRecordCount": 3972,
-     "lag_ms": 216
+     "timeMillis": 1797082966117,
+     "watermark": 1797082965789,
+     "commitIdentifier": 8,
+     "totalRecordCount": 616411,
+     "deltaRecordCount": 3967,
+     "lag_ms": 142
     },
     {
      "id": 11,
      "commitKind": "APPEND",
-     "timeMillis": 1797078817106,
-     "watermark": 1797078816969,
-     "commitIdentifier": 8,
-     "totalRecordCount": 618588,
-     "deltaRecordCount": 4001,
-     "lag_ms": 120
+     "timeMillis": 1797082976160,
+     "watermark": 1797082975805,
+     "commitIdentifier": 9,
+     "totalRecordCount": 620422,
+     "deltaRecordCount": 4011,
+     "lag_ms": 185
     },
     {
      "id": 12,
      "commitKind": "APPEND",
-     "timeMillis": 1797078827176,
-     "watermark": 1797078826977,
-     "commitIdentifier": 9,
-     "totalRecordCount": 622582,
-     "deltaRecordCount": 3994,
-     "lag_ms": 190
+     "timeMillis": 1797082991538,
+     "watermark": 1797082985049,
+     "commitIdentifier": 10,
+     "totalRecordCount": 624049,
+     "deltaRecordCount": 3627,
+     "lag_ms": 5563
     },
     {
      "id": 13,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078827353,
-     "watermark": 1797078826977,
-     "commitIdentifier": 9,
-     "totalRecordCount": 622559,
-     "deltaRecordCount": -23,
-     "lag_ms": 367
+     "timeMillis": 1797082991757,
+     "watermark": 1797082985049,
+     "commitIdentifier": 10,
+     "totalRecordCount": 624004,
+     "deltaRecordCount": -45,
+     "lag_ms": 5782
     },
     {
      "id": 14,
      "commitKind": "APPEND",
-     "timeMillis": 1797078837113,
-     "watermark": 1797078836789,
-     "commitIdentifier": 10,
-     "totalRecordCount": 626518,
-     "deltaRecordCount": 3959,
-     "lag_ms": 127
+     "timeMillis": 1797082996125,
+     "watermark": 1797082995503,
+     "commitIdentifier": 11,
+     "totalRecordCount": 628338,
+     "deltaRecordCount": 4334,
+     "lag_ms": 150
     },
     {
      "id": 15,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078837262,
-     "watermark": 1797078836789,
-     "commitIdentifier": 10,
-     "totalRecordCount": 626498,
-     "deltaRecordCount": -20,
-     "lag_ms": 276
+     "commitKind": "APPEND",
+     "timeMillis": 1797083006139,
+     "watermark": 1797083005875,
+     "commitIdentifier": 12,
+     "totalRecordCount": 632369,
+     "deltaRecordCount": 4031,
+     "lag_ms": 164
     },
     {
      "id": 16,
      "commitKind": "APPEND",
-     "timeMillis": 1797078848304,
-     "watermark": 1797078847609,
-     "commitIdentifier": 11,
-     "totalRecordCount": 630845,
-     "deltaRecordCount": 4347,
-     "lag_ms": 717
+     "timeMillis": 1797083021335,
+     "watermark": 1797083015877,
+     "commitIdentifier": 13,
+     "totalRecordCount": 636379,
+     "deltaRecordCount": 4010,
+     "lag_ms": 5360
     },
     {
      "id": 17,
      "commitKind": "APPEND",
-     "timeMillis": 1797078857124,
-     "watermark": 1797078856379,
-     "commitIdentifier": 12,
-     "totalRecordCount": 634516,
-     "deltaRecordCount": 3671,
-     "lag_ms": 139
+     "timeMillis": 1797083026117,
+     "watermark": 1797083025885,
+     "commitIdentifier": 14,
+     "totalRecordCount": 640365,
+     "deltaRecordCount": 3986,
+     "lag_ms": 143
     },
     {
      "id": 18,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078857253,
-     "watermark": 1797078856379,
-     "commitIdentifier": 12,
-     "totalRecordCount": 634500,
-     "deltaRecordCount": -16,
-     "lag_ms": 268
+     "timeMillis": 1797083026279,
+     "watermark": 1797083025885,
+     "commitIdentifier": 14,
+     "totalRecordCount": 640200,
+     "deltaRecordCount": -165,
+     "lag_ms": 305
     },
     {
      "id": 19,
      "commitKind": "APPEND",
-     "timeMillis": 1797078867435,
-     "watermark": 1797078866823,
-     "commitIdentifier": 13,
-     "totalRecordCount": 638530,
-     "deltaRecordCount": 4030,
-     "lag_ms": 449
+     "timeMillis": 1797083043312,
+     "watermark": 1797083035219,
+     "commitIdentifier": 15,
+     "totalRecordCount": 643937,
+     "deltaRecordCount": 3737,
+     "lag_ms": 7337
     },
     {
      "id": 20,
      "commitKind": "APPEND",
-     "timeMillis": 1797078877108,
-     "watermark": 1797078876831,
-     "commitIdentifier": 14,
-     "totalRecordCount": 642508,
-     "deltaRecordCount": 3978,
-     "lag_ms": 122
+     "timeMillis": 1797083046201,
+     "watermark": 1797083045907,
+     "commitIdentifier": 16,
+     "totalRecordCount": 648182,
+     "deltaRecordCount": 4245,
+     "lag_ms": 226
     },
     {
      "id": 21,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078877233,
-     "watermark": 1797078876831,
-     "commitIdentifier": 14,
-     "totalRecordCount": 642431,
-     "deltaRecordCount": -77,
-     "lag_ms": 247
+     "commitKind": "APPEND",
+     "timeMillis": 1797083058761,
+     "watermark": 1797083055711,
+     "commitIdentifier": 17,
+     "totalRecordCount": 652443,
+     "deltaRecordCount": 4261,
+     "lag_ms": 2787
     },
     {
      "id": 22,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078888434,
-     "watermark": 1797078886843,
-     "commitIdentifier": 15,
-     "totalRecordCount": 646427,
-     "deltaRecordCount": 3996,
-     "lag_ms": 1448
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083058892,
+     "watermark": 1797083055711,
+     "commitIdentifier": 17,
+     "totalRecordCount": 652415,
+     "deltaRecordCount": -28,
+     "lag_ms": 2918
     },
     {
      "id": 23,
      "commitKind": "APPEND",
-     "timeMillis": 1797078899911,
-     "watermark": 1797078897659,
-     "commitIdentifier": 16,
-     "totalRecordCount": 650735,
-     "deltaRecordCount": 4308,
-     "lag_ms": 2925
+     "timeMillis": 1797083066196,
+     "watermark": 1797083065921,
+     "commitIdentifier": 18,
+     "totalRecordCount": 656165,
+     "deltaRecordCount": 3750,
+     "lag_ms": 220
     },
     {
      "id": 24,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078900094,
-     "watermark": 1797078897659,
-     "commitIdentifier": 16,
-     "totalRecordCount": 650583,
-     "deltaRecordCount": -152,
-     "lag_ms": 3108
+     "commitKind": "APPEND",
+     "timeMillis": 1797083076103,
+     "watermark": 1797083075925,
+     "commitIdentifier": 19,
+     "totalRecordCount": 660185,
+     "deltaRecordCount": 4020,
+     "lag_ms": 128
     },
     {
      "id": 25,
      "commitKind": "APPEND",
-     "timeMillis": 1797078907110,
-     "watermark": 1797078906867,
-     "commitIdentifier": 17,
-     "totalRecordCount": 654272,
-     "deltaRecordCount": 3689,
-     "lag_ms": 125
+     "timeMillis": 1797083086089,
+     "watermark": 1797083085935,
+     "commitIdentifier": 20,
+     "totalRecordCount": 664144,
+     "deltaRecordCount": 3959,
+     "lag_ms": 114
     },
     {
      "id": 26,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078907315,
-     "watermark": 1797078906867,
-     "commitIdentifier": 17,
-     "totalRecordCount": 654260,
-     "deltaRecordCount": -12,
-     "lag_ms": 330
+     "timeMillis": 1797083086256,
+     "watermark": 1797083085935,
+     "commitIdentifier": 20,
+     "totalRecordCount": 664046,
+     "deltaRecordCount": -98,
+     "lag_ms": 281
     },
     {
      "id": 27,
      "commitKind": "APPEND",
-     "timeMillis": 1797078917111,
-     "watermark": 1797078916879,
-     "commitIdentifier": 18,
-     "totalRecordCount": 658270,
-     "deltaRecordCount": 4010,
-     "lag_ms": 125
+     "timeMillis": 1797083096103,
+     "watermark": 1797083095939,
+     "commitIdentifier": 21,
+     "totalRecordCount": 668031,
+     "deltaRecordCount": 3985,
+     "lag_ms": 128
     },
     {
      "id": 28,
      "commitKind": "APPEND",
-     "timeMillis": 1797078930130,
-     "watermark": 1797078926887,
-     "commitIdentifier": 19,
-     "totalRecordCount": 662280,
-     "deltaRecordCount": 4010,
-     "lag_ms": 3144
+     "timeMillis": 1797083106108,
+     "watermark": 1797083105945,
+     "commitIdentifier": 22,
+     "totalRecordCount": 672003,
+     "deltaRecordCount": 3972,
+     "lag_ms": 133
     },
     {
      "id": 29,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078930360,
-     "watermark": 1797078926887,
-     "commitIdentifier": 19,
-     "totalRecordCount": 662262,
-     "deltaRecordCount": -18,
-     "lag_ms": 3374
+     "timeMillis": 1797083106250,
+     "watermark": 1797083105945,
+     "commitIdentifier": 22,
+     "totalRecordCount": 671995,
+     "deltaRecordCount": -8,
+     "lag_ms": 275
     },
     {
      "id": 30,
      "commitKind": "APPEND",
-     "timeMillis": 1797078937497,
-     "watermark": 1797078936891,
-     "commitIdentifier": 20,
-     "totalRecordCount": 666215,
-     "deltaRecordCount": 3953,
-     "lag_ms": 511
+     "timeMillis": 1797083116157,
+     "watermark": 1797083115947,
+     "commitIdentifier": 23,
+     "totalRecordCount": 676003,
+     "deltaRecordCount": 4008,
+     "lag_ms": 182
     },
     {
      "id": 31,
      "commitKind": "APPEND",
-     "timeMillis": 1797078952342,
-     "watermark": 1797078945841,
-     "commitIdentifier": 21,
-     "totalRecordCount": 669743,
-     "deltaRecordCount": 3528,
-     "lag_ms": 5356
+     "timeMillis": 1797083126091,
+     "watermark": 1797083125953,
+     "commitIdentifier": 24,
+     "totalRecordCount": 679990,
+     "deltaRecordCount": 3987,
+     "lag_ms": 117
     },
     {
      "id": 32,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078952412,
-     "watermark": 1797078945841,
-     "commitIdentifier": 21,
-     "totalRecordCount": 669670,
-     "deltaRecordCount": -73,
-     "lag_ms": 5426
+     "timeMillis": 1797083126198,
+     "watermark": 1797083125953,
+     "commitIdentifier": 24,
+     "totalRecordCount": 679947,
+     "deltaRecordCount": -43,
+     "lag_ms": 224
     },
     {
      "id": 33,
      "commitKind": "APPEND",
-     "timeMillis": 1797078957110,
-     "watermark": 1797078956903,
-     "commitIdentifier": 22,
-     "totalRecordCount": 674105,
-     "deltaRecordCount": 4435,
-     "lag_ms": 124
+     "timeMillis": 1797083136154,
+     "watermark": 1797083135961,
+     "commitIdentifier": 25,
+     "totalRecordCount": 683966,
+     "deltaRecordCount": 4019,
+     "lag_ms": 179
     },
     {
      "id": 34,
      "commitKind": "APPEND",
-     "timeMillis": 1797078967112,
-     "watermark": 1797078966909,
-     "commitIdentifier": 23,
-     "totalRecordCount": 678106,
-     "deltaRecordCount": 4001,
-     "lag_ms": 126
+     "timeMillis": 1797083146068,
+     "watermark": 1797083145965,
+     "commitIdentifier": 26,
+     "totalRecordCount": 687956,
+     "deltaRecordCount": 3990,
+     "lag_ms": 93
     },
     {
      "id": 35,
      "commitKind": "COMPACT",
-     "timeMillis": 1797078967226,
-     "watermark": 1797078966909,
-     "commitIdentifier": 23,
-     "totalRecordCount": 678033,
-     "deltaRecordCount": -73,
-     "lag_ms": 240
+     "timeMillis": 1797083146151,
+     "watermark": 1797083145965,
+     "commitIdentifier": 26,
+     "totalRecordCount": 687947,
+     "deltaRecordCount": -9,
+     "lag_ms": 176
     },
     {
      "id": 36,
      "commitKind": "APPEND",
-     "timeMillis": 1797078981351,
-     "watermark": 1797078976913,
-     "commitIdentifier": 24,
-     "totalRecordCount": 682062,
-     "deltaRecordCount": 4029,
-     "lag_ms": 4365
+     "timeMillis": 1797083156108,
+     "watermark": 1797083155967,
+     "commitIdentifier": 27,
+     "totalRecordCount": 691889,
+     "deltaRecordCount": 3942,
+     "lag_ms": 133
     },
     {
      "id": 37,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078987897,
-     "watermark": 1797078986925,
-     "commitIdentifier": 25,
-     "totalRecordCount": 686023,
-     "deltaRecordCount": 3961,
-     "lag_ms": 911
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083156310,
+     "watermark": 1797083155967,
+     "commitIdentifier": 27,
+     "totalRecordCount": 691877,
+     "deltaRecordCount": -12,
+     "lag_ms": 335
     },
     {
      "id": 38,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797078988016,
-     "watermark": 1797078986925,
-     "commitIdentifier": 25,
-     "totalRecordCount": 685994,
-     "deltaRecordCount": -29,
-     "lag_ms": 1030
+     "commitKind": "APPEND",
+     "timeMillis": 1797083166090,
+     "watermark": 1797083165973,
+     "commitIdentifier": 28,
+     "totalRecordCount": 695839,
+     "deltaRecordCount": 3962,
+     "lag_ms": 115
     },
     {
      "id": 39,
-     "commitKind": "APPEND",
-     "timeMillis": 1797078997163,
-     "watermark": 1797078996935,
-     "commitIdentifier": 26,
-     "totalRecordCount": 689981,
-     "deltaRecordCount": 3987,
-     "lag_ms": 177
+     "commitKind": "COMPACT",
+     "timeMillis": 1797083166248,
+     "watermark": 1797083165973,
+     "commitIdentifier": 28,
+     "totalRecordCount": 694445,
+     "deltaRecordCount": -1394,
+     "lag_ms": 273
     },
     {
      "id": 40,
      "commitKind": "APPEND",
-     "timeMillis": 1797079007118,
-     "watermark": 1797079006935,
-     "commitIdentifier": 27,
-     "totalRecordCount": 693922,
-     "deltaRecordCount": 3941,
-     "lag_ms": 132
+     "timeMillis": 1797083176113,
+     "watermark": 1797083175777,
+     "commitIdentifier": 29,
+     "totalRecordCount": 698431,
+     "deltaRecordCount": 3986,
+     "lag_ms": 138
     },
     {
      "id": 41,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079007232,
-     "watermark": 1797079006935,
-     "commitIdentifier": 27,
-     "totalRecordCount": 693902,
-     "deltaRecordCount": -20,
-     "lag_ms": 246
+     "commitKind": "APPEND",
+     "timeMillis": 1797083186076,
+     "watermark": 1797083185785,
+     "commitIdentifier": 30,
+     "totalRecordCount": 702423,
+     "deltaRecordCount": 3992,
+     "lag_ms": 102
     },
     {
      "id": 42,
      "commitKind": "APPEND",
-     "timeMillis": 1797079018267,
-     "watermark": 1797079016949,
-     "commitIdentifier": 28,
-     "totalRecordCount": 697861,
-     "deltaRecordCount": 3959,
-     "lag_ms": 1281
+     "timeMillis": 1797083194821,
+     "watermark": 1797083194593,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 705911,
+     "deltaRecordCount": 3488,
+     "lag_ms": null
     },
     {
      "id": 43,
      "commitKind": "COMPACT",
-     "timeMillis": 1797079018397,
-     "watermark": 1797079016949,
-     "commitIdentifier": 28,
-     "totalRecordCount": 697850,
-     "deltaRecordCount": -11,
-     "lag_ms": 1411
-    },
-    {
-     "id": 44,
-     "commitKind": "APPEND",
-     "timeMillis": 1797079027750,
-     "watermark": 1797079026749,
-     "commitIdentifier": 29,
-     "totalRecordCount": 701787,
-     "deltaRecordCount": 3937,
-     "lag_ms": 764
-    },
-    {
-     "id": 45,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079027856,
-     "watermark": 1797079026749,
-     "commitIdentifier": 29,
-     "totalRecordCount": 701048,
-     "deltaRecordCount": -739,
-     "lag_ms": 870
-    },
-    {
-     "id": 46,
-     "commitKind": "APPEND",
-     "timeMillis": 1797079042614,
-     "watermark": 1797079036767,
-     "commitIdentifier": 30,
-     "totalRecordCount": 705205,
-     "deltaRecordCount": 4157,
-     "lag_ms": 5628
-    },
-    {
-     "id": 47,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079042764,
-     "watermark": 1797079036767,
-     "commitIdentifier": 30,
-     "totalRecordCount": 705198,
-     "deltaRecordCount": -7,
-     "lag_ms": 5778
-    },
-    {
-     "id": 48,
-     "commitKind": "APPEND",
-     "timeMillis": 1797079042941,
-     "watermark": 1797079039379,
+     "timeMillis": 1797083194917,
+     "watermark": 1797083194593,
      "commitIdentifier": 9223372036854775807,
-     "totalRecordCount": 706141,
-     "deltaRecordCount": 943,
-     "lag_ms": null
-    },
-    {
-     "id": 49,
-     "commitKind": "COMPACT",
-     "timeMillis": 1797079043095,
-     "watermark": 1797079039379,
-     "commitIdentifier": 9223372036854775807,
-     "totalRecordCount": 705202,
-     "deltaRecordCount": -939,
+     "totalRecordCount": 705891,
+     "deltaRecordCount": -20,
      "lag_ms": null
     }
    ],
-   "paimon_total": 49
+   "paimon_total": 43
   }
  },
  "markers": [
   [
    1,
-   1797078739503
+   1797082894631
   ],
   [
    2,
-   1797078741503
+   1797082896631
   ],
   [
    3,
-   1797078743503
+   1797082898631
   ],
   [
    4,
-   1797078745503
+   1797082900631
   ],
   [
    5,
-   1797078747503
+   1797082902631
   ],
   [
    6,
-   1797078749503
+   1797082904631
   ],
   [
    7,
-   1797078751503
+   1797082906631
   ],
   [
    8,
-   1797078753503
+   1797082908631
   ],
   [
    9,
-   1797078755503
+   1797082910631
   ],
   [
    10,
-   1797078757503
+   1797082912631
   ],
   [
    11,
-   1797078759503
+   1797082914631
   ],
   [
    12,
-   1797078761503
+   1797082916631
   ],
   [
    13,
-   1797078763504
+   1797082918631
   ],
   [
    14,
-   1797078765503
+   1797082920631
   ],
   [
    15,
-   1797078767503
+   1797082922631
   ],
   [
    16,
-   1797078769503
+   1797082924631
   ],
   [
    17,
-   1797078771503
+   1797082926631
   ],
   [
    18,
-   1797078773503
+   1797082928631
   ],
   [
    19,
-   1797078775503
+   1797082930631
   ],
   [
    20,
-   1797078777503
+   1797082932631
   ],
   [
    21,
-   1797078779503
+   1797082934631
   ],
   [
    22,
-   1797078781503
+   1797082936631
   ],
   [
    23,
-   1797078783503
+   1797082938631
   ],
   [
    24,
-   1797078785503
+   1797082940631
   ],
   [
    25,
-   1797078787503
+   1797082942631
   ],
   [
    26,
-   1797078789503
+   1797082944631
   ],
   [
    27,
-   1797078791503
+   1797082946631
   ],
   [
    28,
-   1797078793503
+   1797082948631
   ],
   [
    29,
-   1797078795503
+   1797082950631
   ],
   [
    30,
-   1797078797503
+   1797082953324
   ],
   [
    31,
-   1797078799503
+   1797082954631
   ],
   [
    32,
-   1797078801503
+   1797082956631
   ],
   [
    33,
-   1797078803503
+   1797082958631
   ],
   [
    34,
-   1797078805503
+   1797082960631
   ],
   [
    35,
-   1797078807503
+   1797082962631
   ],
   [
    36,
-   1797078809503
+   1797082964631
   ],
   [
    37,
-   1797078811503
+   1797082966631
   ],
   [
    38,
-   1797078813503
+   1797082968631
   ],
   [
    39,
-   1797078815503
+   1797082970631
   ],
   [
    40,
-   1797078817503
+   1797082972631
   ],
   [
    41,
-   1797078819503
+   1797082974631
   ],
   [
    42,
-   1797078821503
+   1797082976631
   ],
   [
    43,
-   1797078823503
+   1797082978631
   ],
   [
    44,
-   1797078825503
+   1797082980631
   ],
   [
    45,
-   1797078827503
+   1797082982631
   ],
   [
    46,
-   1797078829503
+   1797082984631
   ],
   [
    47,
-   1797078831503
+   1797082986631
   ],
   [
    48,
-   1797078833503
+   1797082988631
   ],
   [
    49,
-   1797078835503
+   1797082990631
   ],
   [
    50,
-   1797078837503
+   1797082992632
   ],
   [
    51,
-   1797078839503
+   1797082994635
   ],
   [
    52,
-   1797078841503
+   1797082996631
   ],
   [
    53,
-   1797078843503
+   1797082998631
   ],
   [
    54,
-   1797078845503
+   1797083000631
   ],
   [
    55,
-   1797078847503
+   1797083002631
   ],
   [
    56,
-   1797078849503
+   1797083004631
   ],
   [
    57,
-   1797078851503
+   1797083006631
   ],
   [
    58,
-   1797078853503
+   1797083008631
   ],
   [
    59,
-   1797078855503
+   1797083010631
   ],
   [
    60,
-   1797078857503
+   1797083012631
   ],
   [
    61,
-   1797078859503
+   1797083014631
   ],
   [
    62,
-   1797078861503
+   1797083016631
   ],
   [
    63,
-   1797078863503
+   1797083018631
   ],
   [
    64,
-   1797078865503
+   1797083020631
   ],
   [
    65,
-   1797078867503
+   1797083022631
   ],
   [
    66,
-   1797078869503
+   1797083024631
   ],
   [
    67,
-   1797078871503
+   1797083026631
   ],
   [
    68,
-   1797078873503
+   1797083028631
   ],
   [
    69,
-   1797078875503
+   1797083030631
   ],
   [
    70,
-   1797078877503
+   1797083032631
   ],
   [
    71,
-   1797078879503
+   1797083034631
   ],
   [
    72,
-   1797078881503
+   1797083036631
   ],
   [
    73,
-   1797078883503
+   1797083038631
   ],
   [
    74,
-   1797078885503
+   1797083040631
   ],
   [
    75,
-   1797078887503
+   1797083042773
   ],
   [
    76,
-   1797078889503
+   1797083044631
   ],
   [
    77,
-   1797078891503
+   1797083046631
   ],
   [
    78,
-   1797078893503
+   1797083048631
   ],
   [
    79,
-   1797078895503
+   1797083050631
   ],
   [
    80,
-   1797078897503
+   1797083052632
   ],
   [
    81,
-   1797078899503
+   1797083054631
   ],
   [
    82,
-   1797078901503
+   1797083056631
   ],
   [
    83,
-   1797078903503
+   1797083058631
   ],
   [
    84,
-   1797078905503
+   1797083060631
   ],
   [
    85,
-   1797078907503
+   1797083062631
   ],
   [
    86,
-   1797078909503
+   1797083064631
   ],
   [
    87,
-   1797078911503
+   1797083066631
   ],
   [
    88,
-   1797078913503
+   1797083068631
   ],
   [
    89,
-   1797078915503
+   1797083070631
   ],
   [
    90,
-   1797078917503
+   1797083072631
   ],
   [
    91,
-   1797078919503
+   1797083074631
   ],
   [
    92,
-   1797078921503
+   1797083076631
   ],
   [
    93,
-   1797078923503
+   1797083078631
   ],
   [
    94,
-   1797078925503
+   1797083080631
   ],
   [
    95,
-   1797078927503
+   1797083082631
   ],
   [
    96,
-   1797078929503
+   1797083084631
   ],
   [
    97,
-   1797078931503
+   1797083086631
   ],
   [
    98,
-   1797078933503
+   1797083088631
   ],
   [
    99,
-   1797078935503
+   1797083090631
   ],
   [
    100,
-   1797078937503
+   1797083092631
   ],
   [
    101,
-   1797078939503
+   1797083094631
   ],
   [
    102,
-   1797078941503
+   1797083096631
   ],
   [
    103,
-   1797078943503
+   1797083098631
   ],
   [
    104,
-   1797078945503
+   1797083100631
   ],
   [
    105,
-   1797078947503
+   1797083102631
   ],
   [
    106,
-   1797078949503
+   1797083104631
   ],
   [
    107,
-   1797078951503
+   1797083106631
   ],
   [
    108,
-   1797078953503
+   1797083108631
   ],
   [
    109,
-   1797078955503
+   1797083110631
   ],
   [
    110,
-   1797078957503
+   1797083112631
   ],
   [
    111,
-   1797078959503
+   1797083114631
   ],
   [
    112,
-   1797078961503
+   1797083116631
   ],
   [
    113,
-   1797078963503
+   1797083118631
   ],
   [
    114,
-   1797078965503
+   1797083120631
   ],
   [
    115,
-   1797078967503
+   1797083122631
   ],
   [
    116,
-   1797078969503
+   1797083124631
   ],
   [
    117,
-   1797078971503
+   1797083126631
   ],
   [
    118,
-   1797078973503
+   1797083128631
   ],
   [
    119,
-   1797078975503
+   1797083130631
   ],
   [
    120,
-   1797078977503
+   1797083132631
   ],
   [
    121,
-   1797078979503
+   1797083134631
   ],
   [
    122,
-   1797078981503
+   1797083136631
   ],
   [
    123,
-   1797078983503
+   1797083138631
   ],
   [
    124,
-   1797078985503
+   1797083140631
   ],
   [
    125,
-   1797078987503
+   1797083142631
   ],
   [
    126,
-   1797078989503
+   1797083144631
   ],
   [
    127,
-   1797078991503
+   1797083146631
   ],
   [
    128,
-   1797078993503
+   1797083148631
   ],
   [
    129,
-   1797078995503
+   1797083150631
   ],
   [
    130,
-   1797078997503
+   1797083152631
   ],
   [
    131,
-   1797078999503
+   1797083154631
   ],
   [
    132,
-   1797079001503
+   1797083156631
   ],
   [
    133,
-   1797079003503
+   1797083158631
   ],
   [
    134,
-   1797079005503
+   1797083160631
   ],
   [
    135,
-   1797079007503
+   1797083162631
   ],
   [
    136,
-   1797079009503
+   1797083164631
   ],
   [
    137,
-   1797079011503
+   1797083166631
   ],
   [
    138,
-   1797079013503
+   1797083168631
   ],
   [
    139,
-   1797079015503
+   1797083170631
   ],
   [
    140,
-   1797079017503
+   1797083172631
   ],
   [
    141,
-   1797079019503
+   1797083174631
   ],
   [
    142,
-   1797079021503
+   1797083176631
   ],
   [
    143,
-   1797079023503
+   1797083178631
   ],
   [
    144,
-   1797079025503
+   1797083180631
   ],
   [
    145,
-   1797079027503
+   1797083182631
   ],
   [
    146,
-   1797079029503
+   1797083184631
   ],
   [
    147,
-   1797079031503
+   1797083186631
   ],
   [
    148,
-   1797079033503
+   1797083188631
   ],
   [
    149,
-   1797079035503
+   1797083190633
   ],
   [
    150,
-   1797079037503
+   1797083192631
   ],
   [
    151,
-   1797079039508
+   1797083194631
   ]
  ],
  "kafka_check": {
   "sent": {
-   "pib.a-c10-fc0-1797078254.orders": "4239db620ee1eed44487e987260919a8cb76c7cf6d39b31b1506615b5a3b20d2",
-   "pib.a-c10-fc0-1797078254.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
+   "pib.a-c10-fc0-1797082806.orders": "4239db620ee1eed44487e987260919a8cb76c7cf6d39b31b1506615b5a3b20d2",
+   "pib.a-c10-fc0-1797082806.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
   },
   "read": {
-   "pib.a-c10-fc0-1797078254.orders": "4239db620ee1eed44487e987260919a8cb76c7cf6d39b31b1506615b5a3b20d2",
-   "pib.a-c10-fc0-1797078254.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
+   "pib.a-c10-fc0-1797082806.orders": "4239db620ee1eed44487e987260919a8cb76c7cf6d39b31b1506615b5a3b20d2",
+   "pib.a-c10-fc0-1797082806.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
   },
   "ok": true
  },
@@ -3100,81 +3043,81 @@
     "bytes": 0
    },
    "data": {
-    "files": 181,
-    "bytes": 61475835
+    "files": 179,
+    "bytes": 60946128
    },
    "paimon_manifest": {
-    "files": 104,
-    "bytes": 273805
+    "files": 100,
+    "bytes": 265002
    },
    "paimon_manifest_list": {
-    "files": 204,
-    "bytes": 266482
+    "files": 196,
+    "bytes": 255870
    },
    "paimon_schema": {
     "files": 8,
     "bytes": 7376
    },
    "paimon_snapshot": {
-    "files": 118,
-    "bytes": 67187
+    "files": 114,
+    "bytes": 64539
    }
   }
  },
  "layout_after_stream_total": {
-  "files": 616,
-  "bytes": 62090685
+  "files": 598,
+  "bytes": 61538915
  },
  "layout_by_table_after_stream": {
   "orders": {
    "data": {
     "files": 85,
-    "bytes": 10100386
+    "bytes": 10249798
    },
    "paimon_manifest": {
-    "files": 48,
-    "bytes": 125712
+    "files": 50,
+    "bytes": 131209
    },
    "paimon_manifest_list": {
-    "files": 94,
-    "bytes": 123364
+    "files": 98,
+    "bytes": 129033
    },
    "paimon_schema": {
     "files": 1,
     "bytes": 1020
    },
    "paimon_snapshot": {
-    "files": 49,
-    "bytes": 30895
+    "files": 51,
+    "bytes": 32189
    }
   },
   "lineitem": {
    "data": {
-    "files": 88,
-    "bytes": 46390653
+    "files": 86,
+    "bytes": 45711534
    },
    "paimon_manifest": {
-    "files": 50,
-    "bytes": 133947
+    "files": 44,
+    "bytes": 119656
    },
    "paimon_manifest_list": {
-    "files": 98,
-    "bytes": 128591
+    "files": 86,
+    "bytes": 112316
    },
    "paimon_schema": {
     "files": 1,
     "bytes": 1564
    },
    "paimon_snapshot": {
-    "files": 51,
-    "bytes": 32228
+    "files": 45,
+    "bytes": 28286
    }
   }
  },
  "small_data_files": {
   "paimon": {
-   "data_files": 181,
-   "small": 169,
+   "data_files": 179,
+   "small": 167,
    "limit_bytes": 1048576
   }
  },
@@ -3310,6 +3253,6 @@
   },
   "all_ok": true
  },
- "finished": "2026-12-12T12:38:10",
- "invalid_reason": "host disturbed during the measured window: foreign CPU 2.19 cores, stall shares {'memory_some': 0.0732, 'memory_full': 0.0664, 'io_some': 0.2215, 'io_full': 0.181, 'cpu_some': 0.1297, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []"
+ "finished": "2026-12-12T13:46:59",
+ "invalid_reason": "host disturbed during the measured window: foreign CPU 2.16 cores, stall shares {'memory_some': 0.0914, 'memory_full': 0.0817, 'io_some': 0.2232, 'io_full': 0.1696, 'cpu_some': 0.0964, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []"
 }

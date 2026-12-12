@@ -356,6 +356,11 @@ class CpuMeter:
 
     def __init__(self) -> None:
         self.pids = _pib_pids()
+        by_pid = {}
+        for ln in _run(config.CONTAINER_CLI, "ps", "--format", "{{.Pid}} {{.Names}}").splitlines():
+            pid, _, name = ln.partition(" ")
+            by_pid[pid] = name
+        self.names = [by_pid.get(str(p), str(p)) for p in self.pids]
 
     def start(self) -> CpuMeter:
         self.t0 = time.time()
@@ -396,6 +401,11 @@ class CpuMeter:
         )
         # the stack's own containers paging in or out during the window: the measured system itself was disturbed
         res["stack_paging_per_s"] = round(stack_pages / wall, 1)
+        res["stack_paging_by_container"] = {
+            n: round(((b[0] - a[0]) + (b[1] - a[1])) / wall, 1)
+            for n, a, b in zip(self.names, self.pg0, pg1, strict=True)
+            if a is not None and b is not None
+        }
         res["busy"] = (
             res["foreign_cores"] > threshold_cores
             or res["psi"].get("memory_some", 0.0) > PSI_MEM_SOME_LIMIT

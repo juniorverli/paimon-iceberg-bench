@@ -61,7 +61,7 @@ Identical for all variants unless a row says otherwise. Everything not listed is
 | Setting | Value | Why |
 |---|---|---|
 | Parallelism | 2 (one task manager, 4 slots) | fits the laptop; equal for all |
-| Task manager memory | phase 1: 4096 MB for SF1 and SF2, 6144 MB for the SF3 runs; phase 2: 4096 MB | see "The SF3 Iceberg out-of-memory failure" |
+| Task manager memory | phase 1: 4096 MB for SF1 and SF2, 6144 MB for the SF3 runs; phase 2 at SF0.1: 2048 MB (the SF0.01 correctness runs used 4096 MB) | phase 1: see "The SF3 Iceberg out-of-memory failure"; phase 2: the host was evicting pages during 4096 MB runs, and SF0.1 needs far less (C's peak heap scales with rows per checkpoint) |
 | `taskmanager.memory.managed.fraction` | 0.05 (default 0.4) | none of the sinks use Flink managed memory here; the writers need task heap |
 | `taskmanager.memory.network.max` | 128 MB | small job graphs; leaves heap for the writers |
 | `heartbeat.timeout` | 600 s (default 50 s) | the host is shared; a task manager stalled by paging should not be declared dead |
