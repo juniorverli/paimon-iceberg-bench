@@ -48,10 +48,10 @@ def rows_equal(a: list[tuple], b: list[tuple], tol: Decimal = Decimal(0)) -> tup
 class DuckReader:
     """DuckDB reading Iceberg tables: metadata location resolved through Polaris, then iceberg_scan."""
 
-    def __init__(self, spec: RunSpec):
+    def __init__(self, spec: RunSpec, memory_limit: str = "2GB", threads: int = 4):
         self.spec = spec
         self.con = duckdb.connect()
-        self.con.execute("SET memory_limit='2GB'; SET threads=4;")
+        self.con.execute(f"SET memory_limit='{memory_limit}'; SET threads={threads};")
         self.con.execute("INSTALL iceberg; LOAD iceberg; INSTALL httpfs; LOAD httpfs;")
         self.con.execute(f"""CREATE SECRET pib_s3 (TYPE S3, KEY_ID '{config.S3_ACCESS_KEY}', SECRET '{config.S3_SECRET_KEY}',
             ENDPOINT '{config.S3_ENDPOINT.removeprefix("http://")}', URL_STYLE 'path', USE_SSL false, REGION 'us-east-1')""")
@@ -68,6 +68,19 @@ class DuckReader:
         t0 = time.perf_counter()
         rows = self.con.execute(sql).fetchall()
         return rows, time.perf_counter() - t0
+
+
+def duck_fingerprints(spec: RunSpec, sqls: dict[str, str]) -> tuple[dict[str, list], dict[str, float]]:
+    """Run one fingerprint query per table with DuckDB; rows and seconds per table.
+
+    Meant to run in a spawned child process (see scenarios.verify): DuckDB does not hand memory back to the OS,
+    and reading an Iceberg table with many equality-delete files can take several GB.
+    """
+    rd = DuckReader(spec, memory_limit="1500MB", threads=2)
+    rows, secs = {}, {}
+    for t, sql in sqls.items():
+        rows[t], secs[t] = rd.query(sql)
+    return rows, secs
 
 
 def flink_fingerprints(spec: RunSpec, via: str, sqls: list[str]) -> list[list[list[str]]]:

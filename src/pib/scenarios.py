@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import json
+import multiprocessing
 import re
 import subprocess
 import time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from . import (
@@ -173,10 +175,12 @@ def _cmp(got: dict, exp: dict) -> dict:
     return res
 
 
+DUCK_VERIFY_NEED_MB = 3000
+
 VERIFY_PLAN = {
     "A": [("flink-paimon", "paimon")],
     "B": [("duckdb", None), ("flink-paimon", "paimon")],
-    "C": [("duckdb", None), ("flink-iceberg", "iceberg")],
+    "C": [("flink-iceberg", "iceberg"), ("duckdb", None)],
 }
 
 
@@ -187,14 +191,26 @@ def verify(spec: RunSpec, exp: dict, plan: list[tuple[str, str | None]] | None =
     for name, via in plan:
         try:
             if name == "duckdb":
-                rd = readers.DuckReader(spec)
-                got = {t: readers.normalize(rd.query(oracle.fingerprint_sql(t))[0]) for t in config.TABLES}
+                sqls = {t: oracle.fingerprint_sql(t) for t in config.TABLES}
+                # DuckDB applying many Iceberg equality-delete files can take GBs (4 GB RSS seen at SF0.1 after a
+                # 10 s-checkpoint stream). The host's earlyoom sends SIGTERM to java first when memory runs out,
+                # which would take the task manager down, so the read waits for room like a timed run does.
+                gate = env.wait_for_memory(DUCK_VERIFY_NEED_MB)
+                t0 = time.perf_counter()
+                with ProcessPoolExecutor(1, mp_context=multiprocessing.get_context("spawn")) as pool:
+                    rows, secs = pool.submit(readers.duck_fingerprints, spec, sqls).result()
+                got = {t: readers.normalize(rows[t]) for t in config.TABLES}
+                read_s = {t: round(v, 2) for t, v in secs.items()}
+                read_s["wall_with_startup"] = round(time.perf_counter() - t0, 2)
             else:
                 sets = readers.flink_fingerprints(
                     spec, via, [oracle.fingerprint_sql(t, "flink") for t in config.TABLES]
                 )
                 got = {t: readers.normalize(rows) for t, rows in zip(config.TABLES, sets, strict=True)}
             out[name] = _cmp(got, exp)
+            if name == "duckdb":
+                out[name]["read_s"] = read_s
+                out[name]["host_gate"] = gate
         except Exception as exc:  # noqa: BLE001 - recorded as a finding
             out[name] = {"error": f"{type(exc).__name__}: {str(exc)[:500]}", "all_ok": False}
         log(f"  verify via {name}: {'ok' if out[name]['all_ok'] else 'MISMATCH/ERROR'}")

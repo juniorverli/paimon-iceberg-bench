@@ -121,7 +121,7 @@ Two settings changed during the work and both are recorded with the results they
 
 The laptop is shared with other work that this benchmark does not control. The harness:
 
-1. Waits before every timed run until the host has room for the task manager to grow to its configured size plus 1 GB, memory pressure (PSI "some", 60 s average) is below 5 % and at least 1 GB of swap is free. The state at start and how long it waited are stored with the run.
+1. Waits before every timed run until the host has room for the task manager to grow to its configured size plus 1 GB, memory pressure (PSI "some", 60 s average) is below 5 %, at least 1 GB of swap is free and at least 20 GB of disk is free. If swap is short and this project's idle Flink JVMs hold part of it, they are restarted first (the untimed initial load of every change-stream run warms them up again); a run that starts on paged-out JVMs would pay the swap-ins inside its measured window. The state at start, how long it waited and any restart are stored with the run.
 2. Measures CPU time of everything that is not this stack (cgroups) and pressure-stall time during the measured window. A run in which some task was stalled on memory for more than 5 % of the window, or other processes used more than 3 cores, is moved to `results/invalid/` with the reason, and repeated (up to 3 attempts).
 3. Records every foreign container and `free -h` at the start and end of each run.
 

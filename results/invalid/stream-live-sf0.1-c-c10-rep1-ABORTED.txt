@@ -1,0 +1,8 @@
+INVALID (aborted, no run JSON): stream-live-sf0.1-c-c10-rep1, attempt of 2026-12-12 12:50.
+The stream job finished at 12:56:34 (150000 events, 497 ev/s). During the DuckDB read-back that followed
+(11 min, 4.1 GB RSS in the harness process, DuckDB applying the equality deletes of about 30 checkpoints),
+host swap reached 0 while other sessions were linking Rust code. The host's earlyoom (--prefer java) sent
+SIGTERM to this project's task manager at 12:56:57 and to Kafka at 13:01:17 (journalctl earlyoom lines).
+The DuckDB check passed; the Flink read-back could not run. The run was stopped and is repeated.
+Changes made afterwards: the DuckDB read runs in a spawned child process (memory returns to the OS) with
+memory_limit 1500MB and 2 threads, behind a host-memory gate, and records its per-table read time.
