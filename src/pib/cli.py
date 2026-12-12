@@ -58,8 +58,10 @@ def invalidate(path, res: dict, attempt: int) -> None:
     import json
 
     reason = (
-        f"host disturbed during the measured window: foreign CPU {res['cpu']['foreign_cores']:.2f} cores, "
-        f"stall shares {res['cpu'].get('psi', {})}, foreign containers busy at start/end: "
+        f"disturbed during the measured window: foreign CPU {res['cpu']['foreign_cores']:.2f} cores, "
+        f"stack memory stall share (max over containers) {res['cpu'].get('stack_memory_some_max')}, "
+        f"stack paging {res['cpu'].get('stack_paging_per_s')} pages/s; host stall shares (context) "
+        f"{res['cpu'].get('psi', {})}, foreign containers busy at start/end: "
         f"{res['env']['start'].get('foreign_containers')} / {res['env']['end'].get('foreign_containers')}"
     )
     bad = config.RESULTS_DIR / "invalid"

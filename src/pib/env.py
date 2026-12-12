@@ -338,6 +338,25 @@ def _cgroup_cpu_usec(pid: int) -> float | None:
     return st.get("usage_usec") if st else None
 
 
+def _cgroup_pressure(pid: int) -> dict[str, float] | None:
+    """Cumulative pressure-stall time in seconds of the cgroup that holds `pid`: memory/io/cpu, some and full."""
+    try:
+        rel = next(
+            ln.split("::", 1)[1]
+            for ln in Path(f"/proc/{pid}/cgroup").read_text().splitlines()
+            if ln.startswith("0::")
+        )
+        out = {}
+        for res in ("memory", "io", "cpu"):
+            for ln in Path(f"/sys/fs/cgroup{rel}/{res}.pressure").read_text().splitlines():
+                kind, *fields = ln.split()
+                total = next(f for f in fields if f.startswith("total="))
+                out[f"{res}_{kind}"] = int(total.split("=")[1]) / 1e6
+        return out
+    except (OSError, StopIteration, ValueError):
+        return None
+
+
 def _cgroup_paging(pid: int) -> tuple[float, float] | None:
     """Pages swapped in and out so far by the cgroup that holds `pid` (memory.stat pswpin, pswpout)."""
     st = _cgroup_stat(pid, "memory.stat")
@@ -396,6 +415,7 @@ class CpuMeter:
         self.psi0 = psi_totals()
         self.swap0 = swap_pages()
         self.pg0 = [_cgroup_paging(p) for p in self.pids]
+        self.pr0 = [_cgroup_pressure(p) for p in self.pids]
         return self
 
     def stop(self, threshold_cores: float = 3.0) -> dict:
@@ -433,9 +453,20 @@ class CpuMeter:
             for n, a, b in zip(self.names, self.pg0, pg1, strict=True)
             if a is not None and b is not None
         }
+        # Stall shares of the stack's own containers (cgroup PSI). Host-wide PSI ("psi" above) is context: it also
+        # counts other processes stalling on their own swapped-out pages, which the stack (no swap) does not share.
+        pr1 = [_cgroup_pressure(p) for p in self.pids]
+        res["stack_psi"] = {
+            n: {k: round((b[k] - a.get(k, 0.0)) / wall, 4) for k in b}
+            for n, a, b in zip(self.names, self.pr0, pr1, strict=True)
+            if a is not None and b is not None
+        }
+        res["stack_memory_some_max"] = max(
+            (v.get("memory_some", 0.0) for v in res["stack_psi"].values()), default=0.0
+        )
         res["busy"] = (
             res["foreign_cores"] > threshold_cores
-            or res["psi"].get("memory_some", 0.0) > PSI_MEM_SOME_LIMIT
+            or res["stack_memory_some_max"] > PSI_MEM_SOME_LIMIT
             or res["stack_paging_per_s"] > PAGING_MAX_PER_S
         )
         return res
