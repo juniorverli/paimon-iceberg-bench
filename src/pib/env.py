@@ -159,6 +159,24 @@ def container_mem_mb(name: str) -> float | None:
     return None
 
 
+def container_swap_mb(name: str) -> float:
+    """Swap held by the processes of one container, in MB (VmSwap summed over its cgroup)."""
+    cid = _run(config.CONTAINER_CLI, "inspect", "--format", "{{.Id}}", name)
+    if not cid:
+        return 0.0
+    total_kb = 0
+    for proc in Path("/proc").glob("[0-9]*"):
+        try:
+            if cid not in (proc / "cgroup").read_text():
+                continue
+            for ln in (proc / "status").read_text().splitlines():
+                if ln.startswith("VmSwap:"):
+                    total_kb += int(ln.split()[1])
+        except (OSError, ValueError):
+            continue
+    return total_kb / 1024
+
+
 # Pre-run gate: a timed run starts only when the host is not paging.
 PSI_SOME_AVG60_MAX = 5.0  # percent, /proc/pressure/memory "some avg60"
 SWAP_FREE_MIN_MB = 1024
