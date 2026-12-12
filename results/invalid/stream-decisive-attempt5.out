@@ -1,0 +1,16 @@
+[13:49:17] == bulk A sf=0.01 rep=0
+[13:49:39]   insert wall 14.0s, job sum 6.2s, makespan 7.7s, 69 files / 3 MB, interference=False
+[13:49:40] == bulk B sf=0.01 rep=0
+[13:50:02]   insert wall 14.8s, job sum 6.0s, makespan 8.9s, 117 files / 3 MB, interference=True
+[13:50:04] == bulk C sf=0.01 rep=0
+[13:50:22]   insert wall 10.9s, job sum 3.7s, makespan 5.5s, 48 files / 3 MB, interference=True
+[13:50:23] == stream a-c10-fc0 sf=0.1 mode=live events=150000 rate=500.0
+[13:51:13]   initial load 14s
+[13:56:21]   replay done (150000 events, 151 markers)
+[13:56:24]   stream job {'job_duration_s': 301.829, 'events': 150000, 'events_per_s': 496.9701387209314, 'drain_after_replay_s': 3.022020101547241}
+[13:56:29] verify
+[13:56:45]   verify via flink-paimon: ok
+INVALID (repeating): stream-live-sf0.1-a-c10-fc0-rep1.json host disturbed during the measured window: foreign CPU 2.26 cores, stall shares {'memory_some': 0.0184, 'memory_full': 0.0179, 'io_some': 0.0237, 'io_full': 0.0197, 'cpu_some': 0.0554, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[13:56:51] == stream b-c10-fc1 sf=0.1 mode=live events=150000 rate=500.0
+[13:56:51] restarting Flink JVMs holding {'pib-flink-jobmanager-1': 307, 'pib-flink-taskmanager-1': 486} MB swap
+[13:58:23]   initial load 31s

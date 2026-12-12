@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run pytest -q
+
+  # End-to-end smoke test at a tiny scale: builds the Flink image, brings up RustFS, Polaris, Kafka and Flink, writes
+  # TPC-H SF 0.01 with variants A, B and C, replays a short change stream into each, and checks every table against
+  # the DuckDB oracle and across variants. Numbers from a CI runner are meaningless; this only proves the pipeline.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - run: echo "PIB_RESULTS_DIR=$RUNNER_TEMP/results" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pib up
+      - run: uv run pib bulk --sf 0.01 --reps 1 --no-retry
+      - run: uv run pib stream catchup --sf 0.01 --events 2000 --reps 1 --configs A:default@10 B:fc1@10 C@10
+      - run: uv run pib report
+      - name: every run verified
+        run: |
+          uv run python - <<'PY'
+          import json, os, pathlib
+          runs = sorted(pathlib.Path(os.environ["PIB_RESULTS_DIR"], "runs").glob("*.json"))
+          assert len(runs) == 6, runs
+          for p in runs:
+              assert json.loads(p.read_text())["verify"]["all_ok"], p
+          PY
+      - if: failure()
+        run: docker compose logs --tail 200 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-results
+          path: ${{ runner.temp }}/results

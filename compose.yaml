@@ -1,0 +1,168 @@
+# paimon-iceberg-bench: RustFS + Polaris (Iceberg REST) + Kafka + Flink.
+#
+# LOCAL USE ONLY. Every credential below is a throwaway default for a laptop stack whose
+# ports are bound to 127.0.0.1. Do not reuse them anywhere else.
+name: pib
+
+x-creds: &creds
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY:-pib-local-access}
+  S3_SECRET_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
+  POLARIS_CLIENT_ID: ${POLARIS_CLIENT_ID:-root}
+  POLARIS_CLIENT_SECRET: ${POLARIS_CLIENT_SECRET:-pib-local-polaris-secret}
+
+x-flink-env: &flink-env
+  <<: *creds
+  FLINK_PROPERTIES: |
+    jobmanager.rpc.address: flink-jobmanager
+    rest.address: flink-jobmanager
+    rest.bind-address: 0.0.0.0
+    jobmanager.memory.process.size: ${FLINK_JM_MEM:-896m}
+    taskmanager.memory.process.size: ${FLINK_TM_MEM:-2048m}
+    # Iceberg/Paimon writers need heap, not managed memory: shift it to the task heap
+    taskmanager.memory.managed.fraction: 0.05
+    taskmanager.memory.network.max: 128mb
+    taskmanager.numberOfTaskSlots: 4
+    parallelism.default: 2
+    state.backend.type: hashmap
+    execution.checkpointing.dir: file:///flink-state/checkpoints
+    restart-strategy.type: none
+    classloader.check-leaked-classloader: false
+    # the host is shared and can swap; do not declare a stalled task manager dead after 50 s
+    heartbeat.timeout: 600000
+    execution.checkpointing.tolerable-failed-checkpoints: 0
+    # keep every checkpoint of a run in the REST history (default 10), to pair commits with checkpoints
+    web.checkpoints.history: 1000
+
+# Hard memory limit per container (mem_limit). memswap_limit equal to mem_limit means no swap for that container:
+# the host is shared and evicts pages continuously, so the measured services are kept resident, as on a server
+# without swap. `pib up` writes the values to build/stack.env (and can allow swap with --stack-swap); the defaults
+# here are the phase 2 configuration (5 GiB in total, Spark excluded: it only runs for maintenance).
+services:
+  rustfs:
+    image: docker.io/rustfs/rustfs:1.0.7
+    mem_limit: ${PIB_RUSTFS_LIMIT:-256m}
+    memswap_limit: ${PIB_RUSTFS_MEMSWAP:-256m}
+    environment:
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-pib-local-access}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ENABLE: "false"
+    volumes: [rustfs-data:/data]
+    ports: ["127.0.0.1:${S3_PORT:-9000}:9000"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health/ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Creates the warehouse bucket with a SigV4-signed PUT (curl ships in the RustFS image).
+  rustfs-init:
+    image: docker.io/rustfs/rustfs:1.0.7
+    depends_on:
+      rustfs: {condition: service_healthy}
+    restart: "no"
+    environment: *creds
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        code=$$(curl -sS -o /dev/null -w '%{http_code}' -X PUT --aws-sigv4 "aws:amz:us-east-1:s3" \
+                --user "$$S3_ACCESS_KEY:$$S3_SECRET_KEY" http://rustfs:9000/warehouse)
+        echo "create bucket 'warehouse': HTTP $$code"
+        [ "$$code" = 200 ] || [ "$$code" = 409 ]
+
+  polaris:
+    image: docker.io/apache/polaris:1.9.1
+    mem_limit: ${PIB_POLARIS_LIMIT:-512m}
+    memswap_limit: ${PIB_POLARIS_MEMSWAP:-512m}
+    depends_on:
+      rustfs-init: {condition: service_completed_successfully}
+    environment:
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-pib-local-access}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-pib-local-secret-0001}
+      POLARIS_BOOTSTRAP_CREDENTIALS: POLARIS,${POLARIS_CLIENT_ID:-root},${POLARIS_CLIENT_SECRET:-pib-local-polaris-secret}
+      polaris.realm-context.realms: POLARIS
+      quarkus.otel.sdk.disabled: "true"
+      # %D appends the request time in ms, used to measure catalog commit latency
+      quarkus.http.record-request-start-time: "true"
+      quarkus.http.access-log.pattern: '%h %l %u [%t] "%r" %s %b %D'
+      JAVA_OPTS_APPEND: -Xmx256m
+    ports: ["127.0.0.1:${POLARIS_PORT:-8181}:8181"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8182/q/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  kafka:
+    image: docker.io/apache/kafka:4.2.2
+    mem_limit: ${PIB_KAFKA_LIMIT:-1024m}
+    memswap_limit: ${PIB_KAFKA_MEMSWAP:-1024m}
+    environment:
+      KAFKA_NODE_ID: "1"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:${KAFKA_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: "0"
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx320m
+    volumes: [kafka-data:/var/lib/kafka/data]
+    ports: ["127.0.0.1:${KAFKA_PORT:-9094}:9094"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      retries: 30
+
+  flink-jobmanager:
+    build: {context: docker/flink}
+    image: pib-flink:local
+    command: jobmanager
+    mem_limit: ${PIB_JM_LIMIT:-1152m}
+    memswap_limit: ${PIB_JM_MEMSWAP:-1152m}
+    environment: *flink-env
+    volumes:
+      - flink-state:/flink-state
+      - ./build/sql:/opt/pib/sql:ro
+      - ./data:/data:ro
+    ports: ["127.0.0.1:${FLINK_UI_PORT:-8081}:8081"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8081/overview >/dev/null"]
+      interval: 5s
+      retries: 30
+
+  flink-taskmanager:
+    image: pib-flink:local
+    command: taskmanager
+    mem_limit: ${PIB_TM_LIMIT:-2176m}
+    memswap_limit: ${PIB_TM_MEMSWAP:-2176m}
+    depends_on:
+      flink-jobmanager: {condition: service_healthy}
+    environment: *flink-env
+    volumes:
+      - flink-state:/flink-state
+      - ./data:/data:ro
+
+  # Maintenance only (profile "maintenance"): `compose run --rm spark spark-sql ...`, never up by default.
+  spark:
+    profiles: ["maintenance"]
+    build: {context: docker/spark}
+    image: pib-spark:local
+    mem_limit: ${PIB_SPARK_LIMIT:-1536m}
+    memswap_limit: ${PIB_SPARK_MEMSWAP:-1536m}
+    environment: *creds
+    volumes: [./build/sql:/opt/pib/sql:ro]
+    depends_on:
+      polaris: {condition: service_healthy}
+
+volumes:
+  rustfs-data:
+  kafka-data:
+  flink-state:

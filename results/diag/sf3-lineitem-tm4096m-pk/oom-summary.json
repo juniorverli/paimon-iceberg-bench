@@ -1,0 +1,16 @@
+{
+ "note": "C (Iceberg, primary key) lineitem SF3, TM 4096m (2.9 GB task heap), 128 MB row groups. Heap full, OutOfMemoryError in IcebergStreamWriter threads; job did not fail by itself and was cancelled by hand.",
+ "jobs": [
+  {
+   "name": "insert-into_tgt.r_c_c10_sf3_0.lineitem",
+   "state": "RUNNING",
+   "duration_ms": 600663
+  }
+ ],
+ "tm_heap_at_cancel": {
+  "used": 3117241096,
+  "committed": 3149922304,
+  "max": 3149922304
+ },
+ "cancelled_at": "2026-12-12T10:22:08"
+}

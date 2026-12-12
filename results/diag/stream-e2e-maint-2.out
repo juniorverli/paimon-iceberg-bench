@@ -1,0 +1,33 @@
+[12:09:56] == stream c-c10 sf=0.01 mode=catchup events=3000 rate=max
+[12:10:11]   initial load 10s
+[12:10:11]   kafka pre-filled (3000 events)
+[12:10:17]   stream job {'job_duration_s': 0.694, 'events': 3000, 'events_per_s': 4322.766570605188, 'drain_after_replay_s': None}
+[12:10:21] verify
+[12:10:22]   verify via duckdb: ok
+[12:10:31]   verify via flink-iceberg: ok
+[12:10:31] maintenance
+[12:10:42] verify (after maintenance)
+[12:10:43]   verify via duckdb: ok
+[12:10:51]   verify via flink-iceberg: ok
+[12:10:53] == stream c-c10 sf=0.01 mode=catchup events=3000 rate=max
+[12:11:08]   initial load 10s
+[12:11:08]   kafka pre-filled (3000 events)
+[12:11:14]   stream job {'job_duration_s': 0.66, 'events': 3000, 'events_per_s': 4545.454545454545, 'drain_after_replay_s': None}
+[12:11:18] verify
+[12:11:19]   verify via duckdb: ok
+[12:11:28]   verify via flink-iceberg: ok
+[12:11:28] maintenance
+[12:11:39] verify (after maintenance)
+[12:11:39]   verify via duckdb: ok
+[12:11:48]   verify via flink-iceberg: ok
+[12:11:49] == stream c-c10 sf=0.01 mode=catchup events=3000 rate=max
+[12:12:04]   initial load 10s
+[12:12:05]   kafka pre-filled (3000 events)
+[12:12:11]   stream job {'job_duration_s': 0.644, 'events': 3000, 'events_per_s': 4658.385093167702, 'drain_after_replay_s': None}
+[12:12:17] verify
+[12:12:19]   verify via duckdb: ok
+[12:12:27]   verify via flink-iceberg: ok
+[12:12:27] maintenance
+[12:12:39] verify (after maintenance)
+[12:12:40]   verify via duckdb: ok
+[12:12:48]   verify via flink-iceberg: ok

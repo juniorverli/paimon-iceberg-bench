@@ -1,0 +1,54 @@
+[12:23:00] == bulk A sf=0.01 rep=0
+[12:23:18]   insert wall 10.6s, job sum 2.8s, makespan 4.4s, 69 files / 3 MB, interference=False
+[12:23:20] == bulk B sf=0.01 rep=0
+[12:23:50]   insert wall 18.9s, job sum 8.1s, makespan 12.1s, 117 files / 3 MB, interference=True
+[12:23:53] == bulk C sf=0.01 rep=0
+[12:24:14]   insert wall 13.6s, job sum 4.9s, makespan 7.5s, 48 files / 3 MB, interference=True
+[12:24:15] == stream a-c10-fc0 sf=0.1 mode=live events=150000 rate=500.0
+[12:24:16] [host] waiting: {'available_mb': 4915, 'swap_free_mb': 692, 'psi_memory_some_avg60': 4.89, 'disk_free_gb': 66.9, 'need_mb': 2490}
+[12:24:46] [host] waiting: {'available_mb': 5011, 'swap_free_mb': 859, 'psi_memory_some_avg60': 3.2, 'disk_free_gb': 66.9, 'need_mb': 2490}
+[12:25:16] [host] waiting: {'available_mb': 5049, 'swap_free_mb': 890, 'psi_memory_some_avg60': 1.94, 'disk_free_gb': 66.9, 'need_mb': 2490}
+[12:25:46] [host] waiting: {'available_mb': 2979, 'swap_free_mb': 702, 'psi_memory_some_avg60': 1.29, 'disk_free_gb': 66.9, 'need_mb': 2490}
+[12:26:16] [host] waiting: {'available_mb': 5353, 'swap_free_mb': 544, 'psi_memory_some_avg60': 1.34, 'disk_free_gb': 66.7, 'need_mb': 2490}
+[12:26:46] [host] waiting: {'available_mb': 5279, 'swap_free_mb': 558, 'psi_memory_some_avg60': 0.95, 'disk_free_gb': 66.7, 'need_mb': 2490}
+[12:27:16] [host] waiting: {'available_mb': 5681, 'swap_free_mb': 588, 'psi_memory_some_avg60': 0.72, 'disk_free_gb': 66.7, 'need_mb': 2490}
+[12:27:46] [host] waiting: {'available_mb': 5751, 'swap_free_mb': 614, 'psi_memory_some_avg60': 0.46, 'disk_free_gb': 66.7, 'need_mb': 2490}
+[12:28:16] [host] waiting: {'available_mb': 5604, 'swap_free_mb': 629, 'psi_memory_some_avg60': 0.3, 'disk_free_gb': 66.7, 'need_mb': 2490}
+[12:28:46] [host] waiting: {'available_mb': 5669, 'swap_free_mb': 661, 'psi_memory_some_avg60': 0.21, 'disk_free_gb': 66.7, 'need_mb': 2490}
+[12:29:16] [host] waiting: {'available_mb': 5720, 'swap_free_mb': 752, 'psi_memory_some_avg60': 0.15, 'disk_free_gb': 69.3, 'need_mb': 2490}
+[12:29:46] [host] waiting: {'available_mb': 5037, 'swap_free_mb': 802, 'psi_memory_some_avg60': 0.12, 'disk_free_gb': 69.3, 'need_mb': 2490}
+[12:30:16] [host] waiting: {'available_mb': 4905, 'swap_free_mb': 831, 'psi_memory_some_avg60': 0.14, 'disk_free_gb': 69.3, 'need_mb': 2490}
+[12:30:46] [host] waiting: {'available_mb': 5514, 'swap_free_mb': 900, 'psi_memory_some_avg60': 0.14, 'disk_free_gb': 69.3, 'need_mb': 2490}
+[12:31:16] [host] waiting: {'available_mb': 5106, 'swap_free_mb': 1095, 'psi_memory_some_avg60': 0.13, 'disk_free_gb': 69.3, 'need_mb': 2490}
+[12:32:11]   initial load 20s
+[12:37:19]   replay done (150000 events, 151 markers)
+[12:37:23]   stream job {'job_duration_s': 304.998, 'events': 150000, 'events_per_s': 491.8065036492043, 'drain_after_replay_s': 3.748178720474243}
+[12:37:30] verify
+[12:38:10]   verify via flink-paimon: ok
+INVALID (repeating): stream-live-sf0.1-a-c10-fc0-rep1.json host disturbed during the measured window: foreign CPU 2.19 cores, stall shares {'memory_some': 0.0732, 'memory_full': 0.0664, 'io_some': 0.2215, 'io_full': 0.181, 'cpu_some': 0.1297, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[12:38:20] == stream b-c10-fc1 sf=0.1 mode=live events=150000 rate=500.0
+[12:38:20] [host] waiting: {'available_mb': 5252, 'swap_free_mb': 376, 'psi_memory_some_avg60': 14.45, 'disk_free_gb': 47.8, 'need_mb': 2536}
+[12:38:50] [host] waiting: {'available_mb': 5226, 'swap_free_mb': 366, 'psi_memory_some_avg60': 9.18, 'disk_free_gb': 45.5, 'need_mb': 2536}
+[12:39:20] [host] waiting: {'available_mb': 5196, 'swap_free_mb': 272, 'psi_memory_some_avg60': 6.55, 'disk_free_gb': 43.2, 'need_mb': 2536}
+[12:39:50] [host] waiting: {'available_mb': 5552, 'swap_free_mb': 321, 'psi_memory_some_avg60': 5.08, 'disk_free_gb': 40.2, 'need_mb': 2536}
+[12:40:20] [host] waiting: {'available_mb': 4374, 'swap_free_mb': 326, 'psi_memory_some_avg60': 9.96, 'disk_free_gb': 37.4, 'need_mb': 2536}
+[12:40:50] [host] waiting: {'available_mb': 4369, 'swap_free_mb': 345, 'psi_memory_some_avg60': 9.16, 'disk_free_gb': 35.3, 'need_mb': 2536}
+[12:41:20] [host] waiting: {'available_mb': 2253, 'swap_free_mb': 517, 'psi_memory_some_avg60': 5.98, 'disk_free_gb': 35.1, 'need_mb': 2536}
+[12:41:50] [host] waiting: {'available_mb': 5439, 'swap_free_mb': 465, 'psi_memory_some_avg60': 4.0, 'disk_free_gb': 35.0, 'need_mb': 2536}
+[12:42:20] [host] waiting: {'available_mb': 5446, 'swap_free_mb': 569, 'psi_memory_some_avg60': 2.65, 'disk_free_gb': 35.0, 'need_mb': 2536}
+[12:42:50] [host] waiting: {'available_mb': 5308, 'swap_free_mb': 590, 'psi_memory_some_avg60': 1.63, 'disk_free_gb': 35.0, 'need_mb': 2536}
+[12:43:20] [host] waiting: {'available_mb': 5349, 'swap_free_mb': 614, 'psi_memory_some_avg60': 0.98, 'disk_free_gb': 35.0, 'need_mb': 2536}
+[12:43:50] [host] waiting: {'available_mb': 6245, 'swap_free_mb': 1703, 'psi_memory_some_avg60': 0.67, 'disk_free_gb': 35.1, 'need_mb': 2536}
+[12:44:53]   initial load 27s
+[12:50:00]   replay done (150000 events, 151 markers)
+[12:50:08]   stream job {'job_duration_s': 303.317, 'events': 150000, 'events_per_s': 494.53212315827994, 'drain_after_replay_s': 3.0231494903564453}
+[12:50:13] verify
+[12:50:27]   verify via flink-paimon: ok
+[12:50:27]   verify via duckdb: ok
+[12:50:30] == stream c-c10 sf=0.1 mode=live events=150000 rate=500.0
+[12:50:30] [host] waiting: {'available_mb': 3851, 'swap_free_mb': 1299, 'psi_memory_some_avg60': 1.0, 'disk_free_gb': 34.9, 'need_mb': 1648}
+[12:51:20]   initial load 14s
+[12:56:26]   replay done (150000 events, 151 markers)
+[12:56:34]   stream job {'job_duration_s': 301.746, 'events': 150000, 'events_per_s': 497.10683820166633, 'drain_after_replay_s': 3.1412413120269775}
+[12:56:39] verify
+[13:07:38]   verify via duckdb: ok

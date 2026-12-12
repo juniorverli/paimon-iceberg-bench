@@ -1,0 +1,77 @@
+[11:42:07] == stream a-c10-fc0 sf=0.01 mode=catchup events=3000 rate=max
+[11:42:22]   initial load 10s
+[11:42:22]   kafka pre-filled (3000 events)
+[11:42:29]   stream job {'job_duration_s': 0.834, 'events': 3000, 'events_per_s': 3597.1223021582737, 'drain_after_replay_s': None}
+[11:42:31] verify
+[11:42:40]   verify via flink-paimon: ok
+[11:42:40] maintenance
+[11:43:11] verify (after maintenance)
+[11:43:20]   verify via flink-paimon: ok
+[11:43:22] == stream b-c10-fc1 sf=0.01 mode=catchup events=3000 rate=max
+[11:43:41]   initial load 13s
+[11:43:41]   kafka pre-filled (3000 events)
+[11:43:48]   stream job {'job_duration_s': 1.035, 'events': 3000, 'events_per_s': 2898.5507246376815, 'drain_after_replay_s': None}
+[11:43:50] verify
+[11:43:59]   verify via flink-paimon: ok
+[11:44:00]   verify via duckdb: ok
+[11:44:00] maintenance
+[11:44:31] verify (after maintenance)
+[11:44:31]   verify via duckdb: ok
+[11:44:42]   verify via flink-paimon: ok
+[11:44:46] == stream c-c10 sf=0.01 mode=catchup events=3000 rate=max
+[11:44:46] [host] waiting: {'available_mb': 3923, 'swap_free_mb': 1650, 'psi_memory_some_avg60': 1.59, 'disk_free_gb': 40.6, 'need_mb': 2572}
+[11:45:33]   initial load 12s
+[11:45:33]   kafka pre-filled (3000 events)
+[11:45:39]   stream job {'job_duration_s': 0.668, 'events': 3000, 'events_per_s': 4491.017964071856, 'drain_after_replay_s': None}
+[11:45:41] verify
+[11:45:42]   verify via duckdb: ok
+[11:45:52]   verify via flink-iceberg: ok
+[11:45:52] maintenance
+FAILED stream-catchup-sf0.01-c-c10-rep1 spark-sql failed: ryExecution.scala:277)
+		at org.apache.spark.sql.execution.QueryExecution.$anonfun$lazyAnalyzed$1(QueryExecution.scala:110)
+		at scala.util.Try$.apply(Try.scala:217)
+		at org.apache.spark.util.Utils$.doTryWithCallerStacktrace(Utils.scala:1378)
+		at org.apache.spark.util.LazyTry.tryT$lzycompute(LazyTry.scala:46)
+		at org.apache.spark.util.LazyTry.tryT(LazyTry.scala:46)
+		... 37 more
+
+	at org.apache.spark.sql.hive.thriftserver.SparkSQLDriver.run(SparkSQLDriver.scala:92)
+	at org.apache.spark.sql.hive.thriftserver.SparkSQLCLIDriver.processCmd(SparkSQLCLIDriver.scala:462)
+	at org.apache.spark.sql.hive.thriftserver.SparkSQLCLIDriver.$anonfun$processLine$1(SparkSQLCLIDriver.scala:580)
+	at org.apache.spark.sql.hive.thriftserver.SparkSQLCLIDriver.$anonfun$processLine$1$adapted(SparkSQLCLIDriver.scala:574)
+	at scala.collection.IterableOnceOps.foreach(IterableOnce.scala:619)
+	at scala.collection.IterableOnceOps.foreach$(IterableOnce.scala:617)
+	at scala.collection.AbstractIterab
+[11:47:54] == stream c-c10 sf=0.01 mode=catchup events=3000 rate=max
+[11:47:55] [host] waiting: {'available_mb': 6098, 'swap_free_mb': 107, 'psi_memory_some_avg60': 3.35, 'disk_free_gb': 45.8, 'need_mb': 3193}
+[11:48:25] [host] waiting: {'available_mb': 3982, 'swap_free_mb': 163, 'psi_memory_some_avg60': 2.3, 'disk_free_gb': 45.8, 'need_mb': 3193}
+[11:48:55] [host] waiting: {'available_mb': 5583, 'swap_free_mb': 27, 'psi_memory_some_avg60': 2.29, 'disk_free_gb': 45.1, 'need_mb': 3193}
+[11:49:25] [host] waiting: {'available_mb': 4590, 'swap_free_mb': 41, 'psi_memory_some_avg60': 1.44, 'disk_free_gb': 45.1, 'need_mb': 3193}
+[11:49:55] [host] waiting: {'available_mb': 5089, 'swap_free_mb': 186, 'psi_memory_some_avg60': 1.12, 'disk_free_gb': 45.1, 'need_mb': 3193}
+[11:50:25] [host] waiting: {'available_mb': 4229, 'swap_free_mb': 159, 'psi_memory_some_avg60': 0.83, 'disk_free_gb': 45.1, 'need_mb': 3193}
+[11:50:55] [host] waiting: {'available_mb': 5403, 'swap_free_mb': 60, 'psi_memory_some_avg60': 2.05, 'disk_free_gb': 43.5, 'need_mb': 3193}
+[11:51:25] [host] waiting: {'available_mb': 5822, 'swap_free_mb': 106, 'psi_memory_some_avg60': 1.94, 'disk_free_gb': 41.0, 'need_mb': 3193}
+[11:51:55] [host] waiting: {'available_mb': 6420, 'swap_free_mb': 121, 'psi_memory_some_avg60': 1.52, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:52:25] [host] waiting: {'available_mb': 5245, 'swap_free_mb': 150, 'psi_memory_some_avg60': 1.27, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:52:55] [host] waiting: {'available_mb': 6264, 'swap_free_mb': 184, 'psi_memory_some_avg60': 1.42, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:53:25] [host] waiting: {'available_mb': 6343, 'swap_free_mb': 301, 'psi_memory_some_avg60': 1.17, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:53:55] [host] waiting: {'available_mb': 6338, 'swap_free_mb': 321, 'psi_memory_some_avg60': 0.83, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:54:25] [host] waiting: {'available_mb': 6346, 'swap_free_mb': 369, 'psi_memory_some_avg60': 0.56, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:54:55] [host] waiting: {'available_mb': 5674, 'swap_free_mb': 402, 'psi_memory_some_avg60': 0.59, 'disk_free_gb': 39.6, 'need_mb': 3193}
+[11:55:25] [host] waiting: {'available_mb': 4749, 'swap_free_mb': 328, 'psi_memory_some_avg60': 0.51, 'disk_free_gb': 74.0, 'need_mb': 3193}
+[11:55:55] [host] waiting: {'available_mb': 5338, 'swap_free_mb': 474, 'psi_memory_some_avg60': 0.33, 'disk_free_gb': 74.0, 'need_mb': 3193}
+[11:56:25] [host] waiting: {'available_mb': 5037, 'swap_free_mb': 466, 'psi_memory_some_avg60': 0.81, 'disk_free_gb': 73.6, 'need_mb': 3193}
+[11:56:55] [host] waiting: {'available_mb': 5294, 'swap_free_mb': 440, 'psi_memory_some_avg60': 2.71, 'disk_free_gb': 71.2, 'need_mb': 3193}
+[11:57:25] [host] waiting: {'available_mb': 5393, 'swap_free_mb': 469, 'psi_memory_some_avg60': 1.89, 'disk_free_gb': 71.2, 'need_mb': 3193}
+[11:57:55] [host] waiting: {'available_mb': 4872, 'swap_free_mb': 561, 'psi_memory_some_avg60': 1.2, 'disk_free_gb': 71.2, 'need_mb': 3193}
+[11:58:25] [host] waiting: {'available_mb': 6065, 'swap_free_mb': 3068, 'psi_memory_some_avg60': 0.75, 'disk_free_gb': 71.2, 'need_mb': 3193}
+[11:59:13]   initial load 13s
+[11:59:14]   kafka pre-filled (3000 events)
+[11:59:20]   stream job {'job_duration_s': 1.22, 'events': 3000, 'events_per_s': 2459.016393442623, 'drain_after_replay_s': None}
+[11:59:21] verify
+[11:59:23]   verify via duckdb: MISMATCH/ERROR
+[11:59:32]   verify via flink-iceberg: MISMATCH/ERROR
+[11:59:32] maintenance
+[11:59:44] verify (after maintenance)
+[11:59:44]   verify via duckdb: MISMATCH/ERROR
+[11:59:53]   verify via flink-iceberg: MISMATCH/ERROR
