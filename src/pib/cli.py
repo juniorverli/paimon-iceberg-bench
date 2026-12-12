@@ -89,6 +89,7 @@ def cmd_bulk(a) -> None:
     variants = [v for v in VARIANTS if v in a.variants]
     if a.warmup:
         warmup(variants)
+    used: dict[tuple[str, float], int] = {}  # attempts per variant and scale, across repetitions
     for sf in a.sf:
         datagen.generate_tpch(sf)
         for rep in range(1, a.reps + 1):
@@ -100,6 +101,10 @@ def cmd_bulk(a) -> None:
                     print("skip (done):", out.name)
                     continue
                 for _attempt in (1, 2, 3):
+                    if used.get((v, sf), 0) >= a.max_attempts:
+                        print(f"attempt cap reached for {v} sf={sf} ({a.max_attempts}); rep {rep} not run")
+                        break
+                    used[(v, sf)] = used.get((v, sf), 0) + 1
                     try:
                         res = scenarios.bulk_run(
                             _spec(v, sf, pk=a.pk), rep, runs, verify_result=not a.no_verify, tables=a.tables
@@ -233,6 +238,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", help="directory for the run JSON files (default: results/runs)")
     p.add_argument("--no-pk", dest="pk", action="store_false", help="diagnostic: tables without primary key")
     p.add_argument("--no-verify", action="store_true", help="diagnostic: skip the read-back check")
+    p.add_argument(
+        "--max-attempts", type=int, default=6, help="attempts per variant and scale over all repetitions"
+    )
     p.add_argument("--no-retry", action="store_true", help="do not retry a failed run")
     p.add_argument("--no-warmup", dest="warmup", action="store_false", help="skip the untimed warm-up")
     p.add_argument("--force", action="store_true")
