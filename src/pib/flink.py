@@ -144,8 +144,16 @@ def ensure_cluster(timeout: float = 120) -> None:
         [config.CONTAINER_CLI, "start", f"{config.COMPOSE_PROJECT}-flink-taskmanager-1"], capture_output=True
     )
     deadline = time.time() + timeout
+    restarted = False
     while time.time() < deadline:
         if slots() >= 2:
             return
+        if not restarted and time.time() > deadline - timeout + 45:
+            # a running task manager does not always find a job manager that was recreated (new address)
+            subprocess.run(
+                [config.CONTAINER_CLI, "restart", f"{config.COMPOSE_PROJECT}-flink-taskmanager-1"],
+                capture_output=True,
+            )
+            restarted = True
         time.sleep(2)
     raise RuntimeError("no Flink task manager with free slots")
