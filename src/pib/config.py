@@ -171,11 +171,13 @@ class RunSpec:
     fc_delta_commits: int | None = None
     sf: float = 0.1
     paimon_buckets: int = 2
+    # False: tables without a primary key (diagnostic runs only; every measured run uses primary keys)
+    pk: bool = True
 
     @property
     def run_id(self) -> str:
         fc = "" if self.variant == "C" else f"-fc{self.fc_delta_commits or 0}"
-        return f"{self.variant.lower()}-c{self.checkpoint_s}{fc}"
+        return f"{self.variant.lower()}-c{self.checkpoint_s}{fc}{'' if self.pk else '-nopk'}"
 
     @property
     def namespace(self) -> str:

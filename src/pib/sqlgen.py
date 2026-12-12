@@ -7,12 +7,15 @@ C  native Iceberg           Flink Iceberg sink -> Polaris, v2 upsert (equality d
 
 from __future__ import annotations
 
+import os
+
 from . import config
 from .config import RunSpec
 
-# Parquet row group size, identical for Paimon and Iceberg. The 128 MB default made the Iceberg writer run
-# out of heap on lineitem at SF 3 with a 3 GB task heap, so both use 32 MB.
-ROW_GROUP_BYTES = 32 * 1024 * 1024
+# Parquet row group size, set explicitly and identically for Paimon and Iceberg. 128 MB is the default of both.
+# (An earlier attempt to cure Iceberg's out-of-memory failure with 32 MB row groups was based on a wrong
+# diagnosis; see README, "The SF3 Iceberg out-of-memory failure".) PIB_ROW_GROUP_MB overrides it for trials.
+ROW_GROUP_BYTES = int(os.environ.get("PIB_ROW_GROUP_MB", "128")) * 1024 * 1024
 
 PREAMBLE = [
     "SET 'sql-client.execution.result-mode' = 'tableau';",
@@ -94,9 +97,10 @@ def create_tables(spec: RunSpec) -> list[str]:
             else "'format-version'='2','write.format.default'='parquet','write.parquet.compression-codec'='zstd','write.parquet.compression-level'='1',"
             f"'write.parquet.row-group-size-bytes'='{ROW_GROUP_BYTES}'"
         )
-        out.append(
-            f"CREATE TABLE {name}.`{ns}`.`{t}` (\n  {cols_ddl(t)},\n  PRIMARY KEY ({pk(t)}) NOT ENFORCED\n) WITH ({opts});"
-        )
+        key = f",\n  PRIMARY KEY ({pk(t)}) NOT ENFORCED" if spec.pk else ""
+        if not spec.pk and spec.is_paimon:
+            opts = ",".join(o for o in opts.split(",") if not o.startswith("'bucket'=")) + ",'bucket'='-1'"
+        out.append(f"CREATE TABLE {name}.`{ns}`.`{t}` (\n  {cols_ddl(t)}{key}\n) WITH ({opts});")
     return out
 
 

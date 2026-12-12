@@ -124,3 +124,12 @@ def paimon_snapshots_since(table_prefix: str, after_id: int) -> list[dict]:
             body = json.loads(s3.get_object(Bucket=config.BUCKET, Key=key)["Body"].read())
             out.append({k: body.get(k) for k in ("id", "commitKind", "timeMillis", "watermark")})
     return sorted(out, key=lambda s: s["id"])
+
+
+SMALL_FILE_BYTES = 1 << 20
+
+
+def small_data_files(prefix: str, limit: int = SMALL_FILE_BYTES) -> dict[str, int]:
+    """Data files (Parquet, including Iceberg delete files) under prefix: total and how many are below `limit`."""
+    sizes = [size for key, size in list_objects(prefix) if classify(key) == "data"]
+    return {"data_files": len(sizes), "small": sum(s < limit for s in sizes), "limit_bytes": limit}

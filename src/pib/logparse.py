@@ -63,14 +63,17 @@ def flink_commit_events(since_epoch: float, containers: tuple[str, ...] | None =
         if m := PAIMON_READY.search(ln):
             pending[m["table"]] = epoch(m["ts"])
         elif m := PAIMON_OK.search(ln):
+            # One commit can write two snapshots (APPEND, then COMPACT); both are timed from the same
+            # 'Ready to commit', so the commit's duration is the larger of the two.
             t_end = epoch(m["ts"])
-            t_start = pending.pop(m["table"], t_end)
+            t_start = pending.get(m["table"], t_end)
             events.append(
                 {
                     "type": "paimon_commit",
                     "t": t_end,
                     "table": m["table"],
                     "snapshot": int(m["id"]),
+                    "identifier": int(m["ident"]),
                     "kind": m["kind"],
                     "duration_ms": (t_end - t_start) * 1000.0,
                 }

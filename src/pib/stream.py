@@ -1,8 +1,21 @@
 """Phase 2: write a seeded change stream (updates, inserts, deletes) with Flink and measure the write path.
 
-The stream file is generated once (datagen.generate_stream) and replayed into Kafka for every variant. Flink
-reads Kafka and writes to Paimon (A, B) or Iceberg (C). Everything reported comes from Flink's REST API and
-logs, Polaris' access log and the object store; nothing is read back except for the correctness check.
+The stream file is generated once (datagen.generate_stream) and replayed into Kafka for every variant, so all
+variants get byte-identical input. Flink reads Kafka and writes to Paimon (A, B) or Iceberg (C). What is
+reported comes from Flink's REST API and logs, Polaris' access log, table metadata and the object store.
+
+Two modes:
+  catchup  Kafka is filled first, then the job drains it as fast as it can: sustained write throughput.
+  live     events are replayed at a fixed rate for a fixed time while the job runs with a given checkpoint
+           interval: commit cost, checkpoint duration, files and snapshots, and visibility (below).
+
+Visibility (live mode). A marker row (orders, key MARKER_BASE, o_custkey = sequence number) is upserted every
+`marker_every_s` seconds, in the same Kafka topic as the orders changes and for every variant. For B and C a
+probe asks Polaris for the table's current metadata and reads the marker with DuckDB every `probe_every_s`
+seconds: the time from a marker's Kafka timestamp to the first probe that sees it is how long a change takes to
+become visible to an Iceberg reader. For A (and as a cross-check for all) the commit lag is taken from the
+table metadata: snapshot commit time minus the trigger time of the checkpoint it commits.
+Marker rows are excluded from the correctness check.
 """
 
 from __future__ import annotations
@@ -10,6 +23,8 @@ from __future__ import annotations
 import json
 import time
 from pathlib import Path
+
+import duckdb
 
 from . import (
     catalog,
@@ -30,34 +45,108 @@ from .config import RunSpec
 from .scenarios import log
 
 
-def _iceberg_view_probe(spec: RunSpec):
-    """(iceberg current snapshot id, total-records in its summary) of orders, via Polaris; None if no table yet."""
+class MarkerProbe:
+    """Reads the newest marker sequence number visible to an Iceberg reader (DuckDB through Polaris)."""
 
-    def probe():
-        meta = catalog.load_table(spec.namespace, "orders")
+    def __init__(self, spec: RunSpec):
+        self.spec = spec
+        self.con = duckdb.connect()
+        self.con.execute("SET memory_limit='512MB'; SET threads=1;")
+        self.con.execute("INSTALL iceberg; LOAD iceberg; INSTALL httpfs; LOAD httpfs;")
+        self.con.execute(
+            f"CREATE SECRET pib_s3 (TYPE S3, KEY_ID '{config.S3_ACCESS_KEY}', SECRET '{config.S3_SECRET_KEY}', "
+            f"ENDPOINT '{config.S3_ENDPOINT.removeprefix('http://')}', URL_STYLE 'path', USE_SSL false, "
+            "REGION 'us-east-1')"
+        )
+        self.last_location = None
+        self.last_seq = 0
+
+    def __call__(self) -> dict | None:
+        meta = catalog.load_table(self.spec.namespace, "orders")
         if meta is None:
             return None
-        md = meta["metadata"]
-        cur = md.get("current-snapshot-id")
-        snap = next((s for s in md.get("snapshots", []) if s["snapshot-id"] == cur), None)
-        total = int(snap["summary"].get("total-records", 0)) if snap else None
-        return {"snapshot": cur, "snapshots": len(md.get("snapshots", [])), "total_records": total}
+        loc = meta["metadata-location"]
+        if loc != self.last_location:  # the visible state can only change with a new metadata file
+            row = self.con.execute(
+                f"SELECT max(o_custkey) FROM iceberg_scan('{loc}') WHERE o_orderkey = {config.MARKER_BASE}"
+            ).fetchone()
+            self.last_seq = int(row[0]) if row and row[0] is not None else 0
+            self.last_location = loc
+        return {"seq": self.last_seq, "snapshot": meta["metadata"].get("current-snapshot-id")}
 
-    return probe
+
+def marker_lags(markers: list[tuple[int, int]], samples: list[tuple[int, dict]]) -> dict:
+    """Per marker: ms from its Kafka timestamp to the first probe sample that shows it (or a newer one)."""
+    seen = [(t, v["seq"]) for t, v in samples if v]
+    lags, missing = [], 0
+    for seq, ts in markers:
+        t = next((t for t, s in seen if s >= seq and t >= ts), None)
+        if t is None:
+            missing += 1
+        else:
+            lags.append(t - ts)
+    final = None
+    if markers:
+        seq, ts = markers[-1]
+        t = next((t for t, s in seen if s >= seq and t >= ts), None)
+        final = (t - ts) if t is not None else None
+    return {
+        "lags_ms": lags,
+        "not_visible": missing,
+        "markers": len(markers),
+        "summary": measure.summarize(lags),
+        # the last marker follows the last event: its lag is the time until the reader sees the final state
+        "final_marker_lag_ms": final,
+    }
 
 
-def _paimon_probe(spec: RunSpec):
-    prefix = f"{config.LAKE_PREFIX}/{spec.namespace}.db/orders/"
-    seen = {"id": 0, "total": None, "n": 0}
+def checkpoint_triggers(history: list[dict]) -> dict[int, int]:
+    return {h["id"]: h["trigger_ms"] for h in history}
 
-    def probe():
-        for s in s3util.paimon_snapshots_since(prefix, seen["id"]):
-            seen["id"] = max(seen["id"], s["id"])
-            seen["n"] += 1
-            seen["total"] = s.get("totalRecordCount", seen["total"])
-        return {"snapshot": seen["id"], "total_records": seen["total"]}
 
-    return probe
+def paimon_commit_lags(snapshots: list[dict], triggers: dict[int, int]) -> list[dict]:
+    """Paimon snapshots with their lag behind the checkpoint they commit (commitIdentifier = checkpoint id)."""
+    out = []
+    for s in snapshots:
+        trig = triggers.get(s.get("commitIdentifier"))
+        out.append({**s, "lag_ms": (s["timeMillis"] - trig) if trig else None})
+    return out
+
+
+def iceberg_snapshot_rows(meta: dict | None, triggers: dict[int, int]) -> list[dict]:
+    """Iceberg snapshots with their summary and, for Flink commits, the lag behind their checkpoint."""
+    if not meta:
+        return []
+    out = []
+    for s in meta["metadata"].get("snapshots", []):
+        summ = s.get("summary", {})
+        cp = summ.get("flink.max-committed-checkpoint-id")
+        trig = triggers.get(int(cp)) if cp and cp.lstrip("-").isdigit() else None
+        out.append(
+            {
+                "id": s["snapshot-id"],
+                "t_ms": s["timestamp-ms"],
+                "operation": summ.get("operation"),
+                "checkpoint": int(cp) if cp and cp.lstrip("-").isdigit() else None,
+                "lag_ms": (s["timestamp-ms"] - trig) if trig else None,
+                **{
+                    k: int(summ[k])
+                    for k in (
+                        "added-data-files",
+                        "added-delete-files",
+                        "added-records",
+                        "total-data-files",
+                        "total-delete-files",
+                        "total-equality-deletes",
+                        "total-position-deletes",
+                        "total-records",
+                        "total-files-size",
+                    )
+                    if k in summ and str(summ[k]).isdigit()
+                },
+            }
+        )
+    return out
 
 
 def stream_run(
@@ -68,7 +157,9 @@ def stream_run(
     n_events: int = 60_000,
     rep: int = 1,
     out_dir: Path | None = None,
-    do_maintenance: bool = True,
+    do_maintenance: bool = False,
+    marker_every_s: float = 2.0,
+    probe_every_s: float = 2.0,
 ) -> dict:
     """One run. mode 'live': replay at `rate` events/s. mode 'catchup': pre-fill Kafka, then time the drain."""
     run_tag = f"{spec.run_id}-{int(time.time())}"
@@ -76,17 +167,22 @@ def stream_run(
     sf_dir = datagen.generate_tpch(spec.sf)
     res: dict = {
         "phase": "stream", "spec": spec.__dict__, "run_id": spec.run_id, "mode": mode, "rep": rep,
-        "stream": sp.__dict__, "rate": rate if mode == "live" else None, "n_events": n_events,
-        "env": env.full(), "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "stream": sp.__dict__, "stream_id": sp.stream_id, "rate": rate if mode == "live" else None,
+        "n_events": n_events, "env": env.full(), "started": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }  # fmt: skip
     log(
         f"== stream {spec.run_id} sf={spec.sf} mode={mode} events={n_events} rate={rate if mode == 'live' else 'max'}"
     )
     flink.ensure_cluster()
+    res["memory_gate"] = scenarios.memory_gate()
+    res["flink_tm"] = flinkmetrics.tm_memory_config()
+    res["env"]["start"] = env.snapshot()
+    res["input"] = scenarios.input_record(spec.sf, stream_dir)
+    res["catalog_start"] = scenarios.catalog_start(spec)
     scenarios.clean_run(spec)
     flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
     t0 = time.time()
-    _, jobs = flink.run_sql(f"bulk_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}"))
+    _, jobs = flink.run_sql(f"load_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}"))
     res["initial_load"] = {
         "wall_s": time.time() - t0,
         "job_seconds_sum": sum(j["duration"] for j in jobs) / 1000.0,
@@ -95,45 +191,45 @@ def stream_run(
     log(f"  initial load {res['initial_load']['wall_s']:.0f}s")
 
     kafkaio.create_topics(run_tag)
-    rp = kafkaio.Replayer(stream_dir, run_tag, rate if mode == "live" else None, n_events)
+    live = mode == "live"
+    rp = kafkaio.Replayer(
+        stream_dir, run_tag, rate if live else None, n_events, marker_every_s=marker_every_s if live else None
+    )
     plan = rp.plan()
     res["kafka_records"] = plan
-    meter = env.CpuMeter().start()
-    t_stream = time.time()
-    if mode == "catchup":
+    if not live:
         rp.start()
         rp.join()
+        log(f"  kafka pre-filled ({rp.sent} events)")
+    meter = env.CpuMeter().start()
+    swap0 = env.swap_pages()
+    t_stream = time.time()
     _, sjobs = flink.run_sql(f"stream_{spec.run_id}", sqlgen.stream_sql(spec, run_tag, plan))
     jid = next(j["jid"] for j in sjobs if j["name"].startswith("pib-stream"))
-    pollers: dict[str, measure.Poller] = {}
-    sampler = None
-    if mode == "live":
-        sampler = measure.LayoutSampler(config.table_prefixes(spec), 10.0).start()
-        pollers["paimon"] = (
-            measure.Poller(_paimon_probe(spec), 2.0, "paimon").start() if spec.is_paimon else None
-        )
-        pollers["iceberg_view"] = (
-            measure.Poller(_iceberg_view_probe(spec), 2.0, "iceberg").start() if spec.variant != "A" else None
-        )
+    probe = None
+    if live:
+        flink.wait_job(jid, ("RUNNING",), timeout=120)
+        if spec.variant != "A":
+            probe = measure.Poller(MarkerProbe(spec), probe_every_s, "marker").start()
         rp.start()
         rp.join()
-        log(f"replay done ({rp.sent} events)")
+        log(f"  replay done ({rp.sent} events, {len(rp.markers)} markers)")
     t_replay_end = time.time()
     final = flink.wait_job(jid, ("FINISHED",), timeout=7200)
     t_done = time.time()
+    if probe:
+        time.sleep(probe_every_s * 2)  # catch the final commit
+        probe.stop()
     res["cpu"] = meter.stop()
-    for p in pollers.values():
-        if p:
-            p.stop()
-    res["layout_series"] = sampler.stop() if sampler else []
-    summ = flinkmetrics.job_summary(jid)
-    res["job"] = summ
+    res["swap_during_stream"] = scenarios.swap_delta(swap0, env.swap_pages())
+    res["job"] = flinkmetrics.job_summary(jid)
     res["checkpoints"] = flinkmetrics.checkpoint_history(jid)
+    res["replay_end_ms"] = int(t_replay_end * 1000)
     res["throughput"] = {
         "job_duration_s": final["duration"] / 1000.0,
         "events": n_events,
         "events_per_s": n_events / (final["duration"] / 1000.0),
-        "drain_after_replay_s": (t_done - t_replay_end) if mode == "live" else None,
+        "drain_after_replay_s": (t_done - t_replay_end) if live else None,
     }
     log(f"  stream job {res['throughput']}")
     time.sleep(1)
@@ -144,30 +240,53 @@ def stream_run(
         logparse.pair_paimon_publish(paimon_commits, polaris) if spec.variant == "B" else paimon_commits
     ) + [c for c in commits if c["type"] != "paimon_commit"]
     res["polaris"] = [{k: v for k, v in p.items() if not k.startswith("_")} for p in polaris]
-    res["views"] = {k: [{"t": t, **v} for t, v in p.samples if v] for k, p in pollers.items() if p}
+
+    triggers = checkpoint_triggers(res["checkpoints"]["history"])
+    res["snapshots"] = {}
+    for t in config.STREAMED_TABLES:
+        entry: dict = {}
+        if spec.is_paimon:
+            snaps = s3util.paimon_snapshots(f"{config.LAKE_PREFIX}/{spec.namespace}.db/{t}/")
+            entry["paimon"] = paimon_commit_lags(
+                [s for s in snaps if s["timeMillis"] >= t_stream * 1000], triggers
+            )
+            entry["paimon_total"] = len(snaps)
+        if spec.variant != "A":
+            entry["iceberg"] = [
+                s for s in iceberg_snapshot_rows(catalog.load_table(spec.namespace, t), triggers)
+                if s["t_ms"] >= t_stream * 1000
+            ]  # fmt: skip
+        res["snapshots"][t] = entry
+    if live:
+        res["markers"] = rp.markers
+        if probe:
+            res["visibility"] = marker_lags(rp.markers, probe.samples)
+            res["visibility"]["probe_errors"] = probe.errors[:20]
+            res["visibility"]["probe_samples"] = [(t, v["seq"]) for t, v in probe.samples if v]
     res["layout_after_stream"] = scenarios.layout(spec)
     res["layout_after_stream_total"] = scenarios.totals(res["layout_after_stream"])
     res["layout_by_table_after_stream"] = {
         t: v for t, v in scenarios.layout_by_table(spec).items() if t in config.STREAMED_TABLES
     }
-    if spec.is_paimon:
-        res["paimon_snapshots"] = {
-            t: len(s3util.paimon_snapshots(f"{config.LAKE_PREFIX}/{spec.namespace}.db/{t}/"))
-            for t in config.STREAMED_TABLES
-        }
-    else:
-        res["iceberg_snapshots"] = {
-            t: len(
-                (catalog.load_table(spec.namespace, t) or {"metadata": {}})["metadata"].get("snapshots", [])
-            )
-            for t in config.STREAMED_TABLES
-        }
+    res["small_data_files"] = {
+        role: s3util.small_data_files(prefix) for role, prefix in config.table_prefixes(spec).items()
+    }
     res["env"]["end"] = env.snapshot()
     res["interference"] = res["cpu"]["busy"] or env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
 
     exp = scenarios.expected_fingerprints(spec.sf, stream_dir, n_events)
-    log("verify (before maintenance)")
-    res["verify_before_maintenance"] = scenarios.verify(spec, exp)
+    log("verify")
+    # Correctness is judged on the writer's own table (Paimon for A and B, Iceberg for C), read by Flink and, for C,
+    # also by DuckDB. B's Iceberg view is checked separately: it only shows compacted data, so with
+    # full-compaction.delta-commits > 1 it may legitimately lag behind the final state.
+    plan = {
+        "A": [("flink-paimon", "paimon")],
+        "B": [("flink-paimon", "paimon")],
+        "C": scenarios.VERIFY_PLAN["C"],
+    }
+    res["verify"] = scenarios.verify(spec, exp, plan[spec.variant])
+    if spec.variant == "B":
+        res["iceberg_view_check"] = scenarios.verify(spec, exp, [("duckdb", None)])
     if do_maintenance:
         log("maintenance")
         res["maintenance"] = maintenance.run(spec)
@@ -178,8 +297,11 @@ def stream_run(
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
-        name = f"stream-{mode}-sf{spec.sf}-{spec.run_id}-rep{rep}.json"
-        (out_dir / name).write_text(json.dumps(res, indent=1, default=str))
+        (out_dir / f"{run_name(mode, spec, rep)}.json").write_text(json.dumps(res, indent=1, default=str))
     kafkaio.delete_topics(run_tag)
     scenarios.clean_run(spec)
     return res
+
+
+def run_name(mode: str, spec: RunSpec, rep: int) -> str:
+    return f"stream-{mode}-sf{spec.sf}-{spec.run_id}-rep{rep}"

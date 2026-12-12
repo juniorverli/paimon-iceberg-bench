@@ -30,6 +30,8 @@ x-flink-env: &flink-env
     # the host is shared and can swap; do not declare a stalled task manager dead after 50 s
     heartbeat.timeout: 600000
     execution.checkpointing.tolerable-failed-checkpoints: 0
+    # keep every checkpoint of a run in the REST history (default 10), to pair commits with checkpoints
+    web.checkpoints.history: 1000
 
 services:
   rustfs:

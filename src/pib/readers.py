@@ -51,6 +51,7 @@ class DuckReader:
     def __init__(self, spec: RunSpec):
         self.spec = spec
         self.con = duckdb.connect()
+        self.con.execute("SET memory_limit='2GB'; SET threads=4;")
         self.con.execute("INSTALL iceberg; LOAD iceberg; INSTALL httpfs; LOAD httpfs;")
         self.con.execute(f"""CREATE SECRET pib_s3 (TYPE S3, KEY_ID '{config.S3_ACCESS_KEY}', SECRET '{config.S3_SECRET_KEY}',
             ENDPOINT '{config.S3_ENDPOINT.removeprefix("http://")}', URL_STYLE 'path', USE_SSL false, REGION 'us-east-1')""")

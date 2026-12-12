@@ -7,8 +7,24 @@ import re
 import time
 from pathlib import Path
 
-from . import catalog, config, datagen, env, flink, flinkmetrics, logparse, oracle, readers, s3util, sqlgen
+from . import (
+    catalog,
+    config,
+    datagen,
+    env,
+    flink,
+    flinkmetrics,
+    logparse,
+    measure,
+    oracle,
+    readers,
+    s3util,
+    sqlgen,
+)
 from .config import RunSpec
+
+# Host memory that must stay free on top of what the task manager can still grow into.
+MEM_MARGIN_MB = int(__import__("os").environ.get("PIB_MEM_MARGIN_MB", "1500"))
 
 
 def log(msg: str) -> None:
@@ -16,6 +32,72 @@ def log(msg: str) -> None:
 
 
 # ------------------------------------------------------------------ lifecycle
+
+
+def memory_gate() -> dict:
+    """Wait until the host has room for the task manager to reach its configured size plus a margin.
+
+    The task manager JVM touches its heap lazily, so a fresh one uses far less than its configured process size.
+    need = configured TM process size - current TM container memory + MEM_MARGIN_MB.
+    """
+    cfg = flinkmetrics.tm_memory_config()
+    configured = sum(c.get("totalProcessMemory", 0) for c in cfg) / 2**20
+    current = env.container_mem_mb(f"{config.COMPOSE_PROJECT}-flink-taskmanager-1") or 0.0
+    need = int(max(0.0, configured - current) + MEM_MARGIN_MB)
+    rec = env.wait_for_memory(need)
+    rec.update({"tm_configured_mb": round(configured), "tm_current_mb": round(current)})
+    return rec
+
+
+def input_record(sf: float, stream_dir: Path | None = None) -> dict:
+    """What the run read: TPC-H generator stamp and file sizes, and the change-stream parameters and hash."""
+    import hashlib
+
+    d = datagen.sf_dir(sf)
+    rec = {
+        "tpch": (d / "DONE").read_text().strip() if (d / "DONE").exists() else None,
+        "csv_bytes": {p.stem: p.stat().st_size for p in sorted((d / "csv").glob("*.csv"))},
+    }
+    if stream_dir:
+        h = hashlib.sha256()
+        with open(stream_dir / "events.jsonl", "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 20), b""):
+                h.update(chunk)
+        rec["stream_events_sha256"] = h.hexdigest()
+        rec["stream_params"] = json.loads((stream_dir / "params.json").read_text())
+    return rec
+
+
+def catalog_start(spec: RunSpec) -> dict:
+    """State of the run's namespace before it is cleaned (it must not exist after a previous clean run)."""
+    exists = catalog.namespace_exists(spec.namespace)
+    leftovers = sum(len(s3util.list_objects(p)) for p in config.table_prefixes(spec).values())
+    return {"namespace_existed": exists, "tables": catalog.list_tables(spec.namespace) if exists else [],
+            "objects_under_prefixes": leftovers}  # fmt: skip
+
+
+def heap_poller(interval: float = 1.0) -> measure.Poller:
+    return measure.Poller(flinkmetrics.tm_heap, interval, "tm_heap").start()
+
+
+def heap_summary(p: measure.Poller, jobs: dict[str, dict] | None = None) -> dict:
+    """Peak task-manager heap overall and per job window (MB)."""
+    samples = [(t, v["used"]) for t, v in p.samples if v]
+    out = {
+        "peak_used_mb": max((u for _, u in samples), default=0) / 2**20,
+        "max_mb": max((v["max"] for _, v in p.samples if v), default=0) / 2**20,
+        "samples": [(t, round(u / 2**20)) for t, u in samples],
+    }
+    if jobs:
+        out["peak_used_mb_by_table"] = {
+            t: max((u for ts, u in samples if j["start_ms"] <= ts <= j["end_ms"]), default=0) / 2**20
+            for t, j in jobs.items()
+        }
+    return out
+
+
+def swap_delta(before: dict, after: dict) -> dict:
+    return {k: after.get(k, 0) - before.get(k, 0) for k in ("pswpin", "pswpout")}
 
 
 def clean_run(spec: RunSpec) -> None:
@@ -65,19 +147,28 @@ def _cmp(got: dict, exp: dict) -> dict:
     res = {}
     for t in config.TABLES:
         ok, msg = readers.rows_equal(got[t], exp[t])
-        res[t] = {"ok": ok, "detail": msg, "count": str(got[t][0][0]) if got[t] else None}
+        res[t] = {
+            "ok": ok,
+            "detail": msg,
+            "count": str(got[t][0][0]) if got[t] else None,
+            # the checksum itself, so runs of different variants can be compared with each other
+            "fingerprint": [str(x) for x in got[t][0]] if got[t] else None,
+        }
     res["all_ok"] = all(v["ok"] for v in res.values())
     return res
 
 
-def verify(spec: RunSpec, exp: dict) -> dict:
+VERIFY_PLAN = {
+    "A": [("flink-paimon", "paimon")],
+    "B": [("duckdb", None), ("flink-paimon", "paimon")],
+    "C": [("duckdb", None), ("flink-iceberg", "iceberg")],
+}
+
+
+def verify(spec: RunSpec, exp: dict, plan: list[tuple[str, str | None]] | None = None) -> dict:
     """Row counts and column aggregates per table, read back by Flink (Paimon/Iceberg connector) and DuckDB."""
     out = {}
-    plan = {
-        "A": [("flink-paimon", "paimon")],
-        "B": [("duckdb", None), ("flink-paimon", "paimon")],
-        "C": [("duckdb", None), ("flink-iceberg", "iceberg")],
-    }[spec.variant]
+    plan = plan or VERIFY_PLAN[spec.variant]
     for name, via in plan:
         try:
             if name == "duckdb":
@@ -122,15 +213,44 @@ def bulk_run(
     }
     log(f"== bulk {spec.variant} sf={spec.sf} rep={rep}")
     flink.ensure_cluster()
+    res["memory_gate"] = memory_gate()
+    res["flink_tm"] = flinkmetrics.tm_memory_config()
+    res["env"]["start"] = env.snapshot()  # after any wait for memory
+    res["input"] = input_record(spec.sf)
+    res["catalog_start"] = catalog_start(spec)
     clean_run(spec)
     t0 = time.time()
     flink.run_sql(f"ddl_{spec.run_id}", sqlgen.ddl_sql(spec))
     res["ddl_wall_s"] = time.time() - t0
     meter = env.CpuMeter().start()
+    heap = heap_poller()
+    swap0 = env.swap_pages()
     t_start = time.time()
-    _, jobs = flink.run_sql(f"bulk_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}", tables))
+    try:
+        _, jobs = flink.run_sql(
+            f"bulk_{spec.run_id}", sqlgen.insert_sql(spec, f"/data/{sf_dir.name}", tables)
+        )
+    except Exception as exc:
+        heap.stop()
+        res.update(
+            error=f"{type(exc).__name__}: {str(exc)[-4000:]}",
+            failed_after_s=time.time() - t_start,
+            tm_heap=heap_summary(heap),
+            swap_during_insert=swap_delta(swap0, env.swap_pages()),
+            env_end=env.snapshot(),
+            tm_log_tail=logparse.container_logs(f"{config.COMPOSE_PROJECT}-flink-taskmanager-1", t_start)[
+                -80:
+            ],
+        )
+        if out_dir:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            name = f"bulk-sf{spec.sf}-{spec.variant}{'' if spec.pk else '-nopk'}-rep{rep}-FAILED.json"
+            (out_dir / name).write_text(json.dumps(res, indent=1, default=str))
+        raise
+    heap.stop()
     t_end = time.time()
     res["cpu"] = meter.stop()
+    res["swap_during_insert"] = swap_delta(swap0, env.swap_pages())
     res["insert_wall_s"] = t_end - t_start
     per_table = {}
     for j in sorted(jobs, key=lambda j: j["start-time"]):
@@ -140,6 +260,7 @@ def bulk_run(
         summ = flinkmetrics.job_summary(j["jid"])
         per_table[m.group(1)] = summ
     res["tables"] = per_table
+    res["tm_heap"] = heap_summary(heap, per_table)
     first = min(j["start_ms"] for j in per_table.values())
     last = max(j["end_ms"] for j in per_table.values())
     res["job_seconds_sum"] = sum(j["duration_ms"] for j in per_table.values()) / 1000.0
@@ -166,7 +287,7 @@ def bulk_run(
     res["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     if out_dir:
         out_dir.mkdir(parents=True, exist_ok=True)
-        (out_dir / f"bulk-sf{spec.sf}-{spec.variant}-rep{rep}.json").write_text(
+        (out_dir / f"bulk-sf{spec.sf}-{spec.variant}{'' if spec.pk else '-nopk'}-rep{rep}.json").write_text(
             json.dumps(res, indent=1, default=str)
         )
     log(

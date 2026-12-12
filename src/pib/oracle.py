@@ -22,6 +22,8 @@ def duck_type(t: str) -> str:
 def build_base(sf: float, materialize: bool = True) -> duckdb.DuckDBPyConnection:
     """DuckDB with the initial TPC-H tables. materialize=False uses views over the Parquet files (large SF)."""
     con = duckdb.connect()
+    # bounded so the check cannot push the shared host (and the task manager) into swap
+    con.execute("SET memory_limit='2GB'; SET threads=4;")
     pq = datagen.sf_dir(sf) / "parquet"
     kind = "TABLE" if materialize else "VIEW"
     for t in config.TABLES:

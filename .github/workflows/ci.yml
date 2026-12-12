@@ -18,14 +18,15 @@ jobs:
       - run: uv run ruff format --check src tests
       - run: uv run pytest -q
 
-  # Heavy part, on a tiny scale factor: brings up the whole stack (RustFS, Polaris, Kafka, Flink) and
-  # writes TPC-H SF 0.01 with variants A, B and C, then verifies every table by reading it back.
-  # Absolute numbers from a CI runner are meaningless; this only proves the pipeline works.
+  # End-to-end smoke test at a tiny scale: builds the Flink image, brings up RustFS, Polaris, Kafka and Flink, writes
+  # TPC-H SF 0.01 with variants A, B and C, replays a short change stream into each, and checks every table against
+  # the DuckDB oracle and across variants. Numbers from a CI runner are meaningless; this only proves the pipeline.
   smoke:
-    # Manual only (workflow_dispatch): this job has never been run on a GitHub runner, so it is not a required check yet.
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 45
+    env:
+      PIB_RESULTS_DIR: ${{ runner.temp }}/results
+      FLINK_TM_MEM: 3072m
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -33,14 +34,15 @@ jobs:
           enable-cache: true
       - run: uv sync --locked
       - run: uv run pib up
-      - run: uv run pib bulk --sf 0.01 --reps 1
+      - run: uv run pib bulk --sf 0.01 --reps 1 --no-retry
+      - run: uv run pib stream catchup --sf 0.01 --events 2000 --reps 1 --configs A:default@10 B:fc1@10 C@10
       - run: uv run pib report
-      - name: all variants verified
+      - name: every run verified
         run: |
           uv run python - <<'PY'
-          import json, pathlib
-          runs = sorted(pathlib.Path("results/runs").glob("bulk-*.json"))
-          assert len(runs) == 3, runs
+          import json, os, pathlib
+          runs = sorted(pathlib.Path(os.environ["PIB_RESULTS_DIR"], "runs").glob("*.json"))
+          assert len(runs) == 6, runs
           for p in runs:
               assert json.loads(p.read_text())["verify"]["all_ok"], p
           PY
@@ -50,4 +52,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: smoke-results
-          path: results/
+          path: ${{ runner.temp }}/results

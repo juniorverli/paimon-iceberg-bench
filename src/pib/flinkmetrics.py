@@ -79,3 +79,32 @@ def checkpoint_history(job_id: str) -> dict:
         for h in c.get("history", [])
     ]
     return {"counts": c.get("counts", {}), "history": hist}
+
+
+def _tm_ids() -> list[str]:
+    return [
+        t["id"] for t in requests.get(f"{config.FLINK_REST}/taskmanagers", timeout=5).json()["taskmanagers"]
+    ]
+
+
+def tm_heap() -> dict:
+    """Heap used/committed/max (bytes) summed over task managers, from the TM metrics endpoint."""
+    out = {"used": 0, "committed": 0, "max": 0}
+    names = {"Status.JVM.Memory.Heap.Used": "used", "Status.JVM.Memory.Heap.Committed": "committed",
+             "Status.JVM.Memory.Heap.Max": "max"}  # fmt: skip
+    for tm in _tm_ids():
+        ms = requests.get(
+            f"{config.FLINK_REST}/taskmanagers/{tm}/metrics", params={"get": ",".join(names)}, timeout=5
+        ).json()
+        for m in ms:
+            out[names[m["id"]]] += int(float(m["value"]))
+    return out
+
+
+def tm_memory_config() -> list[dict]:
+    """Effective memory configuration of each task manager (Flink's own breakdown, bytes)."""
+    out = []
+    for tm in _tm_ids():
+        d = requests.get(f"{config.FLINK_REST}/taskmanagers/{tm}", timeout=5).json()
+        out.append({"slots": d.get("slotsNumber"), **d.get("memoryConfiguration", {})})
+    return out

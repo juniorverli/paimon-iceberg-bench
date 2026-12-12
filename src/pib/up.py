@@ -5,7 +5,7 @@ from __future__ import annotations
 from . import catalog, stack
 
 
-def ensure() -> None:
-    stack.up()
+def ensure(services: list[str] | None = None) -> None:
+    stack.up(services)
     stack.wait_until(lambda: catalog.token(), 180, "Polaris")
     catalog.bootstrap()

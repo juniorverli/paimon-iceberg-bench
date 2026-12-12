@@ -85,7 +85,8 @@ class Replayer:
                     break
                 counts[json.loads(line)["table"]] += 1
         if self.marker_every:
-            counts["orders"] += -(-self.n_events // self.marker_every)
+            # one marker every marker_every events, plus a final one after the last event
+            counts["orders"] += -(-self.n_events // self.marker_every) + 1
         return counts
 
     def start(self) -> None:
@@ -146,6 +147,14 @@ class Replayer:
                 self.sent += 1
                 if self.sent % 500 == 0:
                     p.poll(0)
+        if self.marker_every:
+            # final marker: once a reader sees it, the reader sees every event of the replay
+            seq += 1
+            ts = int(time.time() * 1000)
+            row = marker_row(seq)
+            ev = {"op": "c" if prev is None else "u", "before": prev, "after": row}
+            p.produce(topics["orders"], json.dumps(ev, separators=(",", ":")).encode(), timestamp=ts)
+            self.markers.append((seq, ts))
         p.flush(120)
         self.finished_ms = int(time.time() * 1000)
 
