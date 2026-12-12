@@ -41,6 +41,7 @@ from . import (
     scenarios,
     sqlgen,
     stack,
+    validity,
 )
 from .config import RunSpec
 from .scenarios import log
@@ -280,7 +281,8 @@ def stream_run(
         role: s3util.small_data_files(prefix) for role, prefix in config.table_prefixes(spec).items()
     }
     res["env"]["end"] = env.snapshot()
-    res["interference"] = res["cpu"]["busy"] or env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
+    res["validity"] = validity.judge(res)
+    res["interference"] = not res["validity"]["valid"]
 
     exp = scenarios.expected_fingerprints(spec.sf, stream_dir, n_events)
     log("verify")

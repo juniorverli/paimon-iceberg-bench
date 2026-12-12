@@ -57,13 +57,8 @@ def invalidate(path, res: dict, attempt: int) -> None:
     """Move a run measured on a disturbed host to results/invalid, with the reason; the caller repeats it."""
     import json
 
-    reason = (
-        f"disturbed during the measured window: foreign CPU {res['cpu']['foreign_cores']:.2f} cores, "
-        f"stack memory stall share (max over containers) {res['cpu'].get('stack_memory_some_max')}, "
-        f"stack paging {res['cpu'].get('stack_paging_per_s')} pages/s; host stall shares (context) "
-        f"{res['cpu'].get('psi', {})}, foreign containers busy at start/end: "
-        f"{res['env']['start'].get('foreign_containers')} / {res['env']['end'].get('foreign_containers')}"
-    )
+    v = res.get("validity") or {}
+    reason = f"invalid under rule {v.get('rule')}: {'; '.join(v.get('reasons', []))}; host context {v.get('host_context')}"
     bad = config.RESULTS_DIR / "invalid"
     bad.mkdir(parents=True, exist_ok=True)
     res["invalid_reason"] = reason

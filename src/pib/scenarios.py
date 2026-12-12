@@ -23,6 +23,7 @@ from . import (
     readers,
     s3util,
     sqlgen,
+    validity,
 )
 from .config import RunSpec
 
@@ -316,7 +317,8 @@ def bulk_run(
     res["layout_by_table"] = layout_by_table(spec)
     res["layout_total"] = totals(res["layout"])
     res["env"]["end"] = env.snapshot()
-    res["interference"] = res["cpu"]["busy"] or env.busy(res["env"]["start"]) or env.busy(res["env"]["end"])
+    res["validity"] = validity.judge(res)
+    res["interference"] = not res["validity"]["valid"]
     if verify_result:
         log("verify")
         res["verify"] = verify(spec, expected_fingerprints(spec.sf))
