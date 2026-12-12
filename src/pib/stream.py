@@ -40,6 +40,7 @@ from . import (
     s3util,
     scenarios,
     sqlgen,
+    stack,
 )
 from .config import RunSpec
 from .scenarios import log
@@ -295,8 +296,19 @@ def stream_run(
     if spec.variant == "B":
         res["iceberg_view_check"] = scenarios.verify(spec, exp, [("duckdb", None)])
     if do_maintenance:
-        log("maintenance")
-        res["maintenance"] = maintenance.run(spec)
+        # Stay inside the stack's memory budget: maintenance needs neither Kafka nor, for C (Spark), Flink.
+        # A and B maintain with Flink (Paimon procedures), C with Spark (Iceberg procedures).
+        stopped = ["kafka"] + (["flink-taskmanager", "flink-jobmanager"] if spec.variant == "C" else [])
+        log(f"maintenance (stopping {stopped} first)")
+        stack.compose("stop", *stopped, capture=True)
+        res["maintenance_stack"] = {"stopped": stopped, "memory": env.stack_memory()}
+        try:
+            res["maintenance"] = maintenance.run(spec)
+        finally:
+            stack.compose(
+                "up", "-d", "--wait", "kafka", "flink-jobmanager", "flink-taskmanager", capture=True
+            )
+            flink.ensure_cluster()
         res["layout_after_maintenance"] = scenarios.layout(spec)
         res["layout_after_maintenance_total"] = scenarios.totals(res["layout_after_maintenance"])
         log("verify (after maintenance)")
