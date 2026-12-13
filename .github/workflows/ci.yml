@@ -35,14 +35,21 @@ jobs:
       - run: uv run pib bulk --sf 0.01 --reps 1 --no-retry
       - run: uv run pib stream catchup --sf 0.01 --events 2000 --reps 1 --configs A:default@10 B:fc1@10 C@10
       - run: uv run pib report
+      # Correctness only. The validity rule judges the host, and on a shared CI runner it rejects most runs (they are
+      # moved to invalid/ and repeated), so every attempt of every run counts here, valid or not.
       - name: every run verified
         run: |
           uv run python - <<'PY'
-          import json, os, pathlib
-          runs = sorted(pathlib.Path(os.environ["PIB_RESULTS_DIR"], "runs").glob("*.json"))
-          assert len(runs) == 6, runs
-          for p in runs:
-              assert json.loads(p.read_text())["verify"]["all_ok"], p
+          import json, os, pathlib, re
+          d = pathlib.Path(os.environ["PIB_RESULTS_DIR"])
+          seen = {}
+          for p in sorted([*d.glob("runs/*.json"), *d.glob("invalid/*.json")]):
+              r = json.loads(p.read_text())
+              if "verify" in r:
+                  seen.setdefault(re.match(r"(.+?-rep\d+)", p.stem).group(1), []).append(r["verify"]["all_ok"])
+          assert len(seen) == 6, sorted(seen)
+          assert all(all(v) for v in seen.values()), seen
+          print({k: len(v) for k, v in seen.items()})
           PY
       - if: failure()
         run: docker compose logs --tail 200 || true
