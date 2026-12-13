@@ -1,0 +1,7999 @@
+{
+ "phase": "stream",
+ "spec": {
+  "variant": "B",
+  "checkpoint_s": 10,
+  "fc_delta_commits": 1,
+  "sf": 0.1,
+  "paimon_buckets": 2,
+  "pk": true
+ },
+ "run_id": "b-c10-fc1",
+ "mode": "live",
+ "rep": 3,
+ "stream": {
+  "seed": 42,
+  "n_events": 150000,
+  "mix_update": 0.7,
+  "mix_insert": 0.2,
+  "mix_delete": 0.1,
+  "skew": "uniform",
+  "lineitem_update_share": 0.8,
+  "sf": 0.1
+ },
+ "stream_id": "sf0_1-s42-n150000-70_20_10-uniform",
+ "rate": 500.0,
+ "n_events": 150000,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 15421,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 55.9
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    1.1572265625,
+    1.30712890625,
+    1.8525390625
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi        10Gi       1.3Gi       655Mi       4.5Gi       4.6Gi\nSwap:           11Gi       2.6Gi       8.9Gi",
+   "meminfo_mb": {
+    "MemTotal": 15421,
+    "MemAvailable": 4779,
+    "SwapTotal": 11806,
+    "SwapFree": 9103
+   },
+   "swap_pages": {
+    "pswpin": 459874,
+    "pswpout": 1455868
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 7 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 50.2,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Full",
+      "capacity": "100"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 4763
+  },
+  "end": {
+   "load_avg": [
+    3.22412109375,
+    2.7158203125,
+    2.31884765625
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi        10Gi       593Mi       674Mi       4.7Gi       4.2Gi\nSwap:           11Gi       2.6Gi       8.9Gi",
+   "meminfo_mb": {
+    "MemTotal": 15421,
+    "MemAvailable": 4311,
+    "SwapTotal": 11806,
+    "SwapFree": 9114
+   },
+   "swap_pages": {
+    "pswpin": 462302,
+    "pswpout": 1455868
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 7 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 51.0,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Full",
+      "capacity": "100"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 4293
+  }
+ },
+ "started": "2026-12-12T23:33:44",
+ "memory_gate": {
+  "available_mb": 4779,
+  "psi_memory_some_avg60": 0.0,
+  "paging_per_s": {
+   "pswpin": 1.0,
+   "pswpout": 0.0
+  },
+  "disk_free_gb": 55.9,
+  "swap_free_mb": 9103,
+  "need_mb": 1000,
+  "at_first_check": {
+   "available_mb": 4779,
+   "psi_memory_some_avg60": 0.0,
+   "paging_per_s": {
+    "pswpin": 1.0,
+    "pswpout": 0.0
+   },
+   "disk_free_gb": 55.9,
+   "swap_free_mb": 9103,
+   "need_mb": 1000
+  },
+  "waited_s": 30.0,
+  "tm_configured_mb": 2048,
+  "tm_current_mb": 2253,
+  "flink_restarted": null,
+  "stack_memory": {
+   "pib-kafka-1": {
+    "max_mb": 640,
+    "swap_max_mb": 0,
+    "current_mb": 499,
+    "swap_current_mb": 0
+   },
+   "pib-rustfs-1": {
+    "max_mb": 256,
+    "swap_max_mb": 0,
+    "current_mb": 211,
+    "swap_current_mb": 0
+   },
+   "pib-flink-jobmanager-1": {
+    "max_mb": 1152,
+    "swap_max_mb": 0,
+    "current_mb": 776,
+    "swap_current_mb": 0
+   },
+   "pib-flink-taskmanager-1": {
+    "max_mb": 2560,
+    "swap_max_mb": 0,
+    "current_mb": 2274,
+    "swap_current_mb": 0
+   },
+   "pib-polaris-1": {
+    "max_mb": 512,
+    "swap_max_mb": 0,
+    "current_mb": 374,
+    "swap_current_mb": 0
+   }
+  }
+ },
+ "flink_tm": [
+  {
+   "slots": 4,
+   "frameworkHeap": 134217728,
+   "taskHeap": 1178431648,
+   "frameworkOffHeap": 134217728,
+   "taskOffHeap": 0,
+   "networkMemory": 134217728,
+   "managedMemory": 83214992,
+   "jvmMetaspace": 268435456,
+   "jvmOverhead": 214748368,
+   "totalFlinkMemory": 1664299824,
+   "totalProcessMemory": 2147483648
+  }
+ ],
+ "input": {
+  "tpch": "duckdb 1.5.6 tpch sf=0.1",
+  "csv_bytes": {
+   "customer": 2441114,
+   "lineitem": 75448140,
+   "nation": 2199,
+   "orders": 17043122,
+   "part": 2451090,
+   "partsupp": 11648193,
+   "region": 384,
+   "supplier": 140625
+  },
+  "stream_events_sha256": "a73b21c84d989968b24ac67be93f3dc1dd189dedc28dc85aea36c25a27c6c528",
+  "stream_params": {
+   "seed": 42,
+   "n_events": 150000,
+   "mix_update": 0.7,
+   "mix_insert": 0.2,
+   "mix_delete": 0.1,
+   "skew": "uniform",
+   "lineitem_update_share": 0.8,
+   "sf": 0.1,
+   "event_counts": {
+    "lineitem:u": 38213,
+    "orders:c": 13724,
+    "lineitem:c": 54703,
+    "lineitem:d": 26993,
+    "orders:d": 6786,
+    "orders:u": 9581
+   }
+  }
+ },
+ "catalog_start": {
+  "namespace_existed": false,
+  "tables": [],
+  "objects_under_prefixes": 0
+ },
+ "initial_load": {
+  "wall_s": 17.16800808906555,
+  "job_seconds_sum": 7.216
+ },
+ "layout_after_load": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "data": {
+    "files": 12,
+    "bytes": 26364459
+   },
+   "paimon_manifest": {
+    "files": 16,
+    "bytes": 38211
+   },
+   "paimon_manifest_list": {
+    "files": 32,
+    "bytes": 39577
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 10096
+   },
+   "paimon_snapshot": {
+    "files": 32,
+    "bytes": 10822
+   }
+  },
+  "iceberg_view": {
+   "iceberg_metadata_json": {
+    "files": 32,
+    "bytes": 65681
+   },
+   "iceberg_manifest": {
+    "files": 8,
+    "bytes": 17675
+   },
+   "iceberg_manifest_list": {
+    "files": 16,
+    "bytes": 23480
+   }
+  }
+ },
+ "kafka_records": {
+  "orders": 30242,
+  "lineitem": 119909
+ },
+ "cpu": {
+  "wall_s": 313.2885465621948,
+  "host_cores": 1.3274982585979613,
+  "pib_cores": 0.7781696990687844,
+  "foreign_cores": 0.549328559529177,
+  "psi": {
+   "memory_some": 0.0001,
+   "memory_full": 0.0001,
+   "io_some": 0.003,
+   "io_full": 0.0027,
+   "cpu_some": 0.0131,
+   "cpu_full": 0.0
+  },
+  "paging_per_s": {
+   "pswpin": 6.4,
+   "pswpout": 0.0
+  },
+  "stack_paging_per_s": 0.0,
+  "stack_paging_by_container": {
+   "pib-kafka-1": 0.0,
+   "pib-rustfs-1": 0.0,
+   "pib-flink-jobmanager-1": 0.0,
+   "pib-flink-taskmanager-1": 0.0,
+   "pib-polaris-1": 0.0
+  },
+  "stack_psi": {
+   "pib-kafka-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0007,
+    "io_full": 0.0007,
+    "cpu_some": 0.0023,
+    "cpu_full": 0.0017
+   },
+   "pib-rustfs-1": {
+    "memory_some": 0.0001,
+    "memory_full": 0.0001,
+    "io_some": 0.0011,
+    "io_full": 0.0011,
+    "cpu_some": 0.0022,
+    "cpu_full": 0.0017
+   },
+   "pib-flink-jobmanager-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0001,
+    "io_full": 0.0001,
+    "cpu_some": 0.0005,
+    "cpu_full": 0.0004
+   },
+   "pib-flink-taskmanager-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0002,
+    "io_full": 0.0002,
+    "cpu_some": 0.0029,
+    "cpu_full": 0.0016
+   },
+   "pib-polaris-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0,
+    "io_full": 0.0,
+    "cpu_some": 0.0003,
+    "cpu_full": 0.0001
+   }
+  },
+  "stack_memory_some_max": 0.0001,
+  "busy": false
+ },
+ "swap_during_stream": {
+  "pswpin": 2003,
+  "pswpout": 0
+ },
+ "job": {
+  "job_id": "3789f77f4b3209cf6a616f4308b0bc54",
+  "name": "pib-stream-b-c10-fc1",
+  "state": "FINISHED",
+  "duration_ms": 302444,
+  "start_ms": 1797118483115,
+  "end_ms": 1797118785559,
+  "vertices": [
+   {
+    "name": "Source: k_orders[1] -> Calc[2] -> ConstraintEnforcer[3] -> Map",
+    "role": "source",
+    "start_ms": 1797118483228,
+    "end_ms": 1797118785171,
+    "duration_ms": 301943,
+    "parallelism": 2,
+    "read_records": 30242,
+    "write_records": 39973,
+    "read_bytes": 10334705,
+    "write_bytes": 5594987
+   },
+   {
+    "name": "Source: k_lineitem[4] -> Calc[5] -> ConstraintEnforcer[6] -> Map",
+    "role": "source",
+    "start_ms": 1797118483229,
+    "end_ms": 1797118785170,
+    "duration_ms": 301941,
+    "parallelism": 2,
+    "read_records": 119909,
+    "write_records": 158122,
+    "read_bytes": 62959643,
+    "write_bytes": 29713734
+   },
+   {
+    "name": "Writer : orders",
+    "role": "writer",
+    "start_ms": 1797118483229,
+    "end_ms": 1797118785171,
+    "duration_ms": 301942,
+    "parallelism": 2,
+    "read_records": 39973,
+    "write_records": 62,
+    "read_bytes": 5597471,
+    "write_bytes": 227142
+   },
+   {
+    "name": "Global Committer : orders -> end: Writer",
+    "role": "committer",
+    "start_ms": 1797118483229,
+    "end_ms": 1797118785559,
+    "duration_ms": 302330,
+    "parallelism": 1,
+    "read_records": 62,
+    "write_records": 0,
+    "read_bytes": 229524,
+    "write_bytes": 0
+   },
+   {
+    "name": "Writer : lineitem",
+    "role": "writer",
+    "start_ms": 1797118483229,
+    "end_ms": 1797118785171,
+    "duration_ms": 301942,
+    "parallelism": 2,
+    "read_records": 158122,
+    "write_records": 62,
+    "read_bytes": 29716218,
+    "write_bytes": 279668
+   },
+   {
+    "name": "Global Committer : lineitem -> end: Writer",
+    "role": "committer",
+    "start_ms": 1797118483229,
+    "end_ms": 1797118785558,
+    "duration_ms": 302329,
+    "parallelism": 1,
+    "read_records": 62,
+    "write_records": 0,
+    "read_bytes": 282050,
+    "write_bytes": 0
+   }
+  ]
+ },
+ "checkpoints": {
+  "counts": {
+   "restored": 0,
+   "total": 31,
+   "in_progress": 0,
+   "completed": 31,
+   "failed": 0
+  },
+  "history": [
+   {
+    "id": 31,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118785153,
+    "e2e_ms": 3,
+    "state_bytes": 19366,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 30,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118779342,
+    "e2e_ms": 812,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 29,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118769342,
+    "e2e_ms": 830,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 28,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118759342,
+    "e2e_ms": 828,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 27,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118749342,
+    "e2e_ms": 843,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 26,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118739342,
+    "e2e_ms": 824,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 25,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118729343,
+    "e2e_ms": 825,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 24,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118719343,
+    "e2e_ms": 829,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 23,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118709342,
+    "e2e_ms": 873,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 22,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118699342,
+    "e2e_ms": 846,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 21,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118689342,
+    "e2e_ms": 831,
+    "state_bytes": 19498,
+    "processed_bytes": 3019,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 20,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118679342,
+    "e2e_ms": 867,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 19,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118669342,
+    "e2e_ms": 849,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 18,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118659343,
+    "e2e_ms": 811,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 17,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118649343,
+    "e2e_ms": 830,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 16,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118639343,
+    "e2e_ms": 811,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 15,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118629342,
+    "e2e_ms": 829,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 14,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118619342,
+    "e2e_ms": 806,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 13,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118609342,
+    "e2e_ms": 875,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 12,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118599342,
+    "e2e_ms": 839,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 11,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118589342,
+    "e2e_ms": 840,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 10,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118579343,
+    "e2e_ms": 825,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 9,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118569343,
+    "e2e_ms": 827,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 8,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118559342,
+    "e2e_ms": 806,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 7,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118549342,
+    "e2e_ms": 800,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 6,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118539342,
+    "e2e_ms": 777,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 5,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118529342,
+    "e2e_ms": 792,
+    "state_bytes": 19498,
+    "processed_bytes": 6934,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 4,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118519342,
+    "e2e_ms": 801,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 3,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118509343,
+    "e2e_ms": 838,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 2,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118499342,
+    "e2e_ms": 1245,
+    "state_bytes": 19498,
+    "processed_bytes": 6902,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 1,
+    "status": "COMPLETED",
+    "trigger_ms": 1797118489342,
+    "e2e_ms": 853,
+    "state_bytes": 19990,
+    "processed_bytes": 6918,
+    "persisted_bytes": 0,
+    "final": false
+   }
+  ]
+ },
+ "replay_end_ms": 1797118784303,
+ "throughput": {
+  "job_duration_s": 302.444,
+  "events": 150000,
+  "events_per_s": 495.9595826004153,
+  "drain_after_replay_s": 3.0107579231262207
+ },
+ "commits": [
+  {
+   "type": "paimon_commit",
+   "t": 1797118490.264,
+   "table": "orders",
+   "snapshot": 3,
+   "identifier": 1,
+   "kind": "APPEND",
+   "duration_ms": 65.99998474121094,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118490.264,
+   "table": "lineitem",
+   "snapshot": 3,
+   "identifier": 1,
+   "kind": "APPEND",
+   "duration_ms": 65.99998474121094,
+   "publish_ms": 84.0001106262207,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118490.424,
+   "table": "lineitem",
+   "snapshot": 4,
+   "identifier": 1,
+   "kind": "COMPACT",
+   "duration_ms": 226.0000705718994,
+   "publish_ms": 115.00000953674316,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118490.424,
+   "table": "orders",
+   "snapshot": 4,
+   "identifier": 1,
+   "kind": "COMPACT",
+   "duration_ms": 226.0000705718994,
+   "publish_ms": 114.00008201599121,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118500.709,
+   "table": "orders",
+   "snapshot": 5,
+   "identifier": 2,
+   "kind": "APPEND",
+   "duration_ms": 119.00019645690918,
+   "publish_ms": 180.9999942779541,
+   "polaris_ms": 73.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118500.709,
+   "table": "lineitem",
+   "snapshot": 5,
+   "identifier": 2,
+   "kind": "APPEND",
+   "duration_ms": 119.00019645690918,
+   "publish_ms": 156.9998264312744,
+   "polaris_ms": 50.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118501.037,
+   "table": "orders",
+   "snapshot": 6,
+   "identifier": 2,
+   "kind": "COMPACT",
+   "duration_ms": 447.00002670288086,
+   "publish_ms": 192.000150680542,
+   "polaris_ms": 52.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118501.038,
+   "table": "lineitem",
+   "snapshot": 6,
+   "identifier": 2,
+   "kind": "COMPACT",
+   "duration_ms": 448.0001926422119,
+   "publish_ms": 175.99987983703613,
+   "polaris_ms": 40.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118510.247,
+   "table": "orders",
+   "snapshot": 7,
+   "identifier": 3,
+   "kind": "APPEND",
+   "duration_ms": 63.99989128112793,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118510.247,
+   "table": "lineitem",
+   "snapshot": 7,
+   "identifier": 3,
+   "kind": "APPEND",
+   "duration_ms": 63.99989128112793,
+   "publish_ms": 88.99998664855957,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118510.411,
+   "table": "lineitem",
+   "snapshot": 8,
+   "identifier": 3,
+   "kind": "COMPACT",
+   "duration_ms": 227.99992561340332,
+   "publish_ms": 98.9999771118164,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118510.411,
+   "table": "orders",
+   "snapshot": 8,
+   "identifier": 3,
+   "kind": "COMPACT",
+   "duration_ms": 227.99992561340332,
+   "publish_ms": 98.9999771118164,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118520.217,
+   "table": "orders",
+   "snapshot": 9,
+   "identifier": 4,
+   "kind": "APPEND",
+   "duration_ms": 71.0000991821289,
+   "publish_ms": 86.99989318847656,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118520.217,
+   "table": "lineitem",
+   "snapshot": 9,
+   "identifier": 4,
+   "kind": "APPEND",
+   "duration_ms": 71.0000991821289,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118520.385,
+   "table": "lineitem",
+   "snapshot": 10,
+   "identifier": 4,
+   "kind": "COMPACT",
+   "duration_ms": 239.0000820159912,
+   "publish_ms": 105.00001907348633,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118520.385,
+   "table": "orders",
+   "snapshot": 10,
+   "identifier": 4,
+   "kind": "COMPACT",
+   "duration_ms": 239.0000820159912,
+   "publish_ms": 105.00001907348633,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118530.197,
+   "table": "lineitem",
+   "snapshot": 11,
+   "identifier": 5,
+   "kind": "APPEND",
+   "duration_ms": 59.999942779541016,
+   "publish_ms": 81.00008964538574,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118530.197,
+   "table": "orders",
+   "snapshot": 11,
+   "identifier": 5,
+   "kind": "APPEND",
+   "duration_ms": 59.999942779541016,
+   "publish_ms": 81.00008964538574,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118530.361,
+   "table": "lineitem",
+   "snapshot": 12,
+   "identifier": 5,
+   "kind": "COMPACT",
+   "duration_ms": 223.9999771118164,
+   "publish_ms": 115.99993705749512,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118530.368,
+   "table": "orders",
+   "snapshot": 12,
+   "identifier": 5,
+   "kind": "COMPACT",
+   "duration_ms": 230.99994659423828,
+   "publish_ms": 115.00000953674316,
+   "polaris_ms": 19.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118540.179,
+   "table": "lineitem",
+   "snapshot": 13,
+   "identifier": 6,
+   "kind": "APPEND",
+   "duration_ms": 57.99984931945801,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118540.179,
+   "table": "orders",
+   "snapshot": 13,
+   "identifier": 6,
+   "kind": "APPEND",
+   "duration_ms": 57.99984931945801,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118540.356,
+   "table": "orders",
+   "snapshot": 14,
+   "identifier": 6,
+   "kind": "COMPACT",
+   "duration_ms": 234.9998950958252,
+   "publish_ms": 104.00009155273438,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118540.357,
+   "table": "lineitem",
+   "snapshot": 14,
+   "identifier": 6,
+   "kind": "COMPACT",
+   "duration_ms": 236.00006103515625,
+   "publish_ms": 102.99992561340332,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118550.2,
+   "table": "lineitem",
+   "snapshot": 15,
+   "identifier": 7,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118550.2,
+   "table": "orders",
+   "snapshot": 15,
+   "identifier": 7,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118550.376,
+   "table": "lineitem",
+   "snapshot": 16,
+   "identifier": 7,
+   "kind": "COMPACT",
+   "duration_ms": 230.99994659423828,
+   "publish_ms": 114.00008201599121,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118550.376,
+   "table": "orders",
+   "snapshot": 16,
+   "identifier": 7,
+   "kind": "COMPACT",
+   "duration_ms": 230.99994659423828,
+   "publish_ms": 113.00015449523926,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118560.22,
+   "table": "lineitem",
+   "snapshot": 17,
+   "identifier": 8,
+   "kind": "APPEND",
+   "duration_ms": 68.00007820129395,
+   "publish_ms": 89.99991416931152,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118560.221,
+   "table": "orders",
+   "snapshot": 17,
+   "identifier": 8,
+   "kind": "APPEND",
+   "duration_ms": 69.99993324279785,
+   "publish_ms": 88.99998664855957,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118560.396,
+   "table": "orders",
+   "snapshot": 18,
+   "identifier": 8,
+   "kind": "COMPACT",
+   "duration_ms": 244.99988555908203,
+   "publish_ms": 123.0001449584961,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118560.396,
+   "table": "lineitem",
+   "snapshot": 18,
+   "identifier": 8,
+   "kind": "COMPACT",
+   "duration_ms": 243.99995803833008,
+   "publish_ms": 125.0,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118570.231,
+   "table": "orders",
+   "snapshot": 19,
+   "identifier": 9,
+   "kind": "APPEND",
+   "duration_ms": 57.99984931945801,
+   "publish_ms": 84.0001106262207,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118570.232,
+   "table": "lineitem",
+   "snapshot": 19,
+   "identifier": 9,
+   "kind": "APPEND",
+   "duration_ms": 59.00001525878906,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118570.393,
+   "table": "orders",
+   "snapshot": 20,
+   "identifier": 9,
+   "kind": "COMPACT",
+   "duration_ms": 219.9997901916504,
+   "publish_ms": 105.00001907348633,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118570.396,
+   "table": "lineitem",
+   "snapshot": 20,
+   "identifier": 9,
+   "kind": "COMPACT",
+   "duration_ms": 222.99981117248535,
+   "publish_ms": 105.00001907348633,
+   "polaris_ms": 18.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118580.23,
+   "table": "lineitem",
+   "snapshot": 21,
+   "identifier": 10,
+   "kind": "APPEND",
+   "duration_ms": 59.00001525878906,
+   "publish_ms": 95.00002861022949,
+   "polaris_ms": 26.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118580.23,
+   "table": "orders",
+   "snapshot": 21,
+   "identifier": 10,
+   "kind": "APPEND",
+   "duration_ms": 59.00001525878906,
+   "publish_ms": 95.00002861022949,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118580.454,
+   "table": "orders",
+   "snapshot": 22,
+   "identifier": 10,
+   "kind": "COMPACT",
+   "duration_ms": 282.99999237060547,
+   "publish_ms": 117.00010299682617,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118580.456,
+   "table": "lineitem",
+   "snapshot": 22,
+   "identifier": 10,
+   "kind": "COMPACT",
+   "duration_ms": 285.0000858306885,
+   "publish_ms": 115.00000953674316,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118590.253,
+   "table": "lineitem",
+   "snapshot": 23,
+   "identifier": 11,
+   "kind": "APPEND",
+   "duration_ms": 68.00007820129395,
+   "publish_ms": 98.00004959106445,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118590.253,
+   "table": "orders",
+   "snapshot": 23,
+   "identifier": 11,
+   "kind": "APPEND",
+   "duration_ms": 68.00007820129395,
+   "publish_ms": 98.00004959106445,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118590.439,
+   "table": "lineitem",
+   "snapshot": 24,
+   "identifier": 11,
+   "kind": "COMPACT",
+   "duration_ms": 253.9999485015869,
+   "publish_ms": 126.00016593933105,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118590.441,
+   "table": "orders",
+   "snapshot": 24,
+   "identifier": 11,
+   "kind": "COMPACT",
+   "duration_ms": 256.0000419616699,
+   "publish_ms": 124.00007247924805,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118600.261,
+   "table": "lineitem",
+   "snapshot": 25,
+   "identifier": 12,
+   "kind": "APPEND",
+   "duration_ms": 76.99990272521973,
+   "publish_ms": 88.99998664855957,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118600.261,
+   "table": "orders",
+   "snapshot": 25,
+   "identifier": 12,
+   "kind": "APPEND",
+   "duration_ms": 76.99990272521973,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118600.442,
+   "table": "lineitem",
+   "snapshot": 26,
+   "identifier": 12,
+   "kind": "COMPACT",
+   "duration_ms": 257.9998970031738,
+   "publish_ms": 141.00003242492676,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118600.443,
+   "table": "orders",
+   "snapshot": 26,
+   "identifier": 12,
+   "kind": "COMPACT",
+   "duration_ms": 259.0000629425049,
+   "publish_ms": 136.99984550476074,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118610.272,
+   "table": "lineitem",
+   "snapshot": 27,
+   "identifier": 13,
+   "kind": "APPEND",
+   "duration_ms": 52.99997329711914,
+   "publish_ms": 82.99994468688965,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118610.273,
+   "table": "orders",
+   "snapshot": 27,
+   "identifier": 13,
+   "kind": "APPEND",
+   "duration_ms": 53.999900817871094,
+   "publish_ms": 82.0000171661377,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118610.445,
+   "table": "orders",
+   "snapshot": 28,
+   "identifier": 13,
+   "kind": "COMPACT",
+   "duration_ms": 225.9998321533203,
+   "publish_ms": 120.00012397766113,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118610.451,
+   "table": "lineitem",
+   "snapshot": 28,
+   "identifier": 13,
+   "kind": "COMPACT",
+   "duration_ms": 231.99987411499023,
+   "publish_ms": 114.00008201599121,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118620.206,
+   "table": "orders",
+   "snapshot": 29,
+   "identifier": 14,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 82.0000171661377,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118620.206,
+   "table": "lineitem",
+   "snapshot": 29,
+   "identifier": 14,
+   "kind": "APPEND",
+   "duration_ms": 54.000139236450195,
+   "publish_ms": 82.0000171661377,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118620.374,
+   "table": "orders",
+   "snapshot": 30,
+   "identifier": 14,
+   "kind": "COMPACT",
+   "duration_ms": 223.00004959106445,
+   "publish_ms": 112.99991607666016,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118620.377,
+   "table": "lineitem",
+   "snapshot": 30,
+   "identifier": 14,
+   "kind": "COMPACT",
+   "duration_ms": 225.00014305114746,
+   "publish_ms": 109.9998950958252,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118630.255,
+   "table": "lineitem",
+   "snapshot": 31,
+   "identifier": 15,
+   "kind": "APPEND",
+   "duration_ms": 81.00008964538574,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118630.255,
+   "table": "orders",
+   "snapshot": 31,
+   "identifier": 15,
+   "kind": "APPEND",
+   "duration_ms": 82.0000171661377,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118630.42,
+   "table": "lineitem",
+   "snapshot": 32,
+   "identifier": 15,
+   "kind": "COMPACT",
+   "duration_ms": 246.0000514984131,
+   "publish_ms": 128.00002098083496,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118630.42,
+   "table": "orders",
+   "snapshot": 32,
+   "identifier": 15,
+   "kind": "COMPACT",
+   "duration_ms": 246.99997901916504,
+   "publish_ms": 128.00002098083496,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118640.228,
+   "table": "lineitem",
+   "snapshot": 33,
+   "identifier": 16,
+   "kind": "APPEND",
+   "duration_ms": 70.9998607635498,
+   "publish_ms": 88.99998664855957,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118640.229,
+   "table": "orders",
+   "snapshot": 33,
+   "identifier": 16,
+   "kind": "APPEND",
+   "duration_ms": 72.00002670288086,
+   "publish_ms": 87.99982070922852,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118640.392,
+   "table": "orders",
+   "snapshot": 34,
+   "identifier": 16,
+   "kind": "COMPACT",
+   "duration_ms": 234.9998950958252,
+   "publish_ms": 118.00003051757812,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118640.393,
+   "table": "lineitem",
+   "snapshot": 34,
+   "identifier": 16,
+   "kind": "COMPACT",
+   "duration_ms": 235.99982261657715,
+   "publish_ms": 114.00008201599121,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118650.237,
+   "table": "orders",
+   "snapshot": 35,
+   "identifier": 17,
+   "kind": "APPEND",
+   "duration_ms": 60.99987030029297,
+   "publish_ms": 84.0001106262207,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118650.237,
+   "table": "lineitem",
+   "snapshot": 35,
+   "identifier": 17,
+   "kind": "APPEND",
+   "duration_ms": 60.99987030029297,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118650.393,
+   "table": "orders",
+   "snapshot": 36,
+   "identifier": 17,
+   "kind": "COMPACT",
+   "duration_ms": 216.99976921081543,
+   "publish_ms": 118.00003051757812,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118650.393,
+   "table": "lineitem",
+   "snapshot": 36,
+   "identifier": 17,
+   "kind": "COMPACT",
+   "duration_ms": 216.99976921081543,
+   "publish_ms": 117.00010299682617,
+   "polaris_ms": 19.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118660.207,
+   "table": "orders",
+   "snapshot": 37,
+   "identifier": 18,
+   "kind": "APPEND",
+   "duration_ms": 51.000118255615234,
+   "publish_ms": 82.99994468688965,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118660.207,
+   "table": "lineitem",
+   "snapshot": 37,
+   "identifier": 18,
+   "kind": "APPEND",
+   "duration_ms": 49.99995231628418,
+   "publish_ms": 82.0000171661377,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118660.364,
+   "table": "lineitem",
+   "snapshot": 38,
+   "identifier": 18,
+   "kind": "COMPACT",
+   "duration_ms": 207.0000171661377,
+   "publish_ms": 118.99995803833008,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118660.368,
+   "table": "orders",
+   "snapshot": 38,
+   "identifier": 18,
+   "kind": "COMPACT",
+   "duration_ms": 212.00013160705566,
+   "publish_ms": 115.00000953674316,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118670.248,
+   "table": "lineitem",
+   "snapshot": 39,
+   "identifier": 19,
+   "kind": "APPEND",
+   "duration_ms": 54.99982833862305,
+   "publish_ms": 93.00017356872559,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118670.248,
+   "table": "orders",
+   "snapshot": 39,
+   "identifier": 19,
+   "kind": "APPEND",
+   "duration_ms": 54.99982833862305,
+   "publish_ms": 93.00017356872559,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118670.422,
+   "table": "lineitem",
+   "snapshot": 40,
+   "identifier": 19,
+   "kind": "COMPACT",
+   "duration_ms": 228.99985313415527,
+   "publish_ms": 123.0001449584961,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118670.422,
+   "table": "orders",
+   "snapshot": 40,
+   "identifier": 19,
+   "kind": "COMPACT",
+   "duration_ms": 228.99985313415527,
+   "publish_ms": 123.0001449584961,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118680.28,
+   "table": "orders",
+   "snapshot": 41,
+   "identifier": 20,
+   "kind": "APPEND",
+   "duration_ms": 69.0000057220459,
+   "publish_ms": 88.99998664855957,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118680.281,
+   "table": "lineitem",
+   "snapshot": 41,
+   "identifier": 20,
+   "kind": "APPEND",
+   "duration_ms": 69.0000057220459,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118680.448,
+   "table": "orders",
+   "snapshot": 42,
+   "identifier": 20,
+   "kind": "COMPACT",
+   "duration_ms": 236.9999885559082,
+   "publish_ms": 133.00013542175293,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118680.448,
+   "table": "lineitem",
+   "snapshot": 42,
+   "identifier": 20,
+   "kind": "COMPACT",
+   "duration_ms": 236.00006103515625,
+   "publish_ms": 134.99999046325684,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118690.23,
+   "table": "orders",
+   "snapshot": 43,
+   "identifier": 21,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118690.23,
+   "table": "lineitem",
+   "snapshot": 43,
+   "identifier": 21,
+   "kind": "APPEND",
+   "duration_ms": 53.999900817871094,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118690.397,
+   "table": "orders",
+   "snapshot": 44,
+   "identifier": 21,
+   "kind": "COMPACT",
+   "duration_ms": 222.0001220703125,
+   "publish_ms": 118.00003051757812,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118690.397,
+   "table": "lineitem",
+   "snapshot": 44,
+   "identifier": 21,
+   "kind": "COMPACT",
+   "duration_ms": 220.99995613098145,
+   "publish_ms": 118.00003051757812,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118700.247,
+   "table": "orders",
+   "snapshot": 45,
+   "identifier": 22,
+   "kind": "APPEND",
+   "duration_ms": 56.999921798706055,
+   "publish_ms": 91.00008010864258,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118700.247,
+   "table": "lineitem",
+   "snapshot": 45,
+   "identifier": 22,
+   "kind": "APPEND",
+   "duration_ms": 55.9999942779541,
+   "publish_ms": 92.99993515014648,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118700.431,
+   "table": "orders",
+   "snapshot": 46,
+   "identifier": 22,
+   "kind": "COMPACT",
+   "duration_ms": 240.99993705749512,
+   "publish_ms": 134.99999046325684,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118700.431,
+   "table": "lineitem",
+   "snapshot": 46,
+   "identifier": 22,
+   "kind": "COMPACT",
+   "duration_ms": 240.00000953674316,
+   "publish_ms": 134.99999046325684,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118710.274,
+   "table": "orders",
+   "snapshot": 47,
+   "identifier": 23,
+   "kind": "APPEND",
+   "duration_ms": 56.999921798706055,
+   "publish_ms": 91.00008010864258,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118710.275,
+   "table": "lineitem",
+   "snapshot": 47,
+   "identifier": 23,
+   "kind": "APPEND",
+   "duration_ms": 58.00008773803711,
+   "publish_ms": 88.99998664855957,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118710.453,
+   "table": "orders",
+   "snapshot": 48,
+   "identifier": 23,
+   "kind": "COMPACT",
+   "duration_ms": 236.00006103515625,
+   "publish_ms": 131.00004196166992,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118710.453,
+   "table": "lineitem",
+   "snapshot": 48,
+   "identifier": 23,
+   "kind": "COMPACT",
+   "duration_ms": 236.00006103515625,
+   "publish_ms": 131.00004196166992,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118720.245,
+   "table": "orders",
+   "snapshot": 49,
+   "identifier": 24,
+   "kind": "APPEND",
+   "duration_ms": 70.9998607635498,
+   "publish_ms": 89.00022506713867,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118720.245,
+   "table": "lineitem",
+   "snapshot": 49,
+   "identifier": 24,
+   "kind": "APPEND",
+   "duration_ms": 70.9998607635498,
+   "publish_ms": 90.00015258789062,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118720.414,
+   "table": "orders",
+   "snapshot": 50,
+   "identifier": 24,
+   "kind": "COMPACT",
+   "duration_ms": 240.00000953674316,
+   "publish_ms": 137.00008392333984,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118720.416,
+   "table": "lineitem",
+   "snapshot": 50,
+   "identifier": 24,
+   "kind": "COMPACT",
+   "duration_ms": 241.99986457824707,
+   "publish_ms": 135.00022888183594,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118730.223,
+   "table": "orders",
+   "snapshot": 51,
+   "identifier": 25,
+   "kind": "APPEND",
+   "duration_ms": 52.99997329711914,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118730.223,
+   "table": "lineitem",
+   "snapshot": 51,
+   "identifier": 25,
+   "kind": "APPEND",
+   "duration_ms": 52.99997329711914,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118730.39,
+   "table": "lineitem",
+   "snapshot": 52,
+   "identifier": 25,
+   "kind": "COMPACT",
+   "duration_ms": 220.0000286102295,
+   "publish_ms": 130.99980354309082,
+   "polaris_ms": 20.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118730.393,
+   "table": "orders",
+   "snapshot": 52,
+   "identifier": 25,
+   "kind": "COMPACT",
+   "duration_ms": 222.99981117248535,
+   "publish_ms": 124.00007247924805,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118740.224,
+   "table": "orders",
+   "snapshot": 53,
+   "identifier": 26,
+   "kind": "APPEND",
+   "duration_ms": 55.9999942779541,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118740.224,
+   "table": "lineitem",
+   "snapshot": 53,
+   "identifier": 26,
+   "kind": "APPEND",
+   "duration_ms": 55.9999942779541,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118740.395,
+   "table": "orders",
+   "snapshot": 54,
+   "identifier": 26,
+   "kind": "COMPACT",
+   "duration_ms": 226.99999809265137,
+   "publish_ms": 134.99999046325684,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118740.395,
+   "table": "lineitem",
+   "snapshot": 54,
+   "identifier": 26,
+   "kind": "COMPACT",
+   "duration_ms": 226.99999809265137,
+   "publish_ms": 134.99999046325684,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118750.243,
+   "table": "lineitem",
+   "snapshot": 55,
+   "identifier": 27,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 91.00008010864258,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118750.243,
+   "table": "orders",
+   "snapshot": 55,
+   "identifier": 27,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 92.00000762939453,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118750.422,
+   "table": "lineitem",
+   "snapshot": 56,
+   "identifier": 27,
+   "kind": "COMPACT",
+   "duration_ms": 233.99996757507324,
+   "publish_ms": 138.0000114440918,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118750.425,
+   "table": "orders",
+   "snapshot": 56,
+   "identifier": 27,
+   "kind": "COMPACT",
+   "duration_ms": 236.9999885559082,
+   "publish_ms": 133.00013542175293,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118760.241,
+   "table": "orders",
+   "snapshot": 57,
+   "identifier": 28,
+   "kind": "APPEND",
+   "duration_ms": 69.0000057220459,
+   "publish_ms": 88.00005912780762,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118760.242,
+   "table": "lineitem",
+   "snapshot": 57,
+   "identifier": 28,
+   "kind": "APPEND",
+   "duration_ms": 69.0000057220459,
+   "publish_ms": 86.99989318847656,
+   "polaris_ms": 26.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118760.419,
+   "table": "orders",
+   "snapshot": 58,
+   "identifier": 28,
+   "kind": "COMPACT",
+   "duration_ms": 246.99997901916504,
+   "publish_ms": 143.00012588500977,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118760.422,
+   "table": "lineitem",
+   "snapshot": 58,
+   "identifier": 28,
+   "kind": "COMPACT",
+   "duration_ms": 248.99983406066895,
+   "publish_ms": 140.0001049041748,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118770.227,
+   "table": "lineitem",
+   "snapshot": 59,
+   "identifier": 29,
+   "kind": "APPEND",
+   "duration_ms": 52.99997329711914,
+   "publish_ms": 84.0001106262207,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118770.227,
+   "table": "orders",
+   "snapshot": 59,
+   "identifier": 29,
+   "kind": "APPEND",
+   "duration_ms": 52.99997329711914,
+   "publish_ms": 84.0001106262207,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118770.419,
+   "table": "orders",
+   "snapshot": 60,
+   "identifier": 29,
+   "kind": "COMPACT",
+   "duration_ms": 244.99988555908203,
+   "publish_ms": 130.00011444091797,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118770.421,
+   "table": "lineitem",
+   "snapshot": 60,
+   "identifier": 29,
+   "kind": "COMPACT",
+   "duration_ms": 246.99997901916504,
+   "publish_ms": 128.00002098083496,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118780.204,
+   "table": "lineitem",
+   "snapshot": 61,
+   "identifier": 30,
+   "kind": "APPEND",
+   "duration_ms": 48.00009727478027,
+   "publish_ms": 82.99994468688965,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118780.204,
+   "table": "orders",
+   "snapshot": 61,
+   "identifier": 30,
+   "kind": "APPEND",
+   "duration_ms": 48.00009727478027,
+   "publish_ms": 82.99994468688965,
+   "polaris_ms": 25.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118780.373,
+   "table": "lineitem",
+   "snapshot": 62,
+   "identifier": 30,
+   "kind": "COMPACT",
+   "duration_ms": 217.00000762939453,
+   "publish_ms": 160.00008583068848,
+   "polaris_ms": 19.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118780.375,
+   "table": "orders",
+   "snapshot": 62,
+   "identifier": 30,
+   "kind": "COMPACT",
+   "duration_ms": 219.00010108947754,
+   "publish_ms": 171.99993133544922,
+   "polaris_ms": 22.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118785.227,
+   "table": "lineitem",
+   "snapshot": 63,
+   "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 59.00001525878906,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 23.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118785.228,
+   "table": "orders",
+   "snapshot": 63,
+   "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 59.999942779541016,
+   "publish_ms": 85.00003814697266,
+   "polaris_ms": 24.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118785.393,
+   "table": "lineitem",
+   "snapshot": 64,
+   "identifier": 9223372036854775807,
+   "kind": "COMPACT",
+   "duration_ms": 224.99990463256836,
+   "publish_ms": 136.0001564025879,
+   "polaris_ms": 21.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797118785.393,
+   "table": "orders",
+   "snapshot": 64,
+   "identifier": 9223372036854775807,
+   "kind": "COMPACT",
+   "duration_ms": 224.99990463256836,
+   "publish_ms": 136.0001564025879,
+   "polaris_ms": 21.0
+  }
+ ],
+ "polaris": [
+  {
+   "type": "polaris_commit",
+   "t": 1797118490.348,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118490.349,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118490.538,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118490.539,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118500.866,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 50.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118500.89,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 73.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118501.214,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 40.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118501.229,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 52.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118510.335,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118510.336,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118510.51,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118510.51,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118520.303,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118520.304,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118520.49,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118520.49,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118530.278,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118530.278,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118530.477,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118530.483,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 19.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118540.267,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118540.267,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118540.46,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118540.46,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118550.285,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118550.285,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118550.489,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118550.49,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118560.31,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118560.31,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118560.519,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118560.521,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118570.315,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118570.318,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118570.498,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118570.501,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118580.325,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118580.325,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 26.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118580.571,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118580.571,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118590.351,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118590.351,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118590.565,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118590.565,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118600.347,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118600.35,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118600.58,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118600.583,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118610.355,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118610.355,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118610.565,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118610.565,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118620.288,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118620.288,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118620.487,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118620.487,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118630.341,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118630.341,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118630.548,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118630.548,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118640.317,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118640.317,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118640.507,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118640.51,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118650.321,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118650.322,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118650.51,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 19.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118650.511,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118660.289,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118660.29,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118660.483,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118660.483,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118670.341,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118670.341,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118670.545,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118670.545,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118680.369,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118680.369,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118680.581,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118680.583,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118690.318,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118690.318,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118690.515,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118690.515,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118700.338,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118700.34,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118700.566,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118700.566,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118710.364,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118710.365,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118710.584,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118710.584,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118720.334,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118720.335,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118720.551,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118720.551,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118730.308,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118730.308,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118730.517,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118730.521,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118740.31,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118740.31,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118740.53,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118740.53,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118750.334,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118750.335,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118750.558,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118750.56,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118760.329,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118760.329,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 26.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118760.562,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118760.562,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118770.311,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118770.311,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118770.549,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118770.549,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118780.287,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 25.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118780.287,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118780.533,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 19.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118780.547,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 22.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118785.313,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 24.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118785.313,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 23.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118785.529,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 21.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797118785.529,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 21.0
+  }
+ ],
+ "snapshots": {
+  "orders": {
+   "paimon": [
+    {
+     "id": 3,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118490231,
+     "watermark": 1797118489232,
+     "commitIdentifier": 1,
+     "totalRecordCount": 150494,
+     "deltaRecordCount": 494,
+     "lag_ms": 889
+    },
+    {
+     "id": 4,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118490396,
+     "watermark": 1797118489232,
+     "commitIdentifier": 1,
+     "totalRecordCount": 150099,
+     "deltaRecordCount": -395,
+     "lag_ms": 1054
+    },
+    {
+     "id": 5,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118500647,
+     "watermark": 1797118499242,
+     "commitIdentifier": 2,
+     "totalRecordCount": 151102,
+     "deltaRecordCount": 1003,
+     "lag_ms": 1305
+    },
+    {
+     "id": 6,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118500965,
+     "watermark": 1797118499242,
+     "commitIdentifier": 2,
+     "totalRecordCount": 150359,
+     "deltaRecordCount": -743,
+     "lag_ms": 1623
+    },
+    {
+     "id": 7,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118510218,
+     "watermark": 1797118509238,
+     "commitIdentifier": 3,
+     "totalRecordCount": 151359,
+     "deltaRecordCount": 1000,
+     "lag_ms": 875
+    },
+    {
+     "id": 8,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118510386,
+     "watermark": 1797118509238,
+     "commitIdentifier": 3,
+     "totalRecordCount": 150608,
+     "deltaRecordCount": -751,
+     "lag_ms": 1043
+    },
+    {
+     "id": 9,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118520187,
+     "watermark": 1797118519248,
+     "commitIdentifier": 4,
+     "totalRecordCount": 151636,
+     "deltaRecordCount": 1028,
+     "lag_ms": 845
+    },
+    {
+     "id": 10,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118520361,
+     "watermark": 1797118519248,
+     "commitIdentifier": 4,
+     "totalRecordCount": 150818,
+     "deltaRecordCount": -818,
+     "lag_ms": 1019
+    },
+    {
+     "id": 11,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118530171,
+     "watermark": 1797118529252,
+     "commitIdentifier": 5,
+     "totalRecordCount": 151787,
+     "deltaRecordCount": 969,
+     "lag_ms": 829
+    },
+    {
+     "id": 12,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118530340,
+     "watermark": 1797118529252,
+     "commitIdentifier": 5,
+     "totalRecordCount": 151038,
+     "deltaRecordCount": -749,
+     "lag_ms": 998
+    },
+    {
+     "id": 13,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118540152,
+     "watermark": 1797118539258,
+     "commitIdentifier": 6,
+     "totalRecordCount": 152028,
+     "deltaRecordCount": 990,
+     "lag_ms": 810
+    },
+    {
+     "id": 14,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118540328,
+     "watermark": 1797118539258,
+     "commitIdentifier": 6,
+     "totalRecordCount": 151303,
+     "deltaRecordCount": -725,
+     "lag_ms": 986
+    },
+    {
+     "id": 15,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118550176,
+     "watermark": 1797118549260,
+     "commitIdentifier": 7,
+     "totalRecordCount": 152322,
+     "deltaRecordCount": 1019,
+     "lag_ms": 834
+    },
+    {
+     "id": 16,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118550347,
+     "watermark": 1797118549260,
+     "commitIdentifier": 7,
+     "totalRecordCount": 151540,
+     "deltaRecordCount": -782,
+     "lag_ms": 1005
+    },
+    {
+     "id": 17,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118560189,
+     "watermark": 1797118559268,
+     "commitIdentifier": 8,
+     "totalRecordCount": 152559,
+     "deltaRecordCount": 1019,
+     "lag_ms": 847
+    },
+    {
+     "id": 18,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118560369,
+     "watermark": 1797118559268,
+     "commitIdentifier": 8,
+     "totalRecordCount": 151760,
+     "deltaRecordCount": -799,
+     "lag_ms": 1027
+    },
+    {
+     "id": 19,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118570205,
+     "watermark": 1797118569260,
+     "commitIdentifier": 9,
+     "totalRecordCount": 152742,
+     "deltaRecordCount": 982,
+     "lag_ms": 862
+    },
+    {
+     "id": 20,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118570371,
+     "watermark": 1797118569260,
+     "commitIdentifier": 9,
+     "totalRecordCount": 151975,
+     "deltaRecordCount": -767,
+     "lag_ms": 1028
+    },
+    {
+     "id": 21,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118580202,
+     "watermark": 1797118579278,
+     "commitIdentifier": 10,
+     "totalRecordCount": 153005,
+     "deltaRecordCount": 1030,
+     "lag_ms": 859
+    },
+    {
+     "id": 22,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118580424,
+     "watermark": 1797118579278,
+     "commitIdentifier": 10,
+     "totalRecordCount": 152172,
+     "deltaRecordCount": -833,
+     "lag_ms": 1081
+    },
+    {
+     "id": 23,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118590219,
+     "watermark": 1797118589274,
+     "commitIdentifier": 11,
+     "totalRecordCount": 153177,
+     "deltaRecordCount": 1005,
+     "lag_ms": 877
+    },
+    {
+     "id": 24,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118590417,
+     "watermark": 1797118589274,
+     "commitIdentifier": 11,
+     "totalRecordCount": 152389,
+     "deltaRecordCount": -788,
+     "lag_ms": 1075
+    },
+    {
+     "id": 25,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118600232,
+     "watermark": 1797118599292,
+     "commitIdentifier": 12,
+     "totalRecordCount": 153381,
+     "deltaRecordCount": 992,
+     "lag_ms": 890
+    },
+    {
+     "id": 26,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118600414,
+     "watermark": 1797118599292,
+     "commitIdentifier": 12,
+     "totalRecordCount": 152592,
+     "deltaRecordCount": -789,
+     "lag_ms": 1072
+    },
+    {
+     "id": 27,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118610247,
+     "watermark": 1797118609292,
+     "commitIdentifier": 13,
+     "totalRecordCount": 153541,
+     "deltaRecordCount": 949,
+     "lag_ms": 905
+    },
+    {
+     "id": 28,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118610420,
+     "watermark": 1797118609292,
+     "commitIdentifier": 13,
+     "totalRecordCount": 152842,
+     "deltaRecordCount": -699,
+     "lag_ms": 1078
+    },
+    {
+     "id": 29,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118620181,
+     "watermark": 1797118619304,
+     "commitIdentifier": 14,
+     "totalRecordCount": 153868,
+     "deltaRecordCount": 1026,
+     "lag_ms": 839
+    },
+    {
+     "id": 30,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118620350,
+     "watermark": 1797118619304,
+     "commitIdentifier": 14,
+     "totalRecordCount": 153059,
+     "deltaRecordCount": -809,
+     "lag_ms": 1008
+    },
+    {
+     "id": 31,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118630230,
+     "watermark": 1797118629308,
+     "commitIdentifier": 15,
+     "totalRecordCount": 154052,
+     "deltaRecordCount": 993,
+     "lag_ms": 888
+    },
+    {
+     "id": 32,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118630393,
+     "watermark": 1797118629308,
+     "commitIdentifier": 15,
+     "totalRecordCount": 153292,
+     "deltaRecordCount": -760,
+     "lag_ms": 1051
+    },
+    {
+     "id": 33,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118640200,
+     "watermark": 1797118639312,
+     "commitIdentifier": 16,
+     "totalRecordCount": 154289,
+     "deltaRecordCount": 997,
+     "lag_ms": 857
+    },
+    {
+     "id": 34,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118640368,
+     "watermark": 1797118639312,
+     "commitIdentifier": 16,
+     "totalRecordCount": 153537,
+     "deltaRecordCount": -752,
+     "lag_ms": 1025
+    },
+    {
+     "id": 35,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118650211,
+     "watermark": 1797118649320,
+     "commitIdentifier": 17,
+     "totalRecordCount": 154512,
+     "deltaRecordCount": 975,
+     "lag_ms": 868
+    },
+    {
+     "id": 36,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118650369,
+     "watermark": 1797118649320,
+     "commitIdentifier": 17,
+     "totalRecordCount": 153784,
+     "deltaRecordCount": -728,
+     "lag_ms": 1026
+    },
+    {
+     "id": 37,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118660182,
+     "watermark": 1797118659310,
+     "commitIdentifier": 18,
+     "totalRecordCount": 154785,
+     "deltaRecordCount": 1001,
+     "lag_ms": 839
+    },
+    {
+     "id": 38,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118660342,
+     "watermark": 1797118659310,
+     "commitIdentifier": 18,
+     "totalRecordCount": 154044,
+     "deltaRecordCount": -741,
+     "lag_ms": 999
+    },
+    {
+     "id": 39,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118670220,
+     "watermark": 1797118669322,
+     "commitIdentifier": 19,
+     "totalRecordCount": 155043,
+     "deltaRecordCount": 999,
+     "lag_ms": 878
+    },
+    {
+     "id": 40,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118670395,
+     "watermark": 1797118669322,
+     "commitIdentifier": 19,
+     "totalRecordCount": 154301,
+     "deltaRecordCount": -742,
+     "lag_ms": 1053
+    },
+    {
+     "id": 41,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118680245,
+     "watermark": 1797118679330,
+     "commitIdentifier": 20,
+     "totalRecordCount": 155325,
+     "deltaRecordCount": 1024,
+     "lag_ms": 903
+    },
+    {
+     "id": 42,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118680424,
+     "watermark": 1797118679330,
+     "commitIdentifier": 20,
+     "totalRecordCount": 154557,
+     "deltaRecordCount": -768,
+     "lag_ms": 1082
+    },
+    {
+     "id": 43,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118690206,
+     "watermark": 1797118689138,
+     "commitIdentifier": 21,
+     "totalRecordCount": 155578,
+     "deltaRecordCount": 1021,
+     "lag_ms": 864
+    },
+    {
+     "id": 44,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118690374,
+     "watermark": 1797118689138,
+     "commitIdentifier": 21,
+     "totalRecordCount": 154797,
+     "deltaRecordCount": -781,
+     "lag_ms": 1032
+    },
+    {
+     "id": 45,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118700221,
+     "watermark": 1797118699144,
+     "commitIdentifier": 22,
+     "totalRecordCount": 155818,
+     "deltaRecordCount": 1021,
+     "lag_ms": 879
+    },
+    {
+     "id": 46,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118700403,
+     "watermark": 1797118699144,
+     "commitIdentifier": 22,
+     "totalRecordCount": 155039,
+     "deltaRecordCount": -779,
+     "lag_ms": 1061
+    },
+    {
+     "id": 47,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118710247,
+     "watermark": 1797118709144,
+     "commitIdentifier": 23,
+     "totalRecordCount": 156023,
+     "deltaRecordCount": 984,
+     "lag_ms": 905
+    },
+    {
+     "id": 48,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118710428,
+     "watermark": 1797118709144,
+     "commitIdentifier": 23,
+     "totalRecordCount": 155258,
+     "deltaRecordCount": -765,
+     "lag_ms": 1086
+    },
+    {
+     "id": 49,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118720217,
+     "watermark": 1797118719158,
+     "commitIdentifier": 24,
+     "totalRecordCount": 156271,
+     "deltaRecordCount": 1013,
+     "lag_ms": 874
+    },
+    {
+     "id": 50,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118720390,
+     "watermark": 1797118719158,
+     "commitIdentifier": 24,
+     "totalRecordCount": 155466,
+     "deltaRecordCount": -805,
+     "lag_ms": 1047
+    },
+    {
+     "id": 51,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118730199,
+     "watermark": 1797118729158,
+     "commitIdentifier": 25,
+     "totalRecordCount": 156451,
+     "deltaRecordCount": 985,
+     "lag_ms": 856
+    },
+    {
+     "id": 52,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118730371,
+     "watermark": 1797118729158,
+     "commitIdentifier": 25,
+     "totalRecordCount": 155690,
+     "deltaRecordCount": -761,
+     "lag_ms": 1028
+    },
+    {
+     "id": 53,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118740196,
+     "watermark": 1797118739168,
+     "commitIdentifier": 26,
+     "totalRecordCount": 156710,
+     "deltaRecordCount": 1020,
+     "lag_ms": 854
+    },
+    {
+     "id": 54,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118740371,
+     "watermark": 1797118739168,
+     "commitIdentifier": 26,
+     "totalRecordCount": 155912,
+     "deltaRecordCount": -798,
+     "lag_ms": 1029
+    },
+    {
+     "id": 55,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118750217,
+     "watermark": 1797118749168,
+     "commitIdentifier": 27,
+     "totalRecordCount": 156967,
+     "deltaRecordCount": 1055,
+     "lag_ms": 875
+    },
+    {
+     "id": 56,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118750401,
+     "watermark": 1797118749168,
+     "commitIdentifier": 27,
+     "totalRecordCount": 156148,
+     "deltaRecordCount": -819,
+     "lag_ms": 1059
+    },
+    {
+     "id": 57,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118760215,
+     "watermark": 1797118759152,
+     "commitIdentifier": 28,
+     "totalRecordCount": 157163,
+     "deltaRecordCount": 1015,
+     "lag_ms": 873
+    },
+    {
+     "id": 58,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118760393,
+     "watermark": 1797118759152,
+     "commitIdentifier": 28,
+     "totalRecordCount": 156397,
+     "deltaRecordCount": -766,
+     "lag_ms": 1051
+    },
+    {
+     "id": 59,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118770205,
+     "watermark": 1797118769174,
+     "commitIdentifier": 29,
+     "totalRecordCount": 157391,
+     "deltaRecordCount": 994,
+     "lag_ms": 863
+    },
+    {
+     "id": 60,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118770397,
+     "watermark": 1797118769174,
+     "commitIdentifier": 29,
+     "totalRecordCount": 156611,
+     "deltaRecordCount": -780,
+     "lag_ms": 1055
+    },
+    {
+     "id": 61,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118780182,
+     "watermark": 1797118779202,
+     "commitIdentifier": 30,
+     "totalRecordCount": 157617,
+     "deltaRecordCount": 1006,
+     "lag_ms": 840
+    },
+    {
+     "id": 62,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118780349,
+     "watermark": 1797118779202,
+     "commitIdentifier": 30,
+     "totalRecordCount": 156840,
+     "deltaRecordCount": -777,
+     "lag_ms": 1007
+    },
+    {
+     "id": 63,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118785197,
+     "watermark": 1797118784202,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 157325,
+     "deltaRecordCount": 485,
+     "lag_ms": null
+    },
+    {
+     "id": 64,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118785367,
+     "watermark": 1797118784202,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 156939,
+     "deltaRecordCount": -386,
+     "lag_ms": null
+    }
+   ],
+   "paimon_total": 64,
+   "iceberg": [
+    {
+     "id": 3,
+     "t_ms": 1797118490231,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150000,
+     "total-files-size": 3945621
+    },
+    {
+     "id": 4,
+     "t_ms": 1797118490396,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 150099,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150099,
+     "total-files-size": 4006303
+    },
+    {
+     "id": 5,
+     "t_ms": 1797118500647,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150099,
+     "total-files-size": 4006303
+    },
+    {
+     "id": 6,
+     "t_ms": 1797118500965,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 150359,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150359,
+     "total-files-size": 4017579
+    },
+    {
+     "id": 7,
+     "t_ms": 1797118510218,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150359,
+     "total-files-size": 4017579
+    },
+    {
+     "id": 8,
+     "t_ms": 1797118510386,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 150608,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150608,
+     "total-files-size": 4025299
+    },
+    {
+     "id": 9,
+     "t_ms": 1797118520187,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150608,
+     "total-files-size": 4025299
+    },
+    {
+     "id": 10,
+     "t_ms": 1797118520361,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 150818,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150818,
+     "total-files-size": 4025218
+    },
+    {
+     "id": 11,
+     "t_ms": 1797118530171,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 150818,
+     "total-files-size": 4025218
+    },
+    {
+     "id": 12,
+     "t_ms": 1797118530340,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 151038,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151038,
+     "total-files-size": 4024438
+    },
+    {
+     "id": 13,
+     "t_ms": 1797118540152,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151038,
+     "total-files-size": 4024438
+    },
+    {
+     "id": 14,
+     "t_ms": 1797118540328,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 151303,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151303,
+     "total-files-size": 4025152
+    },
+    {
+     "id": 15,
+     "t_ms": 1797118550176,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151303,
+     "total-files-size": 4025152
+    },
+    {
+     "id": 16,
+     "t_ms": 1797118550347,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 151540,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151540,
+     "total-files-size": 4024929
+    },
+    {
+     "id": 17,
+     "t_ms": 1797118560189,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151540,
+     "total-files-size": 4024929
+    },
+    {
+     "id": 18,
+     "t_ms": 1797118560369,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 151760,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151760,
+     "total-files-size": 4024719
+    },
+    {
+     "id": 19,
+     "t_ms": 1797118570205,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151760,
+     "total-files-size": 4024719
+    },
+    {
+     "id": 20,
+     "t_ms": 1797118570371,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 151975,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151975,
+     "total-files-size": 4024071
+    },
+    {
+     "id": 21,
+     "t_ms": 1797118580202,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 151975,
+     "total-files-size": 4024071
+    },
+    {
+     "id": 22,
+     "t_ms": 1797118580424,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 152172,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152172,
+     "total-files-size": 4022893
+    },
+    {
+     "id": 23,
+     "t_ms": 1797118590219,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152172,
+     "total-files-size": 4022893
+    },
+    {
+     "id": 24,
+     "t_ms": 1797118590417,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 152389,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152389,
+     "total-files-size": 4022910
+    },
+    {
+     "id": 25,
+     "t_ms": 1797118600232,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152389,
+     "total-files-size": 4022910
+    },
+    {
+     "id": 26,
+     "t_ms": 1797118600414,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 152592,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152592,
+     "total-files-size": 4020638
+    },
+    {
+     "id": 27,
+     "t_ms": 1797118610247,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152592,
+     "total-files-size": 4020638
+    },
+    {
+     "id": 28,
+     "t_ms": 1797118610420,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 152842,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152842,
+     "total-files-size": 4020272
+    },
+    {
+     "id": 29,
+     "t_ms": 1797118620181,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 152842,
+     "total-files-size": 4020272
+    },
+    {
+     "id": 30,
+     "t_ms": 1797118620350,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 153059,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153059,
+     "total-files-size": 4018847
+    },
+    {
+     "id": 31,
+     "t_ms": 1797118630230,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153059,
+     "total-files-size": 4018847
+    },
+    {
+     "id": 32,
+     "t_ms": 1797118630393,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 153292,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153292,
+     "total-files-size": 4019850
+    },
+    {
+     "id": 33,
+     "t_ms": 1797118640200,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153292,
+     "total-files-size": 4019850
+    },
+    {
+     "id": 34,
+     "t_ms": 1797118640368,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 153537,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153537,
+     "total-files-size": 4018193
+    },
+    {
+     "id": 35,
+     "t_ms": 1797118650211,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153537,
+     "total-files-size": 4018193
+    },
+    {
+     "id": 36,
+     "t_ms": 1797118650369,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 153784,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153784,
+     "total-files-size": 4016971
+    },
+    {
+     "id": 37,
+     "t_ms": 1797118660182,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 153784,
+     "total-files-size": 4016971
+    },
+    {
+     "id": 38,
+     "t_ms": 1797118660342,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 154044,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154044,
+     "total-files-size": 4016064
+    },
+    {
+     "id": 39,
+     "t_ms": 1797118670220,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154044,
+     "total-files-size": 4016064
+    },
+    {
+     "id": 40,
+     "t_ms": 1797118670395,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 154301,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154301,
+     "total-files-size": 4015655
+    },
+    {
+     "id": 41,
+     "t_ms": 1797118680245,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154301,
+     "total-files-size": 4015655
+    },
+    {
+     "id": 42,
+     "t_ms": 1797118680424,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 154557,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154557,
+     "total-files-size": 4015582
+    },
+    {
+     "id": 43,
+     "t_ms": 1797118690206,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154557,
+     "total-files-size": 4015582
+    },
+    {
+     "id": 44,
+     "t_ms": 1797118690374,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 154797,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154797,
+     "total-files-size": 4014577
+    },
+    {
+     "id": 45,
+     "t_ms": 1797118700221,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 154797,
+     "total-files-size": 4014577
+    },
+    {
+     "id": 46,
+     "t_ms": 1797118700403,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 155039,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155039,
+     "total-files-size": 4014015
+    },
+    {
+     "id": 47,
+     "t_ms": 1797118710247,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155039,
+     "total-files-size": 4014015
+    },
+    {
+     "id": 48,
+     "t_ms": 1797118710428,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 155258,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155258,
+     "total-files-size": 4012139
+    },
+    {
+     "id": 49,
+     "t_ms": 1797118720217,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155258,
+     "total-files-size": 4012139
+    },
+    {
+     "id": 50,
+     "t_ms": 1797118720390,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 155466,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155466,
+     "total-files-size": 4010727
+    },
+    {
+     "id": 51,
+     "t_ms": 1797118730199,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155466,
+     "total-files-size": 4010727
+    },
+    {
+     "id": 52,
+     "t_ms": 1797118730371,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 155690,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155690,
+     "total-files-size": 4009439
+    },
+    {
+     "id": 53,
+     "t_ms": 1797118740196,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155690,
+     "total-files-size": 4009439
+    },
+    {
+     "id": 54,
+     "t_ms": 1797118740371,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 155912,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155912,
+     "total-files-size": 4007395
+    },
+    {
+     "id": 55,
+     "t_ms": 1797118750217,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 155912,
+     "total-files-size": 4007395
+    },
+    {
+     "id": 56,
+     "t_ms": 1797118750401,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 156148,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156148,
+     "total-files-size": 4005485
+    },
+    {
+     "id": 57,
+     "t_ms": 1797118760215,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156148,
+     "total-files-size": 4005485
+    },
+    {
+     "id": 58,
+     "t_ms": 1797118760393,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 156397,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156397,
+     "total-files-size": 4004500
+    },
+    {
+     "id": 59,
+     "t_ms": 1797118770205,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156397,
+     "total-files-size": 4004500
+    },
+    {
+     "id": 60,
+     "t_ms": 1797118770397,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 156611,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156611,
+     "total-files-size": 4002648
+    },
+    {
+     "id": 61,
+     "t_ms": 1797118780182,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156611,
+     "total-files-size": 4002648
+    },
+    {
+     "id": 62,
+     "t_ms": 1797118780349,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 156840,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156840,
+     "total-files-size": 4001100
+    },
+    {
+     "id": 63,
+     "t_ms": 1797118785197,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156840,
+     "total-files-size": 4001100
+    },
+    {
+     "id": 64,
+     "t_ms": 1797118785367,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 156939,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 156939,
+     "total-files-size": 4000258
+    }
+   ]
+  },
+  "lineitem": {
+   "paimon": [
+    {
+     "id": 3,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118490231,
+     "watermark": 1797118489158,
+     "commitIdentifier": 1,
+     "totalRecordCount": 602596,
+     "deltaRecordCount": 2024,
+     "lag_ms": 889
+    },
+    {
+     "id": 4,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118490395,
+     "watermark": 1797118489158,
+     "commitIdentifier": 1,
+     "totalRecordCount": 600983,
+     "deltaRecordCount": -1613,
+     "lag_ms": 1053
+    },
+    {
+     "id": 5,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118500647,
+     "watermark": 1797118499166,
+     "commitIdentifier": 2,
+     "totalRecordCount": 604974,
+     "deltaRecordCount": 3991,
+     "lag_ms": 1305
+    },
+    {
+     "id": 6,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118500966,
+     "watermark": 1797118499166,
+     "commitIdentifier": 2,
+     "totalRecordCount": 602035,
+     "deltaRecordCount": -2939,
+     "lag_ms": 1624
+    },
+    {
+     "id": 7,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118510218,
+     "watermark": 1797118509182,
+     "commitIdentifier": 3,
+     "totalRecordCount": 606028,
+     "deltaRecordCount": 3993,
+     "lag_ms": 875
+    },
+    {
+     "id": 8,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118510386,
+     "watermark": 1797118509182,
+     "commitIdentifier": 3,
+     "totalRecordCount": 603058,
+     "deltaRecordCount": -2970,
+     "lag_ms": 1043
+    },
+    {
+     "id": 9,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118520187,
+     "watermark": 1797118519192,
+     "commitIdentifier": 4,
+     "totalRecordCount": 607026,
+     "deltaRecordCount": 3968,
+     "lag_ms": 845
+    },
+    {
+     "id": 10,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118520361,
+     "watermark": 1797118519192,
+     "commitIdentifier": 4,
+     "totalRecordCount": 603896,
+     "deltaRecordCount": -3130,
+     "lag_ms": 1019
+    },
+    {
+     "id": 11,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118530170,
+     "watermark": 1797118529196,
+     "commitIdentifier": 5,
+     "totalRecordCount": 607921,
+     "deltaRecordCount": 4025,
+     "lag_ms": 828
+    },
+    {
+     "id": 12,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118530336,
+     "watermark": 1797118529196,
+     "commitIdentifier": 5,
+     "totalRecordCount": 604753,
+     "deltaRecordCount": -3168,
+     "lag_ms": 994
+    },
+    {
+     "id": 13,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118540151,
+     "watermark": 1797118539198,
+     "commitIdentifier": 6,
+     "totalRecordCount": 608759,
+     "deltaRecordCount": 4006,
+     "lag_ms": 809
+    },
+    {
+     "id": 14,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118540328,
+     "watermark": 1797118539198,
+     "commitIdentifier": 6,
+     "totalRecordCount": 605809,
+     "deltaRecordCount": -2950,
+     "lag_ms": 986
+    },
+    {
+     "id": 15,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118550176,
+     "watermark": 1797118549204,
+     "commitIdentifier": 7,
+     "totalRecordCount": 609788,
+     "deltaRecordCount": 3979,
+     "lag_ms": 834
+    },
+    {
+     "id": 16,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118550347,
+     "watermark": 1797118549204,
+     "commitIdentifier": 7,
+     "totalRecordCount": 606790,
+     "deltaRecordCount": -2998,
+     "lag_ms": 1005
+    },
+    {
+     "id": 17,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118560188,
+     "watermark": 1797118559208,
+     "commitIdentifier": 8,
+     "totalRecordCount": 610769,
+     "deltaRecordCount": 3979,
+     "lag_ms": 846
+    },
+    {
+     "id": 18,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118560370,
+     "watermark": 1797118559208,
+     "commitIdentifier": 8,
+     "totalRecordCount": 607674,
+     "deltaRecordCount": -3095,
+     "lag_ms": 1028
+    },
+    {
+     "id": 19,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118570205,
+     "watermark": 1797118569218,
+     "commitIdentifier": 9,
+     "totalRecordCount": 611688,
+     "deltaRecordCount": 4014,
+     "lag_ms": 862
+    },
+    {
+     "id": 20,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118570374,
+     "watermark": 1797118569218,
+     "commitIdentifier": 9,
+     "totalRecordCount": 608602,
+     "deltaRecordCount": -3086,
+     "lag_ms": 1031
+    },
+    {
+     "id": 21,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118580202,
+     "watermark": 1797118579218,
+     "commitIdentifier": 10,
+     "totalRecordCount": 612566,
+     "deltaRecordCount": 3964,
+     "lag_ms": 859
+    },
+    {
+     "id": 22,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118580427,
+     "watermark": 1797118579218,
+     "commitIdentifier": 10,
+     "totalRecordCount": 609358,
+     "deltaRecordCount": -3208,
+     "lag_ms": 1084
+    },
+    {
+     "id": 23,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118590220,
+     "watermark": 1797118589228,
+     "commitIdentifier": 11,
+     "totalRecordCount": 613350,
+     "deltaRecordCount": 3992,
+     "lag_ms": 878
+    },
+    {
+     "id": 24,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118590414,
+     "watermark": 1797118589228,
+     "commitIdentifier": 11,
+     "totalRecordCount": 610129,
+     "deltaRecordCount": -3221,
+     "lag_ms": 1072
+    },
+    {
+     "id": 25,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118600232,
+     "watermark": 1797118599232,
+     "commitIdentifier": 12,
+     "totalRecordCount": 614134,
+     "deltaRecordCount": 4005,
+     "lag_ms": 890
+    },
+    {
+     "id": 26,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118600417,
+     "watermark": 1797118599232,
+     "commitIdentifier": 12,
+     "totalRecordCount": 610947,
+     "deltaRecordCount": -3187,
+     "lag_ms": 1075
+    },
+    {
+     "id": 27,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118610249,
+     "watermark": 1797118609238,
+     "commitIdentifier": 13,
+     "totalRecordCount": 614990,
+     "deltaRecordCount": 4043,
+     "lag_ms": 907
+    },
+    {
+     "id": 28,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118610424,
+     "watermark": 1797118609238,
+     "commitIdentifier": 13,
+     "totalRecordCount": 611968,
+     "deltaRecordCount": -3022,
+     "lag_ms": 1082
+    },
+    {
+     "id": 29,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118620181,
+     "watermark": 1797118619240,
+     "commitIdentifier": 14,
+     "totalRecordCount": 615941,
+     "deltaRecordCount": 3973,
+     "lag_ms": 839
+    },
+    {
+     "id": 30,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118620354,
+     "watermark": 1797118619240,
+     "commitIdentifier": 14,
+     "totalRecordCount": 612741,
+     "deltaRecordCount": -3200,
+     "lag_ms": 1012
+    },
+    {
+     "id": 31,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118630230,
+     "watermark": 1797118629244,
+     "commitIdentifier": 15,
+     "totalRecordCount": 616745,
+     "deltaRecordCount": 4004,
+     "lag_ms": 888
+    },
+    {
+     "id": 32,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118630394,
+     "watermark": 1797118629244,
+     "commitIdentifier": 15,
+     "totalRecordCount": 613643,
+     "deltaRecordCount": -3102,
+     "lag_ms": 1052
+    },
+    {
+     "id": 33,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118640200,
+     "watermark": 1797118639250,
+     "commitIdentifier": 16,
+     "totalRecordCount": 617648,
+     "deltaRecordCount": 4005,
+     "lag_ms": 857
+    },
+    {
+     "id": 34,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118640368,
+     "watermark": 1797118639250,
+     "commitIdentifier": 16,
+     "totalRecordCount": 614670,
+     "deltaRecordCount": -2978,
+     "lag_ms": 1025
+    },
+    {
+     "id": 35,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118650210,
+     "watermark": 1797118649256,
+     "commitIdentifier": 17,
+     "totalRecordCount": 618689,
+     "deltaRecordCount": 4019,
+     "lag_ms": 867
+    },
+    {
+     "id": 36,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118650369,
+     "watermark": 1797118649256,
+     "commitIdentifier": 17,
+     "totalRecordCount": 615629,
+     "deltaRecordCount": -3060,
+     "lag_ms": 1026
+    },
+    {
+     "id": 37,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118660182,
+     "watermark": 1797118659260,
+     "commitIdentifier": 18,
+     "totalRecordCount": 619618,
+     "deltaRecordCount": 3989,
+     "lag_ms": 839
+    },
+    {
+     "id": 38,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118660340,
+     "watermark": 1797118659260,
+     "commitIdentifier": 18,
+     "totalRecordCount": 616696,
+     "deltaRecordCount": -2922,
+     "lag_ms": 997
+    },
+    {
+     "id": 39,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118670220,
+     "watermark": 1797118669262,
+     "commitIdentifier": 19,
+     "totalRecordCount": 620691,
+     "deltaRecordCount": 3995,
+     "lag_ms": 878
+    },
+    {
+     "id": 40,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118670395,
+     "watermark": 1797118669262,
+     "commitIdentifier": 19,
+     "totalRecordCount": 617720,
+     "deltaRecordCount": -2971,
+     "lag_ms": 1053
+    },
+    {
+     "id": 41,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118680247,
+     "watermark": 1797118679276,
+     "commitIdentifier": 20,
+     "totalRecordCount": 621693,
+     "deltaRecordCount": 3973,
+     "lag_ms": 905
+    },
+    {
+     "id": 42,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118680424,
+     "watermark": 1797118679276,
+     "commitIdentifier": 20,
+     "totalRecordCount": 618640,
+     "deltaRecordCount": -3053,
+     "lag_ms": 1082
+    },
+    {
+     "id": 43,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118690206,
+     "watermark": 1797118689278,
+     "commitIdentifier": 21,
+     "totalRecordCount": 622617,
+     "deltaRecordCount": 3977,
+     "lag_ms": 864
+    },
+    {
+     "id": 44,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118690374,
+     "watermark": 1797118689278,
+     "commitIdentifier": 21,
+     "totalRecordCount": 619572,
+     "deltaRecordCount": -3045,
+     "lag_ms": 1032
+    },
+    {
+     "id": 45,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118700219,
+     "watermark": 1797118699282,
+     "commitIdentifier": 22,
+     "totalRecordCount": 623538,
+     "deltaRecordCount": 3966,
+     "lag_ms": 877
+    },
+    {
+     "id": 46,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118700403,
+     "watermark": 1797118699282,
+     "commitIdentifier": 22,
+     "totalRecordCount": 620561,
+     "deltaRecordCount": -2977,
+     "lag_ms": 1061
+    },
+    {
+     "id": 47,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118710247,
+     "watermark": 1797118709288,
+     "commitIdentifier": 23,
+     "totalRecordCount": 624577,
+     "deltaRecordCount": 4016,
+     "lag_ms": 905
+    },
+    {
+     "id": 48,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118710427,
+     "watermark": 1797118709288,
+     "commitIdentifier": 23,
+     "totalRecordCount": 621396,
+     "deltaRecordCount": -3181,
+     "lag_ms": 1085
+    },
+    {
+     "id": 49,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118720215,
+     "watermark": 1797118719292,
+     "commitIdentifier": 24,
+     "totalRecordCount": 625379,
+     "deltaRecordCount": 3983,
+     "lag_ms": 872
+    },
+    {
+     "id": 50,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118720393,
+     "watermark": 1797118719292,
+     "commitIdentifier": 24,
+     "totalRecordCount": 622249,
+     "deltaRecordCount": -3130,
+     "lag_ms": 1050
+    },
+    {
+     "id": 51,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118730199,
+     "watermark": 1797118729298,
+     "commitIdentifier": 25,
+     "totalRecordCount": 626259,
+     "deltaRecordCount": 4010,
+     "lag_ms": 856
+    },
+    {
+     "id": 52,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118730367,
+     "watermark": 1797118729298,
+     "commitIdentifier": 25,
+     "totalRecordCount": 623123,
+     "deltaRecordCount": -3136,
+     "lag_ms": 1024
+    },
+    {
+     "id": 53,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118740198,
+     "watermark": 1797118739306,
+     "commitIdentifier": 26,
+     "totalRecordCount": 627102,
+     "deltaRecordCount": 3979,
+     "lag_ms": 856
+    },
+    {
+     "id": 54,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118740371,
+     "watermark": 1797118739306,
+     "commitIdentifier": 26,
+     "totalRecordCount": 623994,
+     "deltaRecordCount": -3108,
+     "lag_ms": 1029
+    },
+    {
+     "id": 55,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118750217,
+     "watermark": 1797118749304,
+     "commitIdentifier": 27,
+     "totalRecordCount": 627935,
+     "deltaRecordCount": 3941,
+     "lag_ms": 875
+    },
+    {
+     "id": 56,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118750398,
+     "watermark": 1797118749304,
+     "commitIdentifier": 27,
+     "totalRecordCount": 625006,
+     "deltaRecordCount": -2929,
+     "lag_ms": 1056
+    },
+    {
+     "id": 57,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118760216,
+     "watermark": 1797118759308,
+     "commitIdentifier": 28,
+     "totalRecordCount": 628989,
+     "deltaRecordCount": 3983,
+     "lag_ms": 874
+    },
+    {
+     "id": 58,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118760397,
+     "watermark": 1797118759308,
+     "commitIdentifier": 28,
+     "totalRecordCount": 625985,
+     "deltaRecordCount": -3004,
+     "lag_ms": 1055
+    },
+    {
+     "id": 59,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118770205,
+     "watermark": 1797118769314,
+     "commitIdentifier": 29,
+     "totalRecordCount": 629991,
+     "deltaRecordCount": 4006,
+     "lag_ms": 863
+    },
+    {
+     "id": 60,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118770400,
+     "watermark": 1797118769314,
+     "commitIdentifier": 29,
+     "totalRecordCount": 626881,
+     "deltaRecordCount": -3110,
+     "lag_ms": 1058
+    },
+    {
+     "id": 61,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118780182,
+     "watermark": 1797118779324,
+     "commitIdentifier": 30,
+     "totalRecordCount": 630873,
+     "deltaRecordCount": 3992,
+     "lag_ms": 840
+    },
+    {
+     "id": 62,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118780349,
+     "watermark": 1797118779324,
+     "commitIdentifier": 30,
+     "totalRecordCount": 627833,
+     "deltaRecordCount": -3040,
+     "lag_ms": 1007
+    },
+    {
+     "id": 63,
+     "commitKind": "APPEND",
+     "timeMillis": 1797118785197,
+     "watermark": 1797118784128,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 629829,
+     "deltaRecordCount": 1996,
+     "lag_ms": null
+    },
+    {
+     "id": 64,
+     "commitKind": "COMPACT",
+     "timeMillis": 1797118785368,
+     "watermark": 1797118784128,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 628282,
+     "deltaRecordCount": -1547,
+     "lag_ms": null
+    }
+   ],
+   "paimon_total": 64,
+   "iceberg": [
+    {
+     "id": 3,
+     "t_ms": 1797118490231,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 600572,
+     "total-files-size": 17434042
+    },
+    {
+     "id": 4,
+     "t_ms": 1797118490395,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 600983,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 600983,
+     "total-files-size": 17648703
+    },
+    {
+     "id": 5,
+     "t_ms": 1797118500647,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 600983,
+     "total-files-size": 17648703
+    },
+    {
+     "id": 6,
+     "t_ms": 1797118500966,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 602035,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 602035,
+     "total-files-size": 17695305
+    },
+    {
+     "id": 7,
+     "t_ms": 1797118510218,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 602035,
+     "total-files-size": 17695305
+    },
+    {
+     "id": 8,
+     "t_ms": 1797118510386,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 603058,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 603058,
+     "total-files-size": 17726864
+    },
+    {
+     "id": 9,
+     "t_ms": 1797118520187,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 603058,
+     "total-files-size": 17726864
+    },
+    {
+     "id": 10,
+     "t_ms": 1797118520361,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 603896,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 603896,
+     "total-files-size": 17747412
+    },
+    {
+     "id": 11,
+     "t_ms": 1797118530170,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 603896,
+     "total-files-size": 17747412
+    },
+    {
+     "id": 12,
+     "t_ms": 1797118530336,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 604753,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 604753,
+     "total-files-size": 17763751
+    },
+    {
+     "id": 13,
+     "t_ms": 1797118540151,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 604753,
+     "total-files-size": 17763751
+    },
+    {
+     "id": 14,
+     "t_ms": 1797118540328,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 605809,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 605809,
+     "total-files-size": 17790533
+    },
+    {
+     "id": 15,
+     "t_ms": 1797118550176,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 605809,
+     "total-files-size": 17790533
+    },
+    {
+     "id": 16,
+     "t_ms": 1797118550347,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 606790,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 606790,
+     "total-files-size": 17804739
+    },
+    {
+     "id": 17,
+     "t_ms": 1797118560188,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 606790,
+     "total-files-size": 17804739
+    },
+    {
+     "id": 18,
+     "t_ms": 1797118560370,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 607674,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 607674,
+     "total-files-size": 17814175
+    },
+    {
+     "id": 19,
+     "t_ms": 1797118570205,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 607674,
+     "total-files-size": 17814175
+    },
+    {
+     "id": 20,
+     "t_ms": 1797118570374,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 608602,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 608602,
+     "total-files-size": 17827078
+    },
+    {
+     "id": 21,
+     "t_ms": 1797118580202,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 608602,
+     "total-files-size": 17827078
+    },
+    {
+     "id": 22,
+     "t_ms": 1797118580427,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 609358,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 609358,
+     "total-files-size": 17841225
+    },
+    {
+     "id": 23,
+     "t_ms": 1797118590220,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 609358,
+     "total-files-size": 17841225
+    },
+    {
+     "id": 24,
+     "t_ms": 1797118590414,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 610129,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 610129,
+     "total-files-size": 17865508
+    },
+    {
+     "id": 25,
+     "t_ms": 1797118600232,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 610129,
+     "total-files-size": 17865508
+    },
+    {
+     "id": 26,
+     "t_ms": 1797118600417,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 610947,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 610947,
+     "total-files-size": 17864822
+    },
+    {
+     "id": 27,
+     "t_ms": 1797118610249,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 610947,
+     "total-files-size": 17864822
+    },
+    {
+     "id": 28,
+     "t_ms": 1797118610424,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 611968,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 611968,
+     "total-files-size": 17861593
+    },
+    {
+     "id": 29,
+     "t_ms": 1797118620181,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 611968,
+     "total-files-size": 17861593
+    },
+    {
+     "id": 30,
+     "t_ms": 1797118620354,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 612741,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 612741,
+     "total-files-size": 17877448
+    },
+    {
+     "id": 31,
+     "t_ms": 1797118630230,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 612741,
+     "total-files-size": 17877448
+    },
+    {
+     "id": 32,
+     "t_ms": 1797118630394,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 613643,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 613643,
+     "total-files-size": 17884539
+    },
+    {
+     "id": 33,
+     "t_ms": 1797118640200,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 613643,
+     "total-files-size": 17884539
+    },
+    {
+     "id": 34,
+     "t_ms": 1797118640368,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 614670,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 614670,
+     "total-files-size": 17899588
+    },
+    {
+     "id": 35,
+     "t_ms": 1797118650210,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 614670,
+     "total-files-size": 17899588
+    },
+    {
+     "id": 36,
+     "t_ms": 1797118650369,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 615629,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 615629,
+     "total-files-size": 17910550
+    },
+    {
+     "id": 37,
+     "t_ms": 1797118660182,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 615629,
+     "total-files-size": 17910550
+    },
+    {
+     "id": 38,
+     "t_ms": 1797118660340,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 616696,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 616696,
+     "total-files-size": 17925048
+    },
+    {
+     "id": 39,
+     "t_ms": 1797118670220,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 616696,
+     "total-files-size": 17925048
+    },
+    {
+     "id": 40,
+     "t_ms": 1797118670395,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 617720,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 617720,
+     "total-files-size": 17939174
+    },
+    {
+     "id": 41,
+     "t_ms": 1797118680247,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 617720,
+     "total-files-size": 17939174
+    },
+    {
+     "id": 42,
+     "t_ms": 1797118680424,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 618640,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 618640,
+     "total-files-size": 17948619
+    },
+    {
+     "id": 43,
+     "t_ms": 1797118690206,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 618640,
+     "total-files-size": 17948619
+    },
+    {
+     "id": 44,
+     "t_ms": 1797118690374,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 619572,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 619572,
+     "total-files-size": 17959831
+    },
+    {
+     "id": 45,
+     "t_ms": 1797118700219,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 619572,
+     "total-files-size": 17959831
+    },
+    {
+     "id": 46,
+     "t_ms": 1797118700403,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 620561,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 620561,
+     "total-files-size": 17971296
+    },
+    {
+     "id": 47,
+     "t_ms": 1797118710247,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 620561,
+     "total-files-size": 17971296
+    },
+    {
+     "id": 48,
+     "t_ms": 1797118710427,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 621396,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 621396,
+     "total-files-size": 17980414
+    },
+    {
+     "id": 49,
+     "t_ms": 1797118720215,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 621396,
+     "total-files-size": 17980414
+    },
+    {
+     "id": 50,
+     "t_ms": 1797118720393,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 622249,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 622249,
+     "total-files-size": 17987409
+    },
+    {
+     "id": 51,
+     "t_ms": 1797118730199,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 622249,
+     "total-files-size": 17987409
+    },
+    {
+     "id": 52,
+     "t_ms": 1797118730367,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 623123,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 623123,
+     "total-files-size": 17997841
+    },
+    {
+     "id": 53,
+     "t_ms": 1797118740198,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 623123,
+     "total-files-size": 17997841
+    },
+    {
+     "id": 54,
+     "t_ms": 1797118740371,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 623994,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 623994,
+     "total-files-size": 18007758
+    },
+    {
+     "id": 55,
+     "t_ms": 1797118750217,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 623994,
+     "total-files-size": 18007758
+    },
+    {
+     "id": 56,
+     "t_ms": 1797118750398,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 625006,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 625006,
+     "total-files-size": 18016436
+    },
+    {
+     "id": 57,
+     "t_ms": 1797118760216,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 625006,
+     "total-files-size": 18016436
+    },
+    {
+     "id": 58,
+     "t_ms": 1797118760397,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 625985,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 625985,
+     "total-files-size": 18025853
+    },
+    {
+     "id": 59,
+     "t_ms": 1797118770205,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 625985,
+     "total-files-size": 18025853
+    },
+    {
+     "id": 60,
+     "t_ms": 1797118770400,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 626881,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 626881,
+     "total-files-size": 18032098
+    },
+    {
+     "id": 61,
+     "t_ms": 1797118780182,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 626881,
+     "total-files-size": 18032098
+    },
+    {
+     "id": 62,
+     "t_ms": 1797118780349,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 627833,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 627833,
+     "total-files-size": 18045211
+    },
+    {
+     "id": 63,
+     "t_ms": 1797118785197,
+     "operation": "append",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 0,
+     "added-records": 0,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 627833,
+     "total-files-size": 18045211
+    },
+    {
+     "id": 64,
+     "t_ms": 1797118785368,
+     "operation": "replace",
+     "checkpoint": null,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-records": 628282,
+     "total-data-files": 2,
+     "total-delete-files": 0,
+     "total-equality-deletes": 0,
+     "total-position-deletes": 0,
+     "total-records": 628282,
+     "total-files-size": 18049983
+    }
+   ]
+  }
+ },
+ "markers": [
+  [
+   1,
+   1797118484304
+  ],
+  [
+   2,
+   1797118486304
+  ],
+  [
+   3,
+   1797118488304
+  ],
+  [
+   4,
+   1797118490304
+  ],
+  [
+   5,
+   1797118492304
+  ],
+  [
+   6,
+   1797118494304
+  ],
+  [
+   7,
+   1797118496304
+  ],
+  [
+   8,
+   1797118498304
+  ],
+  [
+   9,
+   1797118500304
+  ],
+  [
+   10,
+   1797118502304
+  ],
+  [
+   11,
+   1797118504304
+  ],
+  [
+   12,
+   1797118506304
+  ],
+  [
+   13,
+   1797118508304
+  ],
+  [
+   14,
+   1797118510304
+  ],
+  [
+   15,
+   1797118512304
+  ],
+  [
+   16,
+   1797118514304
+  ],
+  [
+   17,
+   1797118516304
+  ],
+  [
+   18,
+   1797118518304
+  ],
+  [
+   19,
+   1797118520304
+  ],
+  [
+   20,
+   1797118522304
+  ],
+  [
+   21,
+   1797118524304
+  ],
+  [
+   22,
+   1797118526304
+  ],
+  [
+   23,
+   1797118528304
+  ],
+  [
+   24,
+   1797118530304
+  ],
+  [
+   25,
+   1797118532304
+  ],
+  [
+   26,
+   1797118534304
+  ],
+  [
+   27,
+   1797118536304
+  ],
+  [
+   28,
+   1797118538304
+  ],
+  [
+   29,
+   1797118540304
+  ],
+  [
+   30,
+   1797118542304
+  ],
+  [
+   31,
+   1797118544304
+  ],
+  [
+   32,
+   1797118546304
+  ],
+  [
+   33,
+   1797118548304
+  ],
+  [
+   34,
+   1797118550304
+  ],
+  [
+   35,
+   1797118552304
+  ],
+  [
+   36,
+   1797118554304
+  ],
+  [
+   37,
+   1797118556304
+  ],
+  [
+   38,
+   1797118558304
+  ],
+  [
+   39,
+   1797118560304
+  ],
+  [
+   40,
+   1797118562304
+  ],
+  [
+   41,
+   1797118564304
+  ],
+  [
+   42,
+   1797118566304
+  ],
+  [
+   43,
+   1797118568304
+  ],
+  [
+   44,
+   1797118570304
+  ],
+  [
+   45,
+   1797118572304
+  ],
+  [
+   46,
+   1797118574304
+  ],
+  [
+   47,
+   1797118576304
+  ],
+  [
+   48,
+   1797118578304
+  ],
+  [
+   49,
+   1797118580304
+  ],
+  [
+   50,
+   1797118582304
+  ],
+  [
+   51,
+   1797118584304
+  ],
+  [
+   52,
+   1797118586304
+  ],
+  [
+   53,
+   1797118588304
+  ],
+  [
+   54,
+   1797118590304
+  ],
+  [
+   55,
+   1797118592304
+  ],
+  [
+   56,
+   1797118594304
+  ],
+  [
+   57,
+   1797118596304
+  ],
+  [
+   58,
+   1797118598304
+  ],
+  [
+   59,
+   1797118600304
+  ],
+  [
+   60,
+   1797118602304
+  ],
+  [
+   61,
+   1797118604304
+  ],
+  [
+   62,
+   1797118606304
+  ],
+  [
+   63,
+   1797118608304
+  ],
+  [
+   64,
+   1797118610304
+  ],
+  [
+   65,
+   1797118612304
+  ],
+  [
+   66,
+   1797118614304
+  ],
+  [
+   67,
+   1797118616304
+  ],
+  [
+   68,
+   1797118618304
+  ],
+  [
+   69,
+   1797118620304
+  ],
+  [
+   70,
+   1797118622304
+  ],
+  [
+   71,
+   1797118624304
+  ],
+  [
+   72,
+   1797118626304
+  ],
+  [
+   73,
+   1797118628304
+  ],
+  [
+   74,
+   1797118630304
+  ],
+  [
+   75,
+   1797118632304
+  ],
+  [
+   76,
+   1797118634304
+  ],
+  [
+   77,
+   1797118636304
+  ],
+  [
+   78,
+   1797118638304
+  ],
+  [
+   79,
+   1797118640304
+  ],
+  [
+   80,
+   1797118642304
+  ],
+  [
+   81,
+   1797118644304
+  ],
+  [
+   82,
+   1797118646304
+  ],
+  [
+   83,
+   1797118648304
+  ],
+  [
+   84,
+   1797118650304
+  ],
+  [
+   85,
+   1797118652304
+  ],
+  [
+   86,
+   1797118654304
+  ],
+  [
+   87,
+   1797118656304
+  ],
+  [
+   88,
+   1797118658304
+  ],
+  [
+   89,
+   1797118660304
+  ],
+  [
+   90,
+   1797118662304
+  ],
+  [
+   91,
+   1797118664304
+  ],
+  [
+   92,
+   1797118666304
+  ],
+  [
+   93,
+   1797118668304
+  ],
+  [
+   94,
+   1797118670304
+  ],
+  [
+   95,
+   1797118672304
+  ],
+  [
+   96,
+   1797118674304
+  ],
+  [
+   97,
+   1797118676304
+  ],
+  [
+   98,
+   1797118678304
+  ],
+  [
+   99,
+   1797118680304
+  ],
+  [
+   100,
+   1797118682304
+  ],
+  [
+   101,
+   1797118684304
+  ],
+  [
+   102,
+   1797118686304
+  ],
+  [
+   103,
+   1797118688304
+  ],
+  [
+   104,
+   1797118690304
+  ],
+  [
+   105,
+   1797118692304
+  ],
+  [
+   106,
+   1797118694304
+  ],
+  [
+   107,
+   1797118696304
+  ],
+  [
+   108,
+   1797118698304
+  ],
+  [
+   109,
+   1797118700304
+  ],
+  [
+   110,
+   1797118702304
+  ],
+  [
+   111,
+   1797118704304
+  ],
+  [
+   112,
+   1797118706304
+  ],
+  [
+   113,
+   1797118708304
+  ],
+  [
+   114,
+   1797118710304
+  ],
+  [
+   115,
+   1797118712304
+  ],
+  [
+   116,
+   1797118714304
+  ],
+  [
+   117,
+   1797118716304
+  ],
+  [
+   118,
+   1797118718304
+  ],
+  [
+   119,
+   1797118720304
+  ],
+  [
+   120,
+   1797118722304
+  ],
+  [
+   121,
+   1797118724304
+  ],
+  [
+   122,
+   1797118726304
+  ],
+  [
+   123,
+   1797118728304
+  ],
+  [
+   124,
+   1797118730304
+  ],
+  [
+   125,
+   1797118732304
+  ],
+  [
+   126,
+   1797118734304
+  ],
+  [
+   127,
+   1797118736304
+  ],
+  [
+   128,
+   1797118738304
+  ],
+  [
+   129,
+   1797118740304
+  ],
+  [
+   130,
+   1797118742304
+  ],
+  [
+   131,
+   1797118744304
+  ],
+  [
+   132,
+   1797118746304
+  ],
+  [
+   133,
+   1797118748304
+  ],
+  [
+   134,
+   1797118750304
+  ],
+  [
+   135,
+   1797118752304
+  ],
+  [
+   136,
+   1797118754304
+  ],
+  [
+   137,
+   1797118756304
+  ],
+  [
+   138,
+   1797118758304
+  ],
+  [
+   139,
+   1797118760304
+  ],
+  [
+   140,
+   1797118762304
+  ],
+  [
+   141,
+   1797118764304
+  ],
+  [
+   142,
+   1797118766304
+  ],
+  [
+   143,
+   1797118768304
+  ],
+  [
+   144,
+   1797118770304
+  ],
+  [
+   145,
+   1797118772304
+  ],
+  [
+   146,
+   1797118774304
+  ],
+  [
+   147,
+   1797118776304
+  ],
+  [
+   148,
+   1797118778304
+  ],
+  [
+   149,
+   1797118780304
+  ],
+  [
+   150,
+   1797118782304
+  ],
+  [
+   151,
+   1797118784302
+  ]
+ ],
+ "visibility": {
+  "lags_ms": [
+   8024,
+   6024,
+   4024,
+   12029,
+   10029,
+   8029,
+   6029,
+   4029,
+   12027,
+   10027,
+   8027,
+   6027,
+   4027,
+   12028,
+   10028,
+   8028,
+   6028,
+   4028,
+   12029,
+   10029,
+   8029,
+   6029,
+   4029,
+   12031,
+   10031,
+   8031,
+   6031,
+   4031,
+   12030,
+   10030,
+   8030,
+   6030,
+   4030,
+   12032,
+   10032,
+   8032,
+   6032,
+   4032,
+   12031,
+   10031,
+   8031,
+   6031,
+   4031,
+   12032,
+   10032,
+   8032,
+   6032,
+   4032,
+   12034,
+   10034,
+   8034,
+   6034,
+   4034,
+   12033,
+   10033,
+   8033,
+   6033,
+   4033,
+   12034,
+   10034,
+   8034,
+   6034,
+   4034,
+   12036,
+   10036,
+   8036,
+   6036,
+   4036,
+   12036,
+   10036,
+   8036,
+   6036,
+   4036,
+   12036,
+   10036,
+   8036,
+   6036,
+   4036,
+   12048,
+   10048,
+   8048,
+   6048,
+   4048,
+   12053,
+   10053,
+   8053,
+   6053,
+   4053,
+   12040,
+   10040,
+   8040,
+   6040,
+   4040,
+   12040,
+   10040,
+   8040,
+   6040,
+   4040,
+   12039,
+   10039,
+   8039,
+   6039,
+   4039,
+   12045,
+   10045,
+   8045,
+   6045,
+   4045,
+   12043,
+   10043,
+   8043,
+   6043,
+   4043,
+   12042,
+   10042,
+   8042,
+   6042,
+   4042,
+   12046,
+   10046,
+   8046,
+   6046,
+   4046,
+   12048,
+   10048,
+   8048,
+   6048,
+   4048,
+   12057,
+   10057,
+   8057,
+   6057,
+   4057,
+   12050,
+   10050,
+   8050,
+   6050,
+   4050,
+   12050,
+   10050,
+   8050,
+   6050,
+   4050,
+   12059,
+   10059,
+   8059,
+   6059,
+   4059,
+   6050,
+   4050,
+   2052
+  ],
+  "not_visible": 0,
+  "markers": 151,
+  "summary": {
+   "n": 151,
+   "median": 8034,
+   "p95": 12045,
+   "min": 2052,
+   "max": 12059,
+   "mean": 7919.960264900662
+  },
+  "final_marker_lag_ms": 2052,
+  "probe_errors": [],
+  "probe_samples": [
+   [
+    1797118484326,
+    0
+   ],
+   [
+    1797118486316,
+    0
+   ],
+   [
+    1797118488317,
+    0
+   ],
+   [
+    1797118490316,
+    0
+   ],
+   [
+    1797118492328,
+    3
+   ],
+   [
+    1797118494318,
+    3
+   ],
+   [
+    1797118496317,
+    3
+   ],
+   [
+    1797118498319,
+    3
+   ],
+   [
+    1797118500317,
+    3
+   ],
+   [
+    1797118502333,
+    8
+   ],
+   [
+    1797118504317,
+    8
+   ],
+   [
+    1797118506318,
+    8
+   ],
+   [
+    1797118508317,
+    8
+   ],
+   [
+    1797118510318,
+    8
+   ],
+   [
+    1797118512331,
+    13
+   ],
+   [
+    1797118514319,
+    13
+   ],
+   [
+    1797118516317,
+    13
+   ],
+   [
+    1797118518318,
+    13
+   ],
+   [
+    1797118520324,
+    13
+   ],
+   [
+    1797118522332,
+    18
+   ],
+   [
+    1797118524317,
+    18
+   ],
+   [
+    1797118526320,
+    18
+   ],
+   [
+    1797118528320,
+    18
+   ],
+   [
+    1797118530329,
+    18
+   ],
+   [
+    1797118532333,
+    23
+   ],
+   [
+    1797118534319,
+    23
+   ],
+   [
+    1797118536321,
+    23
+   ],
+   [
+    1797118538319,
+    23
+   ],
+   [
+    1797118540325,
+    23
+   ],
+   [
+    1797118542335,
+    28
+   ],
+   [
+    1797118544319,
+    28
+   ],
+   [
+    1797118546320,
+    28
+   ],
+   [
+    1797118548319,
+    28
+   ],
+   [
+    1797118550332,
+    28
+   ],
+   [
+    1797118552334,
+    33
+   ],
+   [
+    1797118554319,
+    33
+   ],
+   [
+    1797118556324,
+    33
+   ],
+   [
+    1797118558320,
+    33
+   ],
+   [
+    1797118560326,
+    33
+   ],
+   [
+    1797118562336,
+    38
+   ],
+   [
+    1797118564320,
+    38
+   ],
+   [
+    1797118566321,
+    38
+   ],
+   [
+    1797118568321,
+    38
+   ],
+   [
+    1797118570327,
+    38
+   ],
+   [
+    1797118572335,
+    43
+   ],
+   [
+    1797118574321,
+    43
+   ],
+   [
+    1797118576321,
+    43
+   ],
+   [
+    1797118578322,
+    43
+   ],
+   [
+    1797118580332,
+    43
+   ],
+   [
+    1797118582336,
+    48
+   ],
+   [
+    1797118584323,
+    48
+   ],
+   [
+    1797118586322,
+    48
+   ],
+   [
+    1797118588321,
+    48
+   ],
+   [
+    1797118590325,
+    48
+   ],
+   [
+    1797118592338,
+    53
+   ],
+   [
+    1797118594325,
+    53
+   ],
+   [
+    1797118596321,
+    53
+   ],
+   [
+    1797118598323,
+    53
+   ],
+   [
+    1797118600325,
+    53
+   ],
+   [
+    1797118602337,
+    58
+   ],
+   [
+    1797118604322,
+    58
+   ],
+   [
+    1797118606323,
+    58
+   ],
+   [
+    1797118608323,
+    58
+   ],
+   [
+    1797118610325,
+    58
+   ],
+   [
+    1797118612338,
+    63
+   ],
+   [
+    1797118614323,
+    63
+   ],
+   [
+    1797118616321,
+    63
+   ],
+   [
+    1797118618323,
+    63
+   ],
+   [
+    1797118620340,
+    63
+   ],
+   [
+    1797118622340,
+    68
+   ],
+   [
+    1797118624325,
+    68
+   ],
+   [
+    1797118626323,
+    68
+   ],
+   [
+    1797118628323,
+    68
+   ],
+   [
+    1797118630327,
+    68
+   ],
+   [
+    1797118632340,
+    73
+   ],
+   [
+    1797118634324,
+    73
+   ],
+   [
+    1797118636324,
+    73
+   ],
+   [
+    1797118638325,
+    73
+   ],
+   [
+    1797118640333,
+    73
+   ],
+   [
+    1797118642340,
+    78
+   ],
+   [
+    1797118644326,
+    78
+   ],
+   [
+    1797118646325,
+    78
+   ],
+   [
+    1797118648325,
+    78
+   ],
+   [
+    1797118650335,
+    78
+   ],
+   [
+    1797118652352,
+    83
+   ],
+   [
+    1797118654326,
+    83
+   ],
+   [
+    1797118656327,
+    83
+   ],
+   [
+    1797118658325,
+    83
+   ],
+   [
+    1797118660339,
+    83
+   ],
+   [
+    1797118662357,
+    88
+   ],
+   [
+    1797118664326,
+    88
+   ],
+   [
+    1797118666327,
+    88
+   ],
+   [
+    1797118668326,
+    88
+   ],
+   [
+    1797118670330,
+    88
+   ],
+   [
+    1797118672344,
+    93
+   ],
+   [
+    1797118674327,
+    93
+   ],
+   [
+    1797118676327,
+    93
+   ],
+   [
+    1797118678327,
+    93
+   ],
+   [
+    1797118680328,
+    93
+   ],
+   [
+    1797118682344,
+    98
+   ],
+   [
+    1797118684327,
+    98
+   ],
+   [
+    1797118686328,
+    98
+   ],
+   [
+    1797118688328,
+    98
+   ],
+   [
+    1797118690337,
+    98
+   ],
+   [
+    1797118692343,
+    103
+   ],
+   [
+    1797118694328,
+    103
+   ],
+   [
+    1797118696329,
+    103
+   ],
+   [
+    1797118698328,
+    103
+   ],
+   [
+    1797118700332,
+    103
+   ],
+   [
+    1797118702349,
+    108
+   ],
+   [
+    1797118704330,
+    108
+   ],
+   [
+    1797118706329,
+    108
+   ],
+   [
+    1797118708329,
+    108
+   ],
+   [
+    1797118710329,
+    108
+   ],
+   [
+    1797118712347,
+    113
+   ],
+   [
+    1797118714330,
+    113
+   ],
+   [
+    1797118716328,
+    113
+   ],
+   [
+    1797118718329,
+    113
+   ],
+   [
+    1797118720329,
+    113
+   ],
+   [
+    1797118722346,
+    118
+   ],
+   [
+    1797118724330,
+    118
+   ],
+   [
+    1797118726329,
+    118
+   ],
+   [
+    1797118728329,
+    118
+   ],
+   [
+    1797118730340,
+    118
+   ],
+   [
+    1797118732350,
+    123
+   ],
+   [
+    1797118734331,
+    123
+   ],
+   [
+    1797118736329,
+    123
+   ],
+   [
+    1797118738330,
+    123
+   ],
+   [
+    1797118740341,
+    123
+   ],
+   [
+    1797118742352,
+    128
+   ],
+   [
+    1797118744331,
+    128
+   ],
+   [
+    1797118746330,
+    128
+   ],
+   [
+    1797118748330,
+    128
+   ],
+   [
+    1797118750346,
+    128
+   ],
+   [
+    1797118752361,
+    133
+   ],
+   [
+    1797118754331,
+    133
+   ],
+   [
+    1797118756331,
+    133
+   ],
+   [
+    1797118758330,
+    133
+   ],
+   [
+    1797118760343,
+    133
+   ],
+   [
+    1797118762354,
+    138
+   ],
+   [
+    1797118764332,
+    138
+   ],
+   [
+    1797118766333,
+    138
+   ],
+   [
+    1797118768331,
+    138
+   ],
+   [
+    1797118770342,
+    138
+   ],
+   [
+    1797118772354,
+    143
+   ],
+   [
+    1797118774332,
+    143
+   ],
+   [
+    1797118776333,
+    143
+   ],
+   [
+    1797118778332,
+    143
+   ],
+   [
+    1797118780347,
+    143
+   ],
+   [
+    1797118782363,
+    148
+   ],
+   [
+    1797118784334,
+    148
+   ],
+   [
+    1797118786354,
+    151
+   ],
+   [
+    1797118788333,
+    151
+   ],
+   [
+    1797118790332,
+    151
+   ]
+  ]
+ },
+ "kafka_check": {
+  "sent": {
+   "pib.b-c10-fc1-1797118423.orders": "4239db620ee1eed44487e987260919a8cb76c7cf6d39b31b1506615b5a3b20d2",
+   "pib.b-c10-fc1-1797118423.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
+  },
+  "read": {
+   "pib.b-c10-fc1-1797118423.orders": "4239db620ee1eed44487e987260919a8cb76c7cf6d39b31b1506615b5a3b20d2",
+   "pib.b-c10-fc1-1797118423.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
+  },
+  "ok": true
+ },
+ "layout_after_stream": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "data": {
+    "files": 260,
+    "bytes": 710418035
+   },
+   "paimon_manifest": {
+    "files": 144,
+    "bytes": 378895
+   },
+   "paimon_manifest_list": {
+    "files": 280,
+    "bytes": 364774
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 10096
+   },
+   "paimon_snapshot": {
+    "files": 156,
+    "bytes": 92417
+   }
+  },
+  "iceberg_view": {
+   "iceberg_metadata_json": {
+    "files": 32,
+    "bytes": 352549
+   },
+   "iceberg_manifest": {
+    "files": 132,
+    "bytes": 307151
+   },
+   "iceberg_manifest_list": {
+    "files": 140,
+    "bytes": 248212
+   }
+  }
+ },
+ "layout_after_stream_total": {
+  "files": 1153,
+  "bytes": 712172129
+ },
+ "layout_by_table_after_stream": {
+  "orders": {
+   "data": {
+    "files": 126,
+    "bytes": 129363749
+   },
+   "paimon_manifest": {
+    "files": 66,
+    "bytes": 174238
+   },
+   "paimon_manifest_list": {
+    "files": 128,
+    "bytes": 167594
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1360
+   },
+   "paimon_snapshot": {
+    "files": 66,
+    "bytes": 42133
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 151625
+   },
+   "iceberg_manifest": {
+    "files": 63,
+    "bytes": 145159
+   },
+   "iceberg_manifest_list": {
+    "files": 64,
+    "bytes": 114995
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 126,
+    "bytes": 576069490
+   },
+   "paimon_manifest": {
+    "files": 66,
+    "bytes": 176313
+   },
+   "paimon_manifest_list": {
+    "files": 128,
+    "bytes": 167497
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1904
+   },
+   "paimon_snapshot": {
+    "files": 66,
+    "bytes": 42178
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 154069
+   },
+   "iceberg_manifest": {
+    "files": 63,
+    "bytes": 148948
+   },
+   "iceberg_manifest_list": {
+    "files": 64,
+    "bytes": 115611
+   }
+  }
+ },
+ "small_data_files": {
+  "paimon": {
+   "data_files": 260,
+   "small": 130,
+   "limit_bytes": 1048576
+  },
+  "iceberg_view": {
+   "data_files": 0,
+   "small": 0,
+   "limit_bytes": 1048576
+  }
+ },
+ "validity": {
+  "rule": "2026-12-12 frozen (thresholds set 15:05)",
+  "valid": true,
+  "judgeable": true,
+  "reasons": [],
+  "stack_max_shares": {
+   "memory_some": 0.0001,
+   "cpu_some": 0.0029,
+   "io_some": 0.0011,
+   "paging_per_s": 0.0
+  },
+  "host_context": {
+   "host_psi": {
+    "memory_some": 0.0001,
+    "memory_full": 0.0001,
+    "io_some": 0.003,
+    "io_full": 0.0027,
+    "cpu_some": 0.0131,
+    "cpu_full": 0.0
+   },
+   "host_paging_per_s": {
+    "pswpin": 6.4,
+    "pswpout": 0.0
+   },
+   "foreign_cores": 0.549328559529177
+  }
+ },
+ "interference": false,
+ "verify": {
+  "flink-paimon": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "654549",
+     "280000",
+     "160000",
+     "411663",
+     "507335",
+     "151400",
+     "28189920.00",
+     "270090"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "80000",
+    "fingerprint": [
+     "80000",
+     "800040000",
+     "40040000",
+     "400058028",
+     "39975583.86",
+     "9878649"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "1000",
+    "fingerprint": [
+     "1000",
+     "500500",
+     "18000",
+     "25207",
+     "12093",
+     "15000",
+     "4473304.51",
+     "62040"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "15000",
+    "fingerprint": [
+     "15000",
+     "112507500",
+     "270000",
+     "378547",
+     "179133",
+     "225000",
+     "67057463.91",
+     "134902",
+     "1091408"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "156938",
+    "fingerprint": [
+     "156938",
+     "51300598524",
+     "1176616103",
+     "156938",
+     "22407611645.79",
+     "116492217508",
+     "1269864",
+     "2354070",
+     "0",
+     "6781814"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "628282",
+    "fingerprint": [
+     "628282",
+     "205353869535",
+     "6285423787",
+     "314546551",
+     "1885386",
+     "16028975.00",
+     "22654904995.72",
+     "31454.62",
+     "25157.20",
+     "628282",
+     "628282",
+     "466401483018",
+     "466400209977",
+     "466410802650",
+     "7810301",
+     "2676076",
+     "15863001"
+    ]
+   },
+   "all_ok": true
+  },
+  "all_ok": true
+ },
+ "iceberg_view_check": {
+  "duckdb": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "654549",
+     "280000",
+     "160000",
+     "411663",
+     "507335",
+     "151400",
+     "28189920.00",
+     "270090"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "80000",
+    "fingerprint": [
+     "80000",
+     "800040000",
+     "40040000",
+     "400058028",
+     "39975583.86",
+     "9878649"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "1000",
+    "fingerprint": [
+     "1000",
+     "500500",
+     "18000",
+     "25207",
+     "12093",
+     "15000",
+     "4473304.51",
+     "62040"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "15000",
+    "fingerprint": [
+     "15000",
+     "112507500",
+     "270000",
+     "378547",
+     "179133",
+     "225000",
+     "67057463.91",
+     "134902",
+     "1091408"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "156938",
+    "fingerprint": [
+     "156938",
+     "51300598524",
+     "1176616103",
+     "156938",
+     "22407611645.79",
+     "116492217508",
+     "1269864",
+     "2354070",
+     "0",
+     "6781814"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "628282",
+    "fingerprint": [
+     "628282",
+     "205353869535",
+     "6285423787",
+     "314546551",
+     "1885386",
+     "16028975.00",
+     "22654904995.72",
+     "31454.62",
+     "25157.20",
+     "628282",
+     "628282",
+     "466401483018",
+     "466400209977",
+     "466410802650",
+     "7810301",
+     "2676076",
+     "15863001"
+    ]
+   },
+   "all_ok": true,
+   "read_s": {
+    "part": 0.01,
+    "partsupp": 0.02,
+    "region": 0.0,
+    "nation": 0.0,
+    "supplier": 0.0,
+    "customer": 0.01,
+    "orders": 0.03,
+    "lineitem": 0.08,
+    "wall_with_startup": 0.57
+   },
+   "host_gate": {
+    "available_mb": 5153,
+    "psi_memory_some_avg60": 0.01,
+    "paging_per_s": {
+     "pswpin": 15.2,
+     "pswpout": 0.0
+    },
+    "disk_free_gb": 55.1,
+    "swap_free_mb": 9116,
+    "need_mb": 3000,
+    "at_first_check": {
+     "available_mb": 5153,
+     "psi_memory_some_avg60": 0.01,
+     "paging_per_s": {
+      "pswpin": 15.2,
+      "pswpout": 0.0
+     },
+     "disk_free_gb": 55.1,
+     "swap_free_mb": 9116,
+     "need_mb": 3000
+    },
+    "waited_s": 30.0
+   }
+  },
+  "all_ok": true
+ },
+ "stack_watch": {
+  "stopped": [],
+  "oom_kills": {}
+ },
+ "finished": "2026-12-12T23:40:37"
+}

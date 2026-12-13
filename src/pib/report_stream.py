@@ -286,6 +286,8 @@ def render(runs_dir: Path, out_dir: Path) -> None:
         plt.close(fig)
     if live:
         write_csv(out_dir / "stream_sweep_summary.csv", summary_table(live, SWEEP_KEYS))
+    # the sweep charts compare checkpoint intervals; with one interval they say nothing (see phase2_*.png)
+    if len({r["checkpoint_s"] for r in live}) > 1:
         fig, axs = plt.subplots(2, 3, figsize=(15, 8))
         _sweep_panel(axs[0][0], live, "commit_ms_median", "ms (median per commit)", "Commit duration")
         _sweep_panel(

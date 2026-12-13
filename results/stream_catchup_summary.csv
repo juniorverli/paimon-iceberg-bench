@@ -1,0 +1,4 @@
+mode,config,checkpoint_s,runs,events_per_s_median,events_per_s_min,events_per_s_max,job_s_median,job_s_min,job_s_max,commit_ms_median_median,commit_ms_median_min,commit_ms_median_max,checkpoint_ms_median_median,checkpoint_ms_median_min,checkpoint_ms_median_max,polaris_commit_ms_median_median,polaris_commit_ms_median_min,polaris_commit_ms_median_max,verified,interference_runs
+catchup,"A: Paimon, fc=default",10,3,70159.02712815716,64405.324173465,96587.25048293626,2.138,1.553,2.329,86.50004863739014,45.00007629394531,94.99990940093994,40,10,42,,,,True,0
+catchup,"B: Paimon + Iceberg view, fc=1",10,3,46196.48906683092,42063.93718452047,64322.469982847346,3.247,2.332,3.566,313.0000829696655,238.0000352859497,445.0000524520874,6,5,45,15.0,15.0,18.0,True,0
+catchup,C: Iceberg,10,3,95663.26530612244,71564.8854961832,101626.0162601626,1.568,1.476,2.096,102.0,96.0,115.5,18,15,37,9.5,9.0,9.5,True,0

@@ -15,7 +15,8 @@ import matplotlib.pyplot as plt
 
 from . import config
 
-COLORS = {"A": "#4c78a8", "B": "#f58518", "C": "#54a24b"}
+# first three slots of the dataviz reference palette (they validate all-pairs for colour-vision deficiency)
+COLORS = {"A": "#257de0", "B": "#f47230", "C": "#00b894"}
 LABEL = config.VARIANT_LABELS
 
 
@@ -307,6 +308,9 @@ def render(runs_dir: Path, out_dir: Path) -> None:
     except ImportError:
         return
     report_stream.render(runs_dir, out_dir)
+    from . import report_phase2
+
+    report_phase2.render(runs_dir, out_dir)
 
 
 def _f(x, nd=1, none="n/a"):

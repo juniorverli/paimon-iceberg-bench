@@ -1,0 +1,1305 @@
+{
+ "phase": "stream",
+ "spec": {
+  "variant": "C",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 0.1,
+  "paimon_buckets": 2,
+  "pk": true
+ },
+ "run_id": "c-c10",
+ "mode": "catchup",
+ "rep": 3,
+ "stream": {
+  "seed": 42,
+  "n_events": 150000,
+  "mix_update": 0.7,
+  "mix_insert": 0.2,
+  "mix_delete": 0.1,
+  "skew": "uniform",
+  "lineitem_update_share": 0.8,
+  "sf": 0.1
+ },
+ "stream_id": "sf0_1-s42-n150000-70_20_10-uniform",
+ "rate": null,
+ "n_events": 150000,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 15421,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 60.1
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    1.09912109375,
+    1.654296875,
+    1.923828125
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi        10Gi       1.9Gi       721Mi       3.5Gi       4.3Gi\nSwap:           11Gi       7.9Gi       3.7Gi",
+   "meminfo_mb": {
+    "MemTotal": 15421,
+    "MemAvailable": 4398,
+    "SwapTotal": 11806,
+    "SwapFree": 3757
+   },
+   "swap_pages": {
+    "pswpin": 3459512,
+    "pswpout": 6746642
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 7 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 44.0,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Full",
+      "capacity": "100"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 4383
+  },
+  "end": {
+   "load_avg": [
+    0.9150390625,
+    1.55859375,
+    1.88330078125
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            15Gi        10Gi       1.7Gi       721Mi       3.6Gi       4.2Gi\nSwap:           11Gi       7.9Gi       3.7Gi",
+   "meminfo_mb": {
+    "MemTotal": 15421,
+    "MemAvailable": 4297,
+    "SwapTotal": 11806,
+    "SwapFree": 3759
+   },
+   "swap_pages": {
+    "pswpin": 3460118,
+    "pswpout": 6746642
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 7 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 44.1,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Full",
+      "capacity": "100"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 4260
+  }
+ },
+ "started": "2026-12-13T02:06:47",
+ "memory_gate": {
+  "available_mb": 4432,
+  "psi_memory_some_avg60": 0.0,
+  "paging_per_s": {
+   "pswpin": 257.7,
+   "pswpout": 0.0
+  },
+  "disk_free_gb": 60.1,
+  "swap_free_mb": 3757,
+  "need_mb": 1000,
+  "at_first_check": {
+   "available_mb": 4432,
+   "psi_memory_some_avg60": 0.0,
+   "paging_per_s": {
+    "pswpin": 257.7,
+    "pswpout": 0.0
+   },
+   "disk_free_gb": 60.1,
+   "swap_free_mb": 3757,
+   "need_mb": 1000
+  },
+  "waited_s": 30.0,
+  "tm_configured_mb": 2048,
+  "tm_current_mb": 2164,
+  "flink_restarted": null,
+  "stack_memory": {
+   "pib-kafka-1": {
+    "max_mb": 640,
+    "swap_max_mb": 0,
+    "current_mb": 314,
+    "swap_current_mb": 0
+   },
+   "pib-rustfs-1": {
+    "max_mb": 256,
+    "swap_max_mb": 0,
+    "current_mb": 195,
+    "swap_current_mb": 0
+   },
+   "pib-flink-jobmanager-1": {
+    "max_mb": 1152,
+    "swap_max_mb": 0,
+    "current_mb": 758,
+    "swap_current_mb": 0
+   },
+   "pib-flink-taskmanager-1": {
+    "max_mb": 2560,
+    "swap_max_mb": 0,
+    "current_mb": 2218,
+    "swap_current_mb": 0
+   },
+   "pib-polaris-1": {
+    "max_mb": 512,
+    "swap_max_mb": 0,
+    "current_mb": 419,
+    "swap_current_mb": 0
+   }
+  }
+ },
+ "flink_tm": [
+  {
+   "slots": 4,
+   "frameworkHeap": 134217728,
+   "taskHeap": 1178431648,
+   "frameworkOffHeap": 134217728,
+   "taskOffHeap": 0,
+   "networkMemory": 134217728,
+   "managedMemory": 83214992,
+   "jvmMetaspace": 268435456,
+   "jvmOverhead": 214748368,
+   "totalFlinkMemory": 1664299824,
+   "totalProcessMemory": 2147483648
+  }
+ ],
+ "input": {
+  "tpch": "duckdb 1.5.6 tpch sf=0.1",
+  "csv_bytes": {
+   "customer": 2441114,
+   "lineitem": 75448140,
+   "nation": 2199,
+   "orders": 17043122,
+   "part": 2451090,
+   "partsupp": 11648193,
+   "region": 384,
+   "supplier": 140625
+  },
+  "stream_events_sha256": "a73b21c84d989968b24ac67be93f3dc1dd189dedc28dc85aea36c25a27c6c528",
+  "stream_params": {
+   "seed": 42,
+   "n_events": 150000,
+   "mix_update": 0.7,
+   "mix_insert": 0.2,
+   "mix_delete": 0.1,
+   "skew": "uniform",
+   "lineitem_update_share": 0.8,
+   "sf": 0.1,
+   "event_counts": {
+    "lineitem:u": 38213,
+    "orders:c": 13724,
+    "lineitem:c": 54703,
+    "lineitem:d": 26993,
+    "orders:d": 6786,
+    "orders:u": 9581
+   }
+  }
+ },
+ "catalog_start": {
+  "namespace_existed": false,
+  "tables": [],
+  "objects_under_prefixes": 0
+ },
+ "initial_load": {
+  "wall_s": 14.197941780090332,
+  "job_seconds_sum": 6.067
+ },
+ "layout_after_load": {
+  "iceberg": {
+   "data": {
+    "files": 16,
+    "bytes": 23596301
+   },
+   "iceberg_metadata_json": {
+    "files": 16,
+    "bytes": 30452
+   },
+   "iceberg_manifest": {
+    "files": 8,
+    "bytes": 61932
+   },
+   "iceberg_manifest_list": {
+    "files": 8,
+    "bytes": 35702
+   }
+  }
+ },
+ "kafka_records": {
+  "orders": 30091,
+  "lineitem": 119909
+ },
+ "cpu": {
+  "wall_s": 8.566873550415039,
+  "host_cores": 1.7742762176364335,
+  "pib_cores": 1.5803948687142784,
+  "foreign_cores": 0.19388134892215508,
+  "psi": {
+   "memory_some": 0.0001,
+   "memory_full": 0.0001,
+   "io_some": 0.0164,
+   "io_full": 0.0152,
+   "cpu_some": 0.0109,
+   "cpu_full": 0.0
+  },
+  "paging_per_s": {
+   "pswpin": 1.9,
+   "pswpout": 0.0
+  },
+  "stack_paging_per_s": 0.0,
+  "stack_paging_by_container": {
+   "pib-kafka-1": 0.0,
+   "pib-rustfs-1": 0.0,
+   "pib-flink-jobmanager-1": 0.0,
+   "pib-flink-taskmanager-1": 0.0,
+   "pib-polaris-1": 0.0
+  },
+  "stack_psi": {
+   "pib-kafka-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0338,
+    "io_full": 0.0326,
+    "cpu_some": 0.0022,
+    "cpu_full": 0.0009
+   },
+   "pib-rustfs-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0001,
+    "io_full": 0.0001,
+    "cpu_some": 0.0007,
+    "cpu_full": 0.0006
+   },
+   "pib-flink-jobmanager-1": {
+    "memory_some": 0.0001,
+    "memory_full": 0.0001,
+    "io_some": 0.0008,
+    "io_full": 0.0008,
+    "cpu_some": 0.0032,
+    "cpu_full": 0.0016
+   },
+   "pib-flink-taskmanager-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0001,
+    "io_full": 0.0001,
+    "cpu_some": 0.0021,
+    "cpu_full": 0.0011
+   },
+   "pib-polaris-1": {
+    "memory_some": 0.0,
+    "memory_full": 0.0,
+    "io_some": 0.0,
+    "io_full": 0.0,
+    "cpu_some": 0.0006,
+    "cpu_full": 0.0005
+   }
+  },
+  "stack_memory_some_max": 0.0001,
+  "busy": false
+ },
+ "swap_during_stream": {
+  "pswpin": 16,
+  "pswpout": 0
+ },
+ "job": {
+  "job_id": "c59135e28315d577f0a9452816991cb5",
+  "name": "pib-stream-c-c10",
+  "state": "FINISHED",
+  "duration_ms": 1476,
+  "start_ms": 1797127662878,
+  "end_ms": 1797127664354,
+  "vertices": [
+   {
+    "name": "Source: k_orders[1] -> Calc[2] -> ConstraintEnforcer[3]",
+    "role": "source",
+    "start_ms": 1797127662967,
+    "end_ms": 1797127664084,
+    "duration_ms": 1117,
+    "parallelism": 2,
+    "read_records": 30091,
+    "write_records": 39672,
+    "read_bytes": 10304723,
+    "write_bytes": 5519670
+   },
+   {
+    "name": "Source: k_lineitem[4] -> Calc[5] -> ConstraintEnforcer[6]",
+    "role": "source",
+    "start_ms": 1797127662967,
+    "end_ms": 1797127664349,
+    "duration_ms": 1382,
+    "parallelism": 2,
+    "read_records": 119909,
+    "write_records": 158122,
+    "read_bytes": 63075124,
+    "write_bytes": 29674942
+   },
+   {
+    "name": "IcebergStreamWriter",
+    "role": "writer",
+    "start_ms": 1797127662967,
+    "end_ms": 1797127664090,
+    "duration_ms": 1123,
+    "parallelism": 2,
+    "read_records": 39672,
+    "write_records": 2,
+    "read_bytes": 5519874,
+    "write_bytes": 4338
+   },
+   {
+    "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf0_1.orders: Writer",
+    "role": "committer",
+    "start_ms": 1797127662967,
+    "end_ms": 1797127664090,
+    "duration_ms": 1123,
+    "parallelism": 1,
+    "read_records": 2,
+    "write_records": 0,
+    "read_bytes": 4440,
+    "write_bytes": 0
+   },
+   {
+    "name": "IcebergStreamWriter",
+    "role": "writer",
+    "start_ms": 1797127662967,
+    "end_ms": 1797127664354,
+    "duration_ms": 1387,
+    "parallelism": 2,
+    "read_records": 158122,
+    "write_records": 2,
+    "read_bytes": 29675146,
+    "write_bytes": 5348
+   },
+   {
+    "name": "IcebergFilesCommitter -> IcebergSink tgt.r_c_c10_sf0_1.lineitem: Writer",
+    "role": "committer",
+    "start_ms": 1797127662967,
+    "end_ms": 1797127664354,
+    "duration_ms": 1387,
+    "parallelism": 1,
+    "read_records": 2,
+    "write_records": 0,
+    "read_bytes": 5450,
+    "write_bytes": 0
+   }
+  ]
+ },
+ "checkpoints": {
+  "counts": {
+   "restored": 0,
+   "total": 1,
+   "in_progress": 0,
+   "completed": 1,
+   "failed": 0
+  },
+  "history": [
+   {
+    "id": 1,
+    "status": "COMPLETED",
+    "trigger_ms": 1797127664037,
+    "e2e_ms": 18,
+    "state_bytes": 2478,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   }
+  ]
+ },
+ "replay_end_ms": 1797127664040,
+ "throughput": {
+  "job_duration_s": 1.476,
+  "events": 150000,
+  "events_per_s": 101626.0162601626,
+  "drain_after_replay_s": null
+ },
+ "commits": [
+  {
+   "type": "iceberg_commit",
+   "t": 1797127663.548,
+   "table": "orders",
+   "checkpoint": 9223372036854775807,
+   "op": "rowDelta",
+   "duration_ms": 104.0,
+   "data_files": 2,
+   "data_records": 23305,
+   "data_bytes": 368481,
+   "delete_files": 4,
+   "delete_records": 30091,
+   "delete_bytes": 88041
+  },
+  {
+   "type": "iceberg_commit",
+   "t": 1797127664.023,
+   "table": "lineitem",
+   "checkpoint": 9223372036854775807,
+   "op": "rowDelta",
+   "duration_ms": 100.0,
+   "data_files": 2,
+   "data_records": 92916,
+   "data_bytes": 2137781,
+   "delete_files": 4,
+   "delete_records": 119909,
+   "delete_bytes": 456897
+  }
+ ],
+ "polaris": [
+  {
+   "type": "polaris_commit",
+   "t": 1797127663.536,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 10.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797127664.013,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 9.0
+  }
+ ],
+ "snapshots": {
+  "orders": {
+   "iceberg": [
+    {
+     "id": 6341633418302240640,
+     "t_ms": 1797127663526,
+     "operation": "overwrite",
+     "checkpoint": 9223372036854775807,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-delete-files": 4,
+     "added-records": 23305,
+     "total-data-files": 4,
+     "total-delete-files": 4,
+     "total-equality-deletes": 29263,
+     "total-position-deletes": 828,
+     "total-records": 173305,
+     "total-files-size": 4133200
+    }
+   ]
+  },
+  "lineitem": {
+   "iceberg": [
+    {
+     "id": 481332617861369291,
+     "t_ms": 1797127664003,
+     "operation": "overwrite",
+     "checkpoint": 9223372036854775807,
+     "lag_ms": null,
+     "added-data-files": 2,
+     "added-delete-files": 4,
+     "added-records": 92916,
+     "total-data-files": 4,
+     "total-delete-files": 4,
+     "total-equality-deletes": 116474,
+     "total-position-deletes": 3435,
+     "total-records": 693488,
+     "total-files-size": 17942833
+    }
+   ]
+  }
+ },
+ "kafka_check": {
+  "sent": {
+   "pib.c-c10-1797127606.orders": "8713d4c3706f58864e9de9f87512ba592adf1ef72f72990ea5d24360abea18ac",
+   "pib.c-c10-1797127606.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
+  },
+  "read": {
+   "pib.c-c10-1797127606.orders": "8713d4c3706f58864e9de9f87512ba592adf1ef72f72990ea5d24360abea18ac",
+   "pib.c-c10-1797127606.lineitem": "e6015e7b192159c2079301b649c8cca62d5a5dd9a829a8ceff3c93c2a4e84bea"
+  },
+  "ok": true
+ },
+ "layout_after_stream": {
+  "iceberg": {
+   "data": {
+    "files": 28,
+    "bytes": 26647501
+   },
+   "iceberg_metadata_json": {
+    "files": 18,
+    "bytes": 38840
+   },
+   "iceberg_manifest": {
+    "files": 12,
+    "bytes": 94071
+   },
+   "iceberg_manifest_list": {
+    "files": 10,
+    "bytes": 44836
+   }
+  }
+ },
+ "layout_after_stream_total": {
+  "files": 68,
+  "bytes": 26825248
+ },
+ "layout_by_table_after_stream": {
+  "orders": {
+   "data": {
+    "files": 8,
+    "bytes": 4133200
+   },
+   "iceberg_metadata_json": {
+    "files": 3,
+    "bytes": 7951
+   },
+   "iceberg_manifest": {
+    "files": 3,
+    "bytes": 23344
+   },
+   "iceberg_manifest_list": {
+    "files": 2,
+    "bytes": 9031
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 8,
+    "bytes": 17942833
+   },
+   "iceberg_metadata_json": {
+    "files": 3,
+    "bytes": 9363
+   },
+   "iceberg_manifest": {
+    "files": 3,
+    "bytes": 25121
+   },
+   "iceberg_manifest_list": {
+    "files": 2,
+    "bytes": 9035
+   }
+  }
+ },
+ "small_data_files": {
+  "iceberg": {
+   "data_files": 28,
+   "small": 20,
+   "limit_bytes": 1048576
+  }
+ },
+ "validity": {
+  "rule": "2026-12-12 frozen (thresholds set 15:05)",
+  "valid": true,
+  "judgeable": true,
+  "reasons": [],
+  "stack_max_shares": {
+   "memory_some": 0.0001,
+   "cpu_some": 0.0032,
+   "io_some": 0.0338,
+   "paging_per_s": 0.0
+  },
+  "host_context": {
+   "host_psi": {
+    "memory_some": 0.0001,
+    "memory_full": 0.0001,
+    "io_some": 0.0164,
+    "io_full": 0.0152,
+    "cpu_some": 0.0109,
+    "cpu_full": 0.0
+   },
+   "host_paging_per_s": {
+    "pswpin": 1.9,
+    "pswpout": 0.0
+   },
+   "foreign_cores": 0.19388134892215508
+  }
+ },
+ "interference": false,
+ "verify": {
+  "flink-iceberg": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "654549",
+     "280000",
+     "160000",
+     "411663",
+     "507335",
+     "151400",
+     "28189920.00",
+     "270090"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "80000",
+    "fingerprint": [
+     "80000",
+     "800040000",
+     "40040000",
+     "400058028",
+     "39975583.86",
+     "9878649"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "1000",
+    "fingerprint": [
+     "1000",
+     "500500",
+     "18000",
+     "25207",
+     "12093",
+     "15000",
+     "4473304.51",
+     "62040"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "15000",
+    "fingerprint": [
+     "15000",
+     "112507500",
+     "270000",
+     "378547",
+     "179133",
+     "225000",
+     "67057463.91",
+     "134902",
+     "1091408"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "156938",
+    "fingerprint": [
+     "156938",
+     "51300598524",
+     "1176616103",
+     "156938",
+     "22407611645.79",
+     "116492217508",
+     "1269864",
+     "2354070",
+     "0",
+     "6781814"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "628282",
+    "fingerprint": [
+     "628282",
+     "205353869535",
+     "6285423787",
+     "314546551",
+     "1885386",
+     "16028975.00",
+     "22654904995.72",
+     "31454.62",
+     "25157.20",
+     "628282",
+     "628282",
+     "466401483018",
+     "466400209977",
+     "466410802650",
+     "7810301",
+     "2676076",
+     "15863001"
+    ]
+   },
+   "all_ok": true
+  },
+  "duckdb": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "654549",
+     "280000",
+     "160000",
+     "411663",
+     "507335",
+     "151400",
+     "28189920.00",
+     "270090"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "80000",
+    "fingerprint": [
+     "80000",
+     "800040000",
+     "40040000",
+     "400058028",
+     "39975583.86",
+     "9878649"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "1000",
+    "fingerprint": [
+     "1000",
+     "500500",
+     "18000",
+     "25207",
+     "12093",
+     "15000",
+     "4473304.51",
+     "62040"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "15000",
+    "fingerprint": [
+     "15000",
+     "112507500",
+     "270000",
+     "378547",
+     "179133",
+     "225000",
+     "67057463.91",
+     "134902",
+     "1091408"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "156938",
+    "fingerprint": [
+     "156938",
+     "51300598524",
+     "1176616103",
+     "156938",
+     "22407611645.79",
+     "116492217508",
+     "1269864",
+     "2354070",
+     "0",
+     "6781814"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "628282",
+    "fingerprint": [
+     "628282",
+     "205353869535",
+     "6285423787",
+     "314546551",
+     "1885386",
+     "16028975.00",
+     "22654904995.72",
+     "31454.62",
+     "25157.20",
+     "628282",
+     "628282",
+     "466401483018",
+     "466400209977",
+     "466410802650",
+     "7810301",
+     "2676076",
+     "15863001"
+    ]
+   },
+   "all_ok": true,
+   "read_s": {
+    "part": 0.01,
+    "partsupp": 0.02,
+    "region": 0.0,
+    "nation": 0.0,
+    "supplier": 0.0,
+    "customer": 0.01,
+    "orders": 2.54,
+    "lineitem": 593.64,
+    "wall_with_startup": 596.65
+   },
+   "host_gate": {
+    "available_mb": 4390,
+    "psi_memory_some_avg60": 0.0,
+    "paging_per_s": {
+     "pswpin": 16.0,
+     "pswpout": 0.0
+    },
+    "disk_free_gb": 60.1,
+    "swap_free_mb": 3761,
+    "need_mb": 3000,
+    "at_first_check": {
+     "available_mb": 4390,
+     "psi_memory_some_avg60": 0.0,
+     "paging_per_s": {
+      "pswpin": 16.0,
+      "pswpout": 0.0
+     },
+     "disk_free_gb": 60.1,
+     "swap_free_mb": 3761,
+     "need_mb": 3000
+    },
+    "waited_s": 30.0
+   }
+  },
+  "all_ok": true
+ },
+ "stack_watch": {
+  "stopped": [],
+  "oom_kills": {}
+ },
+ "maintenance_stack": {
+  "stopped": [
+   "kafka",
+   "flink-taskmanager",
+   "flink-jobmanager"
+  ],
+  "memory": {
+   "pib-rustfs-1": {
+    "max_mb": 256,
+    "swap_max_mb": 0,
+    "current_mb": 192,
+    "swap_current_mb": 0
+   },
+   "pib-polaris-1": {
+    "max_mb": 512,
+    "swap_max_mb": 0,
+    "current_mb": 417,
+    "swap_current_mb": 0
+   }
+  }
+ },
+ "maintenance": {
+  "rewrite_data_files_s": {
+   "orders": 3.606,
+   "lineitem": 2.104
+  },
+  "expire_snapshots_s": 2.163
+ },
+ "layout_after_maintenance": {
+  "iceberg": {
+   "data": {
+    "files": 22,
+    "bytes": 24504312
+   },
+   "iceberg_metadata_json": {
+    "files": 22,
+    "bytes": 56335
+   },
+   "iceberg_manifest": {
+    "files": 14,
+    "bytes": 110049
+   },
+   "iceberg_manifest_list": {
+    "files": 8,
+    "bytes": 35933
+   }
+  }
+ },
+ "layout_after_maintenance_total": {
+  "files": 66,
+  "bytes": 24706629
+ },
+ "verify_after_maintenance": {
+  "flink-iceberg": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "654549",
+     "280000",
+     "160000",
+     "411663",
+     "507335",
+     "151400",
+     "28189920.00",
+     "270090"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "80000",
+    "fingerprint": [
+     "80000",
+     "800040000",
+     "40040000",
+     "400058028",
+     "39975583.86",
+     "9878649"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "1000",
+    "fingerprint": [
+     "1000",
+     "500500",
+     "18000",
+     "25207",
+     "12093",
+     "15000",
+     "4473304.51",
+     "62040"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "15000",
+    "fingerprint": [
+     "15000",
+     "112507500",
+     "270000",
+     "378547",
+     "179133",
+     "225000",
+     "67057463.91",
+     "134902",
+     "1091408"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "156938",
+    "fingerprint": [
+     "156938",
+     "51300598524",
+     "1176616103",
+     "156938",
+     "22407611645.79",
+     "116492217508",
+     "1269864",
+     "2354070",
+     "0",
+     "6781814"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "628282",
+    "fingerprint": [
+     "628282",
+     "205353869535",
+     "6285423787",
+     "314546551",
+     "1885386",
+     "16028975.00",
+     "22654904995.72",
+     "31454.62",
+     "25157.20",
+     "628282",
+     "628282",
+     "466401483018",
+     "466400209977",
+     "466410802650",
+     "7810301",
+     "2676076",
+     "15863001"
+    ]
+   },
+   "all_ok": true
+  },
+  "duckdb": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "20000",
+    "fingerprint": [
+     "20000",
+     "200010000",
+     "654549",
+     "280000",
+     "160000",
+     "411663",
+     "507335",
+     "151400",
+     "28189920.00",
+     "270090"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "80000",
+    "fingerprint": [
+     "80000",
+     "800040000",
+     "40040000",
+     "400058028",
+     "39975583.86",
+     "9878649"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "1000",
+    "fingerprint": [
+     "1000",
+     "500500",
+     "18000",
+     "25207",
+     "12093",
+     "15000",
+     "4473304.51",
+     "62040"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "15000",
+    "fingerprint": [
+     "15000",
+     "112507500",
+     "270000",
+     "378547",
+     "179133",
+     "225000",
+     "67057463.91",
+     "134902",
+     "1091408"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "156938",
+    "fingerprint": [
+     "156938",
+     "51300598524",
+     "1176616103",
+     "156938",
+     "22407611645.79",
+     "116492217508",
+     "1269864",
+     "2354070",
+     "0",
+     "6781814"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "628282",
+    "fingerprint": [
+     "628282",
+     "205353869535",
+     "6285423787",
+     "314546551",
+     "1885386",
+     "16028975.00",
+     "22654904995.72",
+     "31454.62",
+     "25157.20",
+     "628282",
+     "628282",
+     "466401483018",
+     "466400209977",
+     "466410802650",
+     "7810301",
+     "2676076",
+     "15863001"
+    ]
+   },
+   "all_ok": true,
+   "read_s": {
+    "part": 0.01,
+    "partsupp": 0.02,
+    "region": 0.0,
+    "nation": 0.0,
+    "supplier": 0.0,
+    "customer": 0.01,
+    "orders": 0.04,
+    "lineitem": 0.18,
+    "wall_with_startup": 0.56
+   },
+   "host_gate": {
+    "available_mb": 5578,
+    "psi_memory_some_avg60": 0.02,
+    "paging_per_s": {
+     "pswpin": 16.5,
+     "pswpout": 0.0
+    },
+    "disk_free_gb": 60.0,
+    "swap_free_mb": 3553,
+    "need_mb": 3000,
+    "at_first_check": {
+     "available_mb": 5578,
+     "psi_memory_some_avg60": 0.02,
+     "paging_per_s": {
+      "pswpin": 16.5,
+      "pswpout": 0.0
+     },
+     "disk_free_gb": 60.0,
+     "swap_free_mb": 3553,
+     "need_mb": 3000
+    },
+    "waited_s": 30.0
+   }
+  },
+  "all_ok": true
+ },
+ "finished": "2026-12-13T02:19:38"
+}

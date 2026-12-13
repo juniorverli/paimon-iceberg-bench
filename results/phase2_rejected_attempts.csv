@@ -1,0 +1,12 @@
+source,reason
+results/invalid/stream-live-sf0.1-a-c10-fc0-rep1-ABORTED-kafka-oom.txt,"REJECTED (did not complete): stream-live-sf0.1-a-c10-fc0-rep1, attempt started 2026-12-12 15:01:49."
+results/invalid/stream-live-sf0.1-a-c10-fc0-rep1-FAILED.txt,INVALID: SF0.1 input lacked part.csv and partsupp.csv (dataset generated before those tables were added; DONE stamp did not check table files). Fixed in datagen
+results/invalid/stream-live-sf0.1-a-c10-fc0-rep1-attempt1.json,not judgeable: recorded before per-container stall and paging measurements existed
+results/invalid/stream-live-sf0.1-a-c10-fc0-rep1-paging.json,not judgeable: recorded before per-container stall and paging measurements existed
+results/invalid/stream-live-sf0.1-b-c10-fc1-rep1-FAILED.txt,INVALID: SF0.1 input lacked part.csv and partsupp.csv (dataset generated before those tables were added; DONE stamp did not check table files). Fixed in datagen
+results/invalid/stream-live-sf0.1-b-c10-fc1-rep1-attempt1.json,stack IO stall 0.135 > 0.05
+results/invalid/stream-live-sf0.1-b-c10-fc1-rep1-paging.json,not judgeable: recorded before per-container stall and paging measurements existed
+results/invalid/stream-live-sf0.1-c-c10-rep1-ABORTED.txt,"INVALID (aborted, no run JSON): stream-live-sf0.1-c-c10-rep1, attempt of 2026-12-12 12:50."
+results/invalid/stream-live-sf0.1-c-c10-rep1-FAILED.json,RuntimeError: flink sql 'load_c-c10' failed (41s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf0_1.lineitem']
+results/invalid/stream-live-sf0.1-c-c10-rep1-FAILED.txt,RuntimeError: flink sql 'load_c-c10' failed (41s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf0_1.lineitem']
+queue catchup B:fc1@10 rep1 2026-12-13T01:19:43,"failed: ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8081): Max retries exceeded with url: /jobs/overview (Caused by NewConnectionError(""HTTPConnection(ho"

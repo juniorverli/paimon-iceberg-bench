@@ -98,8 +98,8 @@ services:
 
   kafka:
     image: docker.io/apache/kafka:4.2.2
-    mem_limit: ${PIB_KAFKA_LIMIT:-1024m}
-    memswap_limit: ${PIB_KAFKA_MEMSWAP:-1024m}
+    mem_limit: ${PIB_KAFKA_LIMIT:-640m}
+    memswap_limit: ${PIB_KAFKA_MEMSWAP:-640m}
     environment:
       KAFKA_NODE_ID: "1"
       KAFKA_PROCESS_ROLES: broker,controller
@@ -141,8 +141,8 @@ services:
   flink-taskmanager:
     image: pib-flink:local
     command: taskmanager
-    mem_limit: ${PIB_TM_LIMIT:-2176m}
-    memswap_limit: ${PIB_TM_MEMSWAP:-2176m}
+    mem_limit: ${PIB_TM_LIMIT:-2560m}
+    memswap_limit: ${PIB_TM_MEMSWAP:-2560m}
     depends_on:
       flink-jobmanager: {condition: service_healthy}
     environment: *flink-env
