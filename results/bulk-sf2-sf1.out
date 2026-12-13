@@ -1,0 +1,116 @@
+[10:34:26] == bulk A sf=0.01 rep=0
+[10:34:52]   insert wall 17.2s, job sum 7.0s, makespan 10.8s, 69 files / 3 MB, interference=True
+[10:34:53] == bulk B sf=0.01 rep=0
+[10:35:18]   insert wall 17.4s, job sum 6.9s, makespan 10.4s, 117 files / 3 MB, interference=True
+[10:35:20] == bulk C sf=0.01 rep=0
+[10:35:48]   insert wall 19.0s, job sum 5.4s, makespan 11.7s, 48 files / 3 MB, interference=True
+[10:35:49] == bulk A sf=2.0 rep=1
+[10:35:49] [host] waiting: {'available_mb': 4377, 'swap_free_mb': 3497, 'psi_memory_some_avg60': 2.2, 'need_mb': 1772}
+[10:38:08] verify
+[10:38:41]   verify via flink-paimon: ok
+[10:38:41]   insert wall 100.5s, job sum 89.4s, makespan 93.9s, 71 files / 514 MB, interference=True
+INVALID (repeating): bulk-sf2.0-A-rep1.json host disturbed during the measured window: foreign CPU 2.62 cores, stall shares {'memory_some': 0.1522, 'memory_full': 0.1377, 'io_some': 0.2638, 'io_full': 0.2254, 'cpu_some': 0.053, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[10:38:43] == bulk A sf=2.0 rep=1
+[10:38:43] [host] waiting: {'available_mb': 4766, 'swap_free_mb': 2697, 'psi_memory_some_avg60': 7.35, 'need_mb': 1591}
+[10:39:13] [host] waiting: {'available_mb': 4288, 'swap_free_mb': 2768, 'psi_memory_some_avg60': 4.82, 'need_mb': 1591}
+[10:41:58] verify
+[10:42:20]   verify via flink-paimon: ok
+[10:42:20]   insert wall 119.7s, job sum 95.0s, makespan 108.6s, 71 files / 514 MB, interference=True
+INVALID (repeating): bulk-sf2.0-A-rep1.json host disturbed during the measured window: foreign CPU 1.99 cores, stall shares {'memory_some': 0.0945, 'memory_full': 0.0814, 'io_some': 0.2953, 'io_full': 0.2364, 'cpu_some': 0.0953, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[10:42:22] == bulk A sf=2.0 rep=1
+[10:42:22] [host] waiting: {'available_mb': 4421, 'swap_free_mb': 2591, 'psi_memory_some_avg60': 4.15, 'need_mb': 1536}
+[10:44:09] verify
+[10:44:29]   verify via flink-paimon: ok
+[10:44:29]   insert wall 69.6s, job sum 57.7s, makespan 62.2s, 71 files / 514 MB, interference=False
+[10:44:30] == bulk B sf=2.0 rep=1
+[10:45:57] verify
+[10:46:09]   verify via duckdb: ok
+[10:46:39]   verify via flink-paimon: ok
+[10:46:39]   insert wall 74.8s, job sum 63.2s, makespan 68.3s, 119 files / 514 MB, interference=False
+[10:46:45] == bulk C sf=2.0 rep=1
+[10:46:45] [host] waiting: {'available_mb': 5396, 'swap_free_mb': 3385, 'psi_memory_some_avg60': 11.34, 'need_mb': 1975}
+[10:47:15] [host] waiting: {'available_mb': 5913, 'swap_free_mb': 3384, 'psi_memory_some_avg60': 9.27, 'need_mb': 1975}
+[10:47:45] [host] waiting: {'available_mb': 5539, 'swap_free_mb': 3310, 'psi_memory_some_avg60': 7.31, 'need_mb': 1975}
+[10:48:15] [host] waiting: {'available_mb': 5537, 'swap_free_mb': 3464, 'psi_memory_some_avg60': 6.13, 'need_mb': 1975}
+[10:48:45] [host] waiting: {'available_mb': 5064, 'swap_free_mb': 3575, 'psi_memory_some_avg60': 4.76, 'need_mb': 1975}
+FAILED C 2.0 1 attempt 1 flink sql 'bulk_c-c10' failed (30s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf2_0.partsupp']
+v/region.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_nation (
+>   `n_nationkey` BIGINT,
+>   `n_name` STRING,
+>   `n_regionkey` BIGINT,
+>   `n_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/nation.csv','format'='csv','csv.field-delimiter'='
+[10:50:04] == bulk C sf=2.0 rep=1
+[10:50:04] [host] waiting: {'available_mb': 5258, 'swap_free_mb': 3745, 'psi_memory_some_avg60': 2.65, 'need_mb': 1849}
+FAILED C 2.0 1 attempt 2 flink sql 'bulk_c-c10' failed (7s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf2_0.part']
+  `r_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf2_0/csv/region.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_nation (
+>   `n_nationkey` BIGINT,
+>   `n_name` STRING,
+>   `n_regionkey` BIGINT,
+>   `n_comment` STRING
+> ) WITH ('connector'='filesystem','
+[10:50:48] == bulk C sf=2.0 rep=1
+[10:50:48] [host] waiting: {'available_mb': 6050, 'swap_free_mb': 3319, 'psi_memory_some_avg60': 1.98, 'need_mb': 2050}
+[10:53:19] verify
+[10:53:24]   verify via duckdb: ok
+[10:53:58]   verify via flink-iceberg: ok
+[10:53:58]   insert wall 112.8s, job sum 103.3s, makespan 106.8s, 48 files / 482 MB, interference=True
+INVALID (repeating): bulk-sf2.0-C-rep1.json host disturbed during the measured window: foreign CPU 2.37 cores, stall shares {'memory_some': 0.2678, 'memory_full': 0.2402, 'io_some': 0.4675, 'io_full': 0.3881, 'cpu_some': 0.0626, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[10:54:01] == bulk B sf=2.0 rep=2
+[10:54:01] [host] waiting: {'available_mb': 4924, 'swap_free_mb': 3396, 'psi_memory_some_avg60': 13.27, 'need_mb': 1830}
+[10:54:31] [host] waiting: {'available_mb': 4279, 'swap_free_mb': 3140, 'psi_memory_some_avg60': 11.82, 'need_mb': 1830}
+[10:55:01] [host] waiting: {'available_mb': 4115, 'swap_free_mb': 3209, 'psi_memory_some_avg60': 10.9, 'need_mb': 1830}
+[10:55:31] [host] waiting: {'available_mb': 3984, 'swap_free_mb': 2307, 'psi_memory_some_avg60': 20.36, 'need_mb': 1830}
+[10:56:01] [host] waiting: {'available_mb': 5195, 'swap_free_mb': 2957, 'psi_memory_some_avg60': 23.96, 'need_mb': 1830}
+[10:56:31] [host] waiting: {'available_mb': 5518, 'swap_free_mb': 3014, 'psi_memory_some_avg60': 15.93, 'need_mb': 1830}
+[10:57:01] [host] waiting: {'available_mb': 4980, 'swap_free_mb': 3028, 'psi_memory_some_avg60': 10.36, 'need_mb': 1830}
+[10:57:31] [host] waiting: {'available_mb': 5421, 'swap_free_mb': 3060, 'psi_memory_some_avg60': 6.63, 'need_mb': 1830}
+[10:58:01] [host] waiting: {'available_mb': 5306, 'swap_free_mb': 3113, 'psi_memory_some_avg60': 4.86, 'need_mb': 1830}
+[11:00:50] verify
+[11:01:02]   verify via duckdb: ok
+[11:02:04]   verify via flink-paimon: ok
+[11:02:04]   insert wall 125.1s, job sum 106.1s, makespan 114.5s, 119 files / 514 MB, interference=False
+[11:02:06] == bulk C sf=2.0 rep=2
+[11:02:06] [host] waiting: {'available_mb': 4227, 'swap_free_mb': 2585, 'psi_memory_some_avg60': 24.71, 'need_mb': 2135}
+[11:02:36] [host] waiting: {'available_mb': 4384, 'swap_free_mb': 2602, 'psi_memory_some_avg60': 15.27, 'need_mb': 2135}
+[11:03:06] [host] waiting: {'available_mb': 6371, 'swap_free_mb': 2734, 'psi_memory_some_avg60': 9.37, 'need_mb': 2135}
+[11:03:36] [host] waiting: {'available_mb': 6119, 'swap_free_mb': 2892, 'psi_memory_some_avg60': 5.68, 'need_mb': 2135}
+[11:04:06] [host] waiting: {'available_mb': 6009, 'swap_free_mb': 2958, 'psi_memory_some_avg60': 3.45, 'need_mb': 2135}
+[11:05:58] verify
+[11:06:01]   verify via duckdb: ok
+[11:06:22]   verify via flink-iceberg: ok
+[11:06:22]   insert wall 74.1s, job sum 63.8s, makespan 68.3s, 48 files / 482 MB, interference=True
+INVALID (repeating): bulk-sf2.0-C-rep2.json host disturbed during the measured window: foreign CPU 2.37 cores, stall shares {'memory_some': 0.101, 'memory_full': 0.0955, 'io_some': 0.1807, 'io_full': 0.1486, 'cpu_some': 0.0417, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[11:06:23] == bulk C sf=2.0 rep=2
+[11:06:23] [host] waiting: {'available_mb': 5402, 'swap_free_mb': 3660, 'psi_memory_some_avg60': 5.91, 'need_mb': 1356}
+[11:06:53] [host] waiting: {'available_mb': 5440, 'swap_free_mb': 3681, 'psi_memory_some_avg60': 3.64, 'need_mb': 1356}
+[11:08:26] verify
+[11:08:30]   verify via duckdb: ok
+[11:08:50]   verify via flink-iceberg: ok
+[11:08:50]   insert wall 56.7s, job sum 46.0s, makespan 49.4s, 48 files / 482 MB, interference=False
+[11:08:52] == bulk A sf=2.0 rep=2
+[11:08:52] [host] waiting: {'available_mb': 4087, 'swap_free_mb': 4121, 'psi_memory_some_avg60': 1.12, 'need_mb': 1268}
+[11:10:36] verify
+[11:11:00]   verify via flink-paimon: ok
+[11:11:00]   insert wall 66.6s, job sum 57.0s, makespan 59.9s, 71 files / 514 MB, interference=True
+INVALID (repeating): bulk-sf2.0-A-rep2.json host disturbed during the measured window: foreign CPU 3.60 cores, stall shares {'memory_some': 0.0173, 'memory_full': 0.0163, 'io_some': 0.0231, 'io_full': 0.0194, 'cpu_some': 0.0241, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[11:11:02] == bulk A sf=2.0 rep=2
+[11:11:02] [host] waiting: {'available_mb': 2718, 'swap_free_mb': 3039, 'psi_memory_some_avg60': 1.53, 'need_mb': 1370}
+[11:13:08] verify
+[11:13:33]   verify via flink-paimon: ok
+[11:13:33]   insert wall 88.0s, job sum 76.2s, makespan 80.9s, 71 files / 514 MB, interference=True
+INVALID (repeating): bulk-sf2.0-A-rep2.json host disturbed during the measured window: foreign CPU 2.84 cores, stall shares {'memory_some': 0.0761, 'memory_full': 0.0682, 'io_some': 0.1743, 'io_full': 0.1442, 'cpu_some': 0.0564, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[11:13:35] == bulk A sf=2.0 rep=2
+[11:13:35] [host] waiting: {'available_mb': 4158, 'swap_free_mb': 1133, 'psi_memory_some_avg60': 4.29, 'need_mb': 1416}
+[11:16:00] verify
+[11:16:26]   verify via flink-paimon: ok
+[11:16:26]   insert wall 106.8s, job sum 94.0s, makespan 98.7s, 71 files / 514 MB, interference=True
+INVALID (repeating): bulk-sf2.0-A-rep2.json host disturbed during the measured window: foreign CPU 2.52 cores, stall shares {'memory_some': 0.1394, 'memory_full': 0.1236, 'io_some': 0.2942, 'io_full': 0.2489, 'cpu_some': 0.0431, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[11:16:29] == bulk C sf=2.0 rep=3
+[11:16:29] [host] waiting: {'available_mb': 4836, 'swap_free_mb': 1772, 'psi_memory_some_avg60': 7.5, 'need_mb': 1350}
+[11:16:59] [host] waiting: {'available_mb': 5072, 'swap_free_mb': 1361, 'psi_memory_some_avg60': 16.71, 'need_mb': 1350}

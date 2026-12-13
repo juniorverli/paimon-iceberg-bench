@@ -1,0 +1,81 @@
+[15:39:14] == bulk A sf=0.01 rep=0
+[15:39:33]   insert wall 10.6s, job sum 2.4s, makespan 4.1s, 69 files / 3 MB, interference=False
+[15:39:34] == bulk B sf=0.01 rep=0
+[15:39:55]   insert wall 13.1s, job sum 3.7s, makespan 6.4s, 117 files / 3 MB, interference=False
+[15:39:57] == bulk C sf=0.01 rep=0
+[15:40:13]   insert wall 9.4s, job sum 2.5s, makespan 4.2s, 48 files / 3 MB, interference=False
+[15:40:15] == stream a-c10-fc0 sf=0.1 mode=live events=150000 rate=500.0
+[15:41:03]   initial load 12s
+%4|1797090071.461|GETPID|rdkafka#producer-2| [thrd:main]: Failed to acquire idempotence PID from broker localhost:9094/1: Broker: Coordinator load in progress: retrying
+[15:46:10]   replay done (150000 events, 151 markers)
+[15:46:14]   stream job {'job_duration_s': 301.661, 'events': 150000, 'events_per_s': 497.2469096104568, 'drain_after_replay_s': 3.060818672180176}
+[15:46:20] verify
+[15:46:31]   verify via flink-paimon: ok
+[15:46:33] == stream b-c10-fc1 sf=0.1 mode=live events=150000 rate=500.0
+[15:48:20]   initial load 70s
+[15:53:36]   replay done (150000 events, 151 markers)
+[15:53:43]   stream job {'job_duration_s': 305.228, 'events': 150000, 'events_per_s': 491.43591020483046, 'drain_after_replay_s': 3.011049270629883}
+[15:53:50] verify
+[15:54:04]   verify via flink-paimon: ok
+[15:54:35]   verify via duckdb: ok
+INVALID (repeating): stream-live-sf0.1-b-c10-fc1-rep1.json invalid under rule 2026-12-12 frozen (thresholds set 15:05): stack IO stall 0.135 > 0.05; host context {'host_psi': {'memory_some': 0.0821, 'memory_full': 0.0744, 'io_some': 0.2326, 'io_full': 0.199, 'cpu_some': 0.0922, 'cpu_full': 0.0}, 'host_paging_per_s': {'pswpin': 333.9, 'pswpout': 1402.5}, 'foreign_cores': 1.4939365687028994}
+[15:54:39] == stream c-c10 sf=0.1 mode=live events=150000 rate=500.0
+[15:55:10] [host] waiting: {'available_mb': 5680, 'psi_memory_some_avg60': 2.31, 'paging_per_s': {'pswpin': 896.1, 'pswpout': 373.7}, 'disk_free_gb': 57.4, 'swap_free_mb': 2999, 'need_mb': 1000}
+FAILED stream-live-sf0.1-c-c10-rep1 flink sql 'load_c-c10' failed (41s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf0_1.lineitem']
+AL(15,2),
+>   `s_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/supplier.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_customer (
+>   `c_custkey` BIGINT,
+>   `c_name` STRING,
+>   `c_address` STRING,
+>   `c_nationkey` BIGINT,
+>   `c_phone` STRING,
+>   `c_acctbal` DECIMAL(15,2),
+>   `c_mktsegment` STRING,
+>   `c_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/customer.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_orders (
+>   `o_orderkey` BIGINT,
+>   `o_custkey` BIGINT,
+>   `o_orderstatus` STRING,
+>   `o_totalprice` DECIMAL(15,2),
+>   `o_orderdate` DATE,
+>   `o_orderpriority` STRING,
+>   `o_clerk` STRING,
+>   `o_shippriori
+[15:56:27] == stream b-c10-fc1 sf=0.1 mode=live events=150000 rate=500.0
+[15:57:38]   initial load 27s
+[16:02:46]   replay done (150000 events, 151 markers)
+[16:02:53]   stream job {'job_duration_s': 303.092, 'events': 150000, 'events_per_s': 494.89923851503835, 'drain_after_replay_s': 3.0729174613952637}
+[16:02:59] verify
+[16:03:11]   verify via flink-paimon: ok
+[16:03:41] [host] waiting: {'available_mb': 3940, 'psi_memory_some_avg60': 2.38, 'paging_per_s': {'pswpin': 1259.5, 'pswpout': 1989.2}, 'disk_free_gb': 48.7, 'swap_free_mb': 2533, 'need_mb': 3000}
+[16:04:11] [host] waiting: {'available_mb': 4235, 'psi_memory_some_avg60': 6.66, 'paging_per_s': {'pswpin': 957.5, 'pswpout': 7244.1}, 'disk_free_gb': 46.8, 'swap_free_mb': 2656, 'need_mb': 3000}
+[16:04:41] [host] waiting: {'available_mb': 4807, 'psi_memory_some_avg60': 9.55, 'paging_per_s': {'pswpin': 221.5, 'pswpout': 2680.5}, 'disk_free_gb': 44.3, 'swap_free_mb': 2681, 'need_mb': 3000}
+[16:05:11] [host] waiting: {'available_mb': 5766, 'psi_memory_some_avg60': 6.04, 'paging_per_s': {'pswpin': 1506.6, 'pswpout': 0.0}, 'disk_free_gb': 44.4, 'swap_free_mb': 2864, 'need_mb': 3000}
+[16:05:41]   verify via duckdb: ok
+[16:05:45] == stream b-c10-fc1 sf=0.1 mode=live events=150000 rate=500.0
+[16:06:42]   initial load 21s
+[16:11:50]   replay done (150000 events, 151 markers)
+[16:11:57]   stream job {'job_duration_s': 303.852, 'events': 150000, 'events_per_s': 493.6613877808934, 'drain_after_replay_s': 3.0108642578125}
+[16:12:02] verify
+[16:12:14]   verify via flink-paimon: ok
+[16:12:44] [host] waiting: {'available_mb': 4393, 'psi_memory_some_avg60': 1.06, 'paging_per_s': {'pswpin': 332.0, 'pswpout': 732.1}, 'disk_free_gb': 42.7, 'swap_free_mb': 2927, 'need_mb': 3000}
+[16:13:14] [host] waiting: {'available_mb': 4875, 'psi_memory_some_avg60': 1.29, 'paging_per_s': {'pswpin': 449.2, 'pswpout': 996.3}, 'disk_free_gb': 44.5, 'swap_free_mb': 2850, 'need_mb': 3000}
+[16:13:44] [host] waiting: {'available_mb': 5934, 'psi_memory_some_avg60': 1.39, 'paging_per_s': {'pswpin': 295.4, 'pswpout': 384.3}, 'disk_free_gb': 41.4, 'swap_free_mb': 2852, 'need_mb': 3000}
+[16:14:15]   verify via duckdb: ok
+[16:14:24] == stream c-c10 sf=0.1 mode=live events=150000 rate=500.0
+[16:15:18]   initial load 18s
+[16:20:24]   replay done (150000 events, 151 markers)
+[16:20:31]   stream job {'job_duration_s': 301.709, 'events': 150000, 'events_per_s': 497.16780076166106, 'drain_after_replay_s': 3.012885570526123}
+[16:20:36] verify
+[16:20:51]   verify via flink-iceberg: ok
+[16:21:21] [host] waiting: {'available_mb': 4097, 'psi_memory_some_avg60': 1.18, 'paging_per_s': {'pswpin': 5114.6, 'pswpout': 718.2}, 'disk_free_gb': 45.5, 'swap_free_mb': 3969, 'need_mb': 3000}
+[16:21:51] [host] waiting: {'available_mb': 4247, 'psi_memory_some_avg60': 0.93, 'paging_per_s': {'pswpin': 158.8, 'pswpout': 461.0}, 'disk_free_gb': 45.5, 'swap_free_mb': 3947, 'need_mb': 3000}
+100% ▕██████████████████████████████████████▏ (00:00:03.94 elapsed)     
+100% ▕██████████████████████████████████████▏ (00:12:57.85 elapsed)     
+[16:35:24]   verify via duckdb: ok
+exit 143

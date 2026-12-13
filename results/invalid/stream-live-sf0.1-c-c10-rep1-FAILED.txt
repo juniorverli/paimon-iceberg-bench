@@ -1,0 +1,77 @@
+RuntimeError: flink sql 'load_c-c10' failed (41s): ['[ERROR] Could not execute SQL statement. Reason:'] failed_jobs=['insert-into_tgt.r_c_c10_sf0_1.lineitem']
+AL(15,2),
+>   `s_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/supplier.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_customer (
+>   `c_custkey` BIGINT,
+>   `c_name` STRING,
+>   `c_address` STRING,
+>   `c_nationkey` BIGINT,
+>   `c_phone` STRING,
+>   `c_acctbal` DECIMAL(15,2),
+>   `c_mktsegment` STRING,
+>   `c_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/customer.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_orders (
+>   `o_orderkey` BIGINT,
+>   `o_custkey` BIGINT,
+>   `o_orderstatus` STRING,
+>   `o_totalprice` DECIMAL(15,2),
+>   `o_orderdate` DATE,
+>   `o_orderpriority` STRING,
+>   `o_clerk` STRING,
+>   `o_shippriority` INT,
+>   `o_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/orders.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> CREATE TEMPORARY TABLE src_lineitem (
+>   `l_orderkey` BIGINT,
+>   `l_partkey` BIGINT,
+>   `l_suppkey` BIGINT,
+>   `l_linenumber` INT,
+>   `l_quantity` DECIMAL(15,2),
+>   `l_extendedprice` DECIMAL(15,2),
+>   `l_discount` DECIMAL(15,2),
+>   `l_tax` DECIMAL(15,2),
+>   `l_returnflag` STRING,
+>   `l_linestatus` STRING,
+>   `l_shipdate` DATE,
+>   `l_commitdate` DATE,
+>   `l_receiptdate` DATE,
+>   `l_shipinstruct` STRING,
+>   `l_shipmode` STRING,
+>   `l_comment` STRING
+> ) WITH ('connector'='filesystem','path'='/data/sf0_1/csv/lineitem.csv','format'='csv','csv.field-delimiter'='|')[34;1m[INFO] Execute statement succeeded.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [34;1m[INFO] Complete execution of the SQL update statement.[0m
+
+Flink SQL> [31;1m[ERROR] Could not execute SQL statement. Reason:
+org.apache.flink.runtime.jobmaster.JobMasterException: TaskManager with id 10.89.0.57:38105-b63155 is no longer reachable.
+	... 36 more
+
+End of exception on server side>][0m
+
+Shutting down the session...
+done.
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+Dec 12, 2026 3:55:46 PM org.jline.utils.Log logr
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+

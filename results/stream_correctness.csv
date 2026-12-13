@@ -1,0 +1,17 @@
+mode,sf,stream,events,table,runs,reads,equal,row_count
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,part,9,12,True,20000
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,partsupp,9,12,True,80000
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,region,9,12,True,5
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,nation,9,12,True,25
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,supplier,9,12,True,1000
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,customer,9,12,True,15000
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,orders,9,12,True,156938
+catchup,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,lineitem,9,12,True,628282
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,part,13,18,True,20000
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,partsupp,13,18,True,80000
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,region,13,18,True,5
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,nation,13,18,True,25
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,supplier,13,18,True,1000
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,customer,13,18,True,15000
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,orders,13,18,True,156938
+live,0.1,sf0_1-s42-n150000-70_20_10-uniform,150000,lineitem,13,18,True,628282

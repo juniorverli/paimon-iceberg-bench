@@ -1,0 +1,376 @@
+{
+ "phase": "bulk",
+ "spec": {
+  "variant": "B",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 3.0,
+  "paimon_buckets": 2
+ },
+ "run_id": "b-c10-fc0",
+ "rep": 1,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 46.4
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    5.71240234375,
+    9.314453125,
+    9.67333984375
+   ],
+   "thermal_power": {
+    "max_temp_c": 68.7,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "77"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [
+    {
+     "name": "runnel-floci-gcp-14483-14834",
+     "cpu_percent": 0.02,
+     "mem": "6.242MB / 805.3MB"
+    }
+   ],
+   "mem_available_mb": 4748
+  },
+  "end": {
+   "load_avg": [
+    6.6982421875,
+    8.7666015625,
+    9.44775390625
+   ],
+   "thermal_power": {
+    "max_temp_c": 67.8,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "77"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [
+    {
+     "name": "runnel-floci-gcp-14483-14834",
+     "cpu_percent": 0.02,
+     "mem": "6.504MB / 805.3MB"
+    }
+   ],
+   "mem_available_mb": 3930
+  }
+ },
+ "started": "2026-12-11T19:00:57",
+ "ddl_wall_s": 8.395580053329468,
+ "cpu": {
+  "wall_s": 82.50786256790161,
+  "host_cores": 3.508998912215588,
+  "pib_cores": 1.8374043549514723,
+  "foreign_cores": 1.6715945572641155,
+  "busy": false
+ },
+ "insert_wall_s": 82.5072774887085,
+ "tables": {
+  "lineitem": {
+   "job_id": "ef2426363a527aa754b06b8cb4d7e15b",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf3_0.lineitem",
+   "state": "FINISHED",
+   "duration_ms": 68963,
+   "start_ms": 1797015677218,
+   "end_ms": 1797015746181,
+   "vertices": [
+    {
+     "name": "Source: src_lineitem[1] -> ConstraintEnforcer[2] -> Map",
+     "role": "source",
+     "start_ms": 1797015677341,
+     "end_ms": 1797015707668,
+     "duration_ms": 30327,
+     "parallelism": 1,
+     "read_records": 17996609,
+     "write_records": 17996609,
+     "read_bytes": 0,
+     "write_bytes": 3403489493
+    },
+    {
+     "name": "Writer : lineitem",
+     "role": "writer",
+     "start_ms": 1797015707676,
+     "end_ms": 1797015744787,
+     "duration_ms": 37111,
+     "parallelism": 2,
+     "read_records": 17996609,
+     "write_records": 2,
+     "read_bytes": 3403489493,
+     "write_bytes": 4026
+    },
+    {
+     "name": "Global Committer : lineitem -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797015744796,
+     "end_ms": 1797015746181,
+     "duration_ms": 1385,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 4026,
+     "write_bytes": 0
+    }
+   ]
+  }
+ },
+ "job_seconds_sum": 68.963,
+ "makespan_s": 68.963,
+ "commits": [
+  {
+   "type": "paimon_commit",
+   "t": 1797015745.69,
+   "table": "lineitem",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 546.0000038146973,
+   "publish_ms": 409.9998474121094,
+   "polaris_ms": 26.0
+  }
+ ],
+ "polaris": [
+  {
+   "type": "polaris_create",
+   "t": 1797015746.056,
+   "table": null,
+   "status": 200,
+   "duration_ms": 49.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797015746.1,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 26.0
+  }
+ ],
+ "layout": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 10376
+   },
+   "data": {
+    "files": 4,
+    "bytes": 515552104
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2601
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2422
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 686
+   }
+  },
+  "iceberg_view": {
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 6647
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2461
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1471
+   }
+  }
+ },
+ "layout_by_table": {
+  "part": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1369
+   }
+  },
+  "partsupp": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1134
+   }
+  },
+  "region": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 959
+   }
+  },
+  "nation": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1030
+   }
+  },
+  "supplier": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1239
+   }
+  },
+  "customer": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1311
+   }
+  },
+  "orders": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1395
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 4,
+    "bytes": 515552104
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2601
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2422
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1939
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 686
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 6647
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2461
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1471
+   }
+  }
+ },
+ "layout_total": {
+  "files": 25,
+  "bytes": 515578768
+ },
+ "interference": false,
+ "verify": {
+  "duckdb": {
+   "error": "CatalogException: Catalog Error: Table with name part does not exist!\nDid you mean \"pg_attrdef\"?\n\nLINE 1: ...ntainer)), sum(p_retailprice), sum(length(p_comment)) FROM part\n                                                                      ^",
+   "all_ok": false
+  },
+  "flink-paimon": {
+   "part": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 600000",
+    "count": "0"
+   },
+   "partsupp": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 2400000",
+    "count": "0"
+   },
+   "region": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 5",
+    "count": "0"
+   },
+   "nation": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 25",
+    "count": "0"
+   },
+   "supplier": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 30000",
+    "count": "0"
+   },
+   "customer": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 450000",
+    "count": "0"
+   },
+   "orders": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 4500000",
+    "count": "0"
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "17996609"
+   },
+   "all_ok": false
+  },
+  "all_ok": false
+ },
+ "finished": "2026-12-11T19:02:51"
+}

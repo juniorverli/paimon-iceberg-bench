@@ -1,0 +1,19 @@
+[10:00:47] == bulk A sf=0.01 rep=0
+[10:01:09]   insert wall 14.1s, job sum 6.2s, makespan 7.8s, 69 files / 3 MB, interference=False
+[10:01:11] == bulk B sf=0.01 rep=0
+[10:01:34]   insert wall 14.9s, job sum 6.4s, makespan 8.7s, 117 files / 3 MB, interference=True
+[10:01:35] == bulk C sf=0.01 rep=0
+[10:01:54]   insert wall 11.9s, job sum 4.2s, makespan 6.3s, 48 files / 3 MB, interference=False
+skip (done): bulk-sf3.0-A-rep1.json
+skip (done): bulk-sf3.0-B-rep1.json
+skip (done): bulk-sf3.0-C-rep1.json
+[10:01:55] == bulk B sf=3.0 rep=2
+[10:01:55] [host] waiting: {'available_mb': 4491, 'swap_free_mb': 2581, 'psi_memory_some_avg60': 2.99, 'need_mb': 5382}
+[10:02:25] [host] waiting: {'available_mb': 6982, 'swap_free_mb': 2611, 'psi_memory_some_avg60': 2.65, 'need_mb': 5382}
+[10:05:01] verify
+[10:05:06]   verify via duckdb: ok
+[10:06:05]   verify via flink-paimon: ok
+[10:06:05]   insert wall 118.7s, job sum 107.3s, makespan 112.6s, 119 files / 771 MB, interference=True
+INVALID (repeating): bulk-sf3.0-B-rep2.json host disturbed during the measured window: foreign CPU 1.42 cores, stall shares {'memory_some': 0.0515, 'memory_full': 0.0482, 'io_some': 0.1301, 'io_full': 0.1178, 'cpu_some': 0.0179, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[10:06:08] == bulk B sf=3.0 rep=2
+[10:06:08] [host] waiting: {'available_mb': 4506, 'swap_free_mb': 1303, 'psi_memory_some_avg60': 13.9, 'need_mb': 3035}

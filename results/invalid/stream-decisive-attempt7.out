@@ -1,0 +1,3 @@
+[14:22:43] == bulk A sf=0.01 rep=0
+[14:23:00]   insert wall 9.5s, job sum 2.4s, makespan 3.6s, 69 files / 3 MB, interference=True
+[14:23:02] == bulk B sf=0.01 rep=0

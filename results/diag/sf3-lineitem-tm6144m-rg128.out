@@ -1,0 +1,14 @@
+[09:37:06] == bulk C sf=3.0 rep=1
+[09:38:09]   insert wall 56.0s, job sum 49.0s, makespan 49.0s, 13 files / 470 MB, interference=False
+[09:38:10] == bulk C sf=3.0 rep=1
+[09:38:53]   insert wall 36.0s, job sum 30.3s, makespan 30.3s, 12 files / 466 MB, interference=True
+foreign containers were busy during the run; repeating once
+[09:38:54] == bulk C sf=3.0 rep=1
+[09:39:40]   insert wall 37.3s, job sum 29.0s, makespan 29.0s, 12 files / 466 MB, interference=True
+foreign containers were busy during the run; repeating once
+[09:39:41] == bulk A sf=3.0 rep=1
+[09:40:55]   insert wall 66.6s, job sum 60.6s, makespan 60.6s, 19 files / 503 MB, interference=True
+foreign containers were busy during the run; repeating once
+[09:40:56] == bulk A sf=3.0 rep=1
+[09:42:11]   insert wall 66.9s, job sum 59.5s, makespan 59.5s, 19 files / 503 MB, interference=True
+foreign containers were busy during the run; repeating once

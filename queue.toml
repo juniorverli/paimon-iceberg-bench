@@ -1,0 +1,108 @@
+# The remaining measurement plan, run unattended and resumably by `pib queue run` (see README, "Reproduce").
+#
+# Every step lists configurations and how many VALID repetitions each needs. Validity is judged by the frozen rule
+# in src/pib/validity.py, also for runs that already exist: a rerun skips what is done and repeats what is not, up
+# to max_attempts_per_rep x reps attempts per configuration. Repetition r of every configuration of a step runs
+# before repetition r+1 (paired), and the order of the configurations rotates with r.
+#
+# stack: the settings `pib up` gets for the step (task-manager process size, swap allowed for the stack's
+# containers or not). The queue recreates the stack when a step needs other settings.
+
+deadline_hours = 30          # overall: stop (stack down) when reached
+gate_retry_minutes = 10      # when the host gate gives up (20 min), wait this long and try the same run again
+max_attempts_per_rep = 2     # attempt cap per configuration = this x reps (6 for 3 repetitions)
+
+# 1. Decisive scenario: live change stream at 10 s checkpoints. B (fc1) and C x5, A x3.
+[[step]]
+name = "decisive"
+kind = "stream"
+mode = "live"
+sf = 0.1
+rate = 500
+duration_s = 300
+stack = { tm_mem = "2048m", swap = false }
+configs = [
+    { config = "B:fc1@10", reps = 5 },
+    { config = "C@10", reps = 5 },
+    { config = "A:default@10", reps = 3 },
+]
+
+# 2. Catch-up: the same 150,000 events pre-filled in Kafka and drained as fast as possible, then maintenance.
+#    SF0.1, because the 2 GB task manager of phase 2 cannot hold C's batch initial load at SF1.
+[[step]]
+name = "catchup"
+kind = "stream"
+mode = "catchup"
+sf = 0.1
+events = 150000
+maintenance = true
+stack = { tm_mem = "2048m", swap = false }
+configs = [
+    { config = "A:default@10", reps = 3 },
+    { config = "B:fc1@10", reps = 3 },
+    { config = "C@10", reps = 3 },
+]
+
+# 3. Bulk write at SF2 and SF1: 4096 MB task manager, swap allowed for the stack (its unswappable footprint is 0).
+[[step]]
+name = "bulk-sf2"
+kind = "bulk"
+sf = 2.0
+stack = { tm_mem = "4096m", swap = true }
+configs = [{ config = "A", reps = 3 }, { config = "B", reps = 3 }, { config = "C", reps = 3 }]
+
+[[step]]
+name = "bulk-sf1"
+kind = "bulk"
+sf = 1.0
+stack = { tm_mem = "4096m", swap = true }
+configs = [{ config = "A", reps = 3 }, { config = "B", reps = 3 }, { config = "C", reps = 3 }]
+
+# 4. Sweep periphery, in the order agreed for cutting (the last step is the first to be dropped).
+[[step]]
+name = "sweep-fc20"
+kind = "stream"
+mode = "live"
+sf = 0.1
+rate = 500
+duration_s = 300
+stack = { tm_mem = "2048m", swap = false }
+configs = [{ config = "B:fc20@10", reps = 3 }]
+
+[[step]]
+name = "sweep-60s"
+kind = "stream"
+mode = "live"
+sf = 0.1
+rate = 500
+duration_s = 300
+stack = { tm_mem = "2048m", swap = false }
+configs = [
+    { config = "A:default@60", reps = 3 },
+    { config = "B:fc1@60", reps = 3 },
+    { config = "C@60", reps = 3 },
+]
+
+[[step]]
+name = "sweep-300s"
+kind = "stream"
+mode = "live"
+sf = 0.1
+rate = 500
+duration_s = 300
+stack = { tm_mem = "2048m", swap = false }
+configs = [
+    { config = "A:default@300", reps = 3 },
+    { config = "B:fc1@300", reps = 3 },
+    { config = "C@300", reps = 3 },
+]
+
+[[step]]
+name = "sweep-fc5"
+kind = "stream"
+mode = "live"
+sf = 0.1
+rate = 500
+duration_s = 300
+stack = { tm_mem = "2048m", swap = false }
+configs = [{ config = "B:fc5@10", reps = 3 }]

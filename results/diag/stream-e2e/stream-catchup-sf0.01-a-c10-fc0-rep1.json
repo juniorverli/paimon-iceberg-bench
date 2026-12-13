@@ -1,0 +1,668 @@
+{
+ "phase": "stream",
+ "spec": {
+  "variant": "A",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 0.01,
+  "paimon_buckets": 2,
+  "pk": true
+ },
+ "run_id": "a-c10-fc0",
+ "mode": "catchup",
+ "rep": 1,
+ "stream": {
+  "seed": 42,
+  "n_events": 3000,
+  "mix_update": 0.7,
+  "mix_insert": 0.2,
+  "mix_delete": 0.1,
+  "skew": "uniform",
+  "lineitem_update_share": 0.8,
+  "sf": 0.01
+ },
+ "stream_id": "sf0_01-s42-n3000-70_20_10-uniform",
+ "rate": null,
+ "n_events": 3000,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 76.1
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    5.60791015625,
+    7.7080078125,
+    8.2666015625
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       8.7Gi       163Mi       719Mi       6.7Gi       5.7Gi\nSwap:          8.0Gi       4.5Gi       3.5Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 5883,
+    "SwapTotal": 8191,
+    "SwapFree": 3543
+   },
+   "swap_pages": {
+    "pswpin": 16041137,
+    "pswpout": 30393014
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 67.0,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "76"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 5910
+  },
+  "end": {
+   "load_avg": [
+    6.51513671875,
+    7.72119140625,
+    8.25390625
+   ],
+   "free_h": "total        used        free      shared  buff/cache   available\nMem:            14Gi       8.5Gi       3.0Gi       781Mi       4.2Gi       6.0Gi\nSwap:          8.0Gi       4.6Gi       3.4Gi",
+   "meminfo_mb": {
+    "MemTotal": 14781,
+    "MemAvailable": 6115,
+    "SwapTotal": 8191,
+    "SwapFree": 3490
+   },
+   "swap_pages": {
+    "pswpin": 16048164,
+    "pswpout": 30412505
+   },
+   "all_foreign_containers": [
+    "job-ops|Exited (137) 6 days ago|ghcr.io/dakheera47/job-ops:latest"
+   ],
+   "thermal_power": {
+    "max_temp_c": 65.4,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "76"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [],
+   "mem_available_mb": 6056
+  }
+ },
+ "started": "2026-12-12T11:19:27",
+ "memory_gate": {
+  "available_mb": 5884,
+  "swap_free_mb": 3543,
+  "psi_memory_some_avg60": 1.84,
+  "disk_free_gb": 75.1,
+  "need_mb": 4488,
+  "at_first_check": {
+   "available_mb": 7527,
+   "swap_free_mb": 3519,
+   "psi_memory_some_avg60": 2.36,
+   "disk_free_gb": 76.1,
+   "need_mb": 4488
+  },
+  "waited_s": 30.0,
+  "tm_configured_mb": 4096,
+  "tm_current_mb": 607
+ },
+ "flink_tm": [
+  {
+   "slots": 4,
+   "frameworkHeap": 134217728,
+   "taskHeap": 3014530163,
+   "frameworkOffHeap": 134217728,
+   "taskOffHeap": 0,
+   "networkMemory": 134217728,
+   "managedMemory": 179851757,
+   "jvmMetaspace": 268435456,
+   "jvmOverhead": 429496736,
+   "totalFlinkMemory": 3597035104,
+   "totalProcessMemory": 4294967296
+  }
+ ],
+ "input": {
+  "tpch": "duckdb 1.5.6 tpch sf=0.01",
+  "csv_bytes": {
+   "customer": 242490,
+   "lineitem": 7384600,
+   "nation": 2199,
+   "orders": 1674137,
+   "part": 243134,
+   "partsupp": 1153705,
+   "region": 384,
+   "supplier": 13895
+  },
+  "stream_events_sha256": "8193142708235c102d6976f4aa6cf413ca213c2f78652f7fe08515095b8e1ee6",
+  "stream_params": {
+   "seed": 42,
+   "n_events": 3000,
+   "mix_update": 0.7,
+   "mix_insert": 0.2,
+   "mix_delete": 0.1,
+   "skew": "uniform",
+   "lineitem_update_share": 0.8,
+   "sf": 0.01,
+   "event_counts": {
+    "lineitem:u": 760,
+    "orders:c": 277,
+    "lineitem:c": 1143,
+    "orders:u": 192,
+    "lineitem:d": 496,
+    "orders:d": 132
+   }
+  }
+ },
+ "catalog_start": {
+  "namespace_existed": false,
+  "tables": [],
+  "objects_under_prefixes": 0
+ },
+ "initial_load": {
+  "wall_s": 13.892586469650269,
+  "job_seconds_sum": 6.034
+ },
+ "layout_after_load": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "data": {
+    "files": 12,
+    "bytes": 2663182
+   },
+   "paimon_manifest": {
+    "files": 8,
+    "bytes": 19037
+   },
+   "paimon_manifest_list": {
+    "files": 16,
+    "bytes": 19364
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 7376
+   },
+   "paimon_snapshot": {
+    "files": 24,
+    "bytes": 5416
+   }
+  }
+ },
+ "kafka_records": {
+  "orders": 601,
+  "lineitem": 2399
+ },
+ "cpu": {
+  "wall_s": 9.568824052810669,
+  "host_cores": 4.426876256289561,
+  "pib_cores": 1.9134041862356175,
+  "foreign_cores": 2.5134720700539437,
+  "psi": {
+   "memory_some": 0.0159,
+   "memory_full": 0.0156,
+   "io_some": 0.0183,
+   "io_full": 0.012,
+   "cpu_some": 0.0469,
+   "cpu_full": 0.0
+  },
+  "busy": false
+ },
+ "swap_during_stream": {
+  "pswpin": 572,
+  "pswpout": 18138
+ },
+ "job": {
+  "job_id": "739b77a60585dd9dc76efcf6c848b8d1",
+  "name": "pib-stream-a-c10-fc0",
+  "state": "FINISHED",
+  "duration_ms": 1346,
+  "start_ms": 1797074423186,
+  "end_ms": 1797074424532,
+  "vertices": [
+   {
+    "name": "Source: k_orders[1] -> Calc[2] -> ConstraintEnforcer[3] -> Map",
+    "role": "source",
+    "start_ms": 1797074423441,
+    "end_ms": 1797074424485,
+    "duration_ms": 1044,
+    "parallelism": 2,
+    "read_records": 601,
+    "write_records": 793,
+    "read_bytes": 203157,
+    "write_bytes": 109791
+   },
+   {
+    "name": "Source: k_lineitem[4] -> Calc[5] -> ConstraintEnforcer[6] -> Map",
+    "role": "source",
+    "start_ms": 1797074423443,
+    "end_ms": 1797074424528,
+    "duration_ms": 1085,
+    "parallelism": 2,
+    "read_records": 2399,
+    "write_records": 3159,
+    "read_bytes": 1249706,
+    "write_bytes": 592029
+   },
+   {
+    "name": "Writer : orders",
+    "role": "writer",
+    "start_ms": 1797074423442,
+    "end_ms": 1797074424490,
+    "duration_ms": 1048,
+    "parallelism": 2,
+    "read_records": 793,
+    "write_records": 2,
+    "read_bytes": 110071,
+    "write_bytes": 1714
+   },
+   {
+    "name": "Global Committer : orders -> end: Writer",
+    "role": "committer",
+    "start_ms": 1797074423443,
+    "end_ms": 1797074424517,
+    "duration_ms": 1074,
+    "parallelism": 1,
+    "read_records": 2,
+    "write_records": 0,
+    "read_bytes": 1892,
+    "write_bytes": 0
+   },
+   {
+    "name": "Writer : lineitem",
+    "role": "writer",
+    "start_ms": 1797074423443,
+    "end_ms": 1797074424531,
+    "duration_ms": 1088,
+    "parallelism": 2,
+    "read_records": 3159,
+    "write_records": 2,
+    "read_bytes": 592309,
+    "write_bytes": 2130
+   },
+   {
+    "name": "Global Committer : lineitem -> end: Writer",
+    "role": "committer",
+    "start_ms": 1797074423443,
+    "end_ms": 1797074424532,
+    "duration_ms": 1089,
+    "parallelism": 1,
+    "read_records": 2,
+    "write_records": 0,
+    "read_bytes": 2308,
+    "write_bytes": 0
+   }
+  ]
+ },
+ "checkpoints": {
+  "counts": {
+   "restored": 0,
+   "total": 2,
+   "in_progress": 0,
+   "completed": 2,
+   "failed": 0
+  },
+  "history": [
+   {
+    "id": 2,
+    "status": "COMPLETED",
+    "trigger_ms": 1797074424192,
+    "e2e_ms": 8,
+    "state_bytes": 9018,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   },
+   {
+    "id": 1,
+    "status": "COMPLETED",
+    "trigger_ms": 1797074423704,
+    "e2e_ms": 70,
+    "state_bytes": 5896,
+    "processed_bytes": 0,
+    "persisted_bytes": 0,
+    "final": false
+   }
+  ]
+ },
+ "replay_end_ms": 1797074424516,
+ "throughput": {
+  "job_duration_s": 1.346,
+  "events": 3000,
+  "events_per_s": 2228.826151560178,
+  "drain_after_replay_s": null
+ },
+ "commits": [
+  {
+   "type": "paimon_commit",
+   "t": 1797074416.67,
+   "table": "lineitem",
+   "snapshot": 1,
+   "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 80.00016212463379
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797074424.475,
+   "table": "lineitem",
+   "snapshot": 2,
+   "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 234.9998950958252
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797074424.475,
+   "table": "orders",
+   "snapshot": 2,
+   "identifier": 9223372036854775807,
+   "kind": "APPEND",
+   "duration_ms": 235.99982261657715
+  }
+ ],
+ "polaris": [],
+ "snapshots": {
+  "orders": {
+   "paimon": [
+    {
+     "id": 2,
+     "commitKind": "APPEND",
+     "timeMillis": 1797074424381,
+     "watermark": 1797074417599,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 15587,
+     "deltaRecordCount": 587,
+     "lag_ms": null
+    }
+   ],
+   "paimon_total": 2
+  },
+  "lineitem": {
+   "paimon": [
+    {
+     "id": 2,
+     "commitKind": "APPEND",
+     "timeMillis": 1797074424380,
+     "watermark": 1797074417582,
+     "commitIdentifier": 9223372036854775807,
+     "totalRecordCount": 62504,
+     "deltaRecordCount": 2329,
+     "lag_ms": null
+    }
+   ],
+   "paimon_total": 2
+  }
+ },
+ "layout_after_stream": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "data": {
+    "files": 16,
+    "bytes": 2761701
+   },
+   "paimon_manifest": {
+    "files": 10,
+    "bytes": 23993
+   },
+   "paimon_manifest_list": {
+    "files": 20,
+    "bytes": 24413
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 7376
+   },
+   "paimon_snapshot": {
+    "files": 26,
+    "bytes": 6755
+   }
+  }
+ },
+ "layout_after_stream_total": {
+  "files": 81,
+  "bytes": 2824238
+ },
+ "layout_by_table_after_stream": {
+  "orders": {
+   "data": {
+    "files": 4,
+    "bytes": 427992
+   },
+   "paimon_manifest": {
+    "files": 2,
+    "bytes": 4874
+   },
+   "paimon_manifest_list": {
+    "files": 4,
+    "bytes": 4940
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1020
+   },
+   "paimon_snapshot": {
+    "files": 4,
+    "bytes": 1349
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 4,
+    "bytes": 1811693
+   },
+   "paimon_manifest": {
+    "files": 2,
+    "bytes": 4994
+   },
+   "paimon_manifest_list": {
+    "files": 4,
+    "bytes": 4951
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1564
+   },
+   "paimon_snapshot": {
+    "files": 4,
+    "bytes": 1350
+   }
+  }
+ },
+ "small_data_files": {
+  "paimon": {
+   "data_files": 16,
+   "small": 16,
+   "limit_bytes": 1048576
+  }
+ },
+ "interference": false,
+ "verify": {
+  "flink-paimon": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "2000",
+    "fingerprint": [
+     "2000",
+     "2001000",
+     "65314",
+     "28000",
+     "16000",
+     "41102",
+     "50511",
+     "15221",
+     "2800992.00",
+     "27173"
+    ]
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "8000",
+    "fingerprint": [
+     "8000",
+     "8004000",
+     "404000",
+     "40079419",
+     "3957437.38",
+     "992530"
+    ]
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5",
+    "fingerprint": [
+     "5",
+     "10",
+     "34",
+     "330"
+    ]
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25",
+    "fingerprint": [
+     "25",
+     "300",
+     "177",
+     "50",
+     "1857"
+    ]
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "100",
+    "fingerprint": [
+     "100",
+     "5050",
+     "1800",
+     "2537",
+     "1322",
+     "1500",
+     "400930.00",
+     "6115"
+    ]
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "1500",
+    "fingerprint": [
+     "1500",
+     "1125750",
+     "27000",
+     "37090",
+     "17784",
+     "22500",
+     "6681865.59",
+     "13465",
+     "109800"
+    ]
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "15145",
+    "fingerprint": [
+     "15145",
+     "462496900",
+     "11454172",
+     "15145",
+     "2151690744.58",
+     "11241847586",
+     "126471",
+     "227175",
+     "0",
+     "718281"
+    ]
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "60822",
+    "fingerprint": [
+     "60822",
+     "1856707745",
+     "60996254",
+     "3074206",
+     "182820",
+     "1552560.00",
+     "2176153562.19",
+     "3037.64",
+     "2445.62",
+     "60822",
+     "60822",
+     "45150568207",
+     "45150493453",
+     "45151519126",
+     "735697",
+     "260571",
+     "1599142"
+    ]
+   },
+   "all_ok": true
+  },
+  "all_ok": true
+ },
+ "finished": "2026-12-12T11:20:44"
+}

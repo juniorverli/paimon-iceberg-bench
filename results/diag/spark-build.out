@@ -1,0 +1,57 @@
+time="2026-12-12T11:19:25Z" level=warning msg="buildx Docker CLI plugin not found: falling back to the classic builder. BuildKit-only build features (multi-arch, secrets, ssh, additional contexts, ...) will not be available"
+ Image pib-spark:local Building 
+ Image pib-spark:local Building 
+Sending build context to Docker daemon     587B
+STEP 1/7: FROM docker.io/apache/spark:4.0.5-scala2.13-java17-python3-ubuntu
+Trying to pull docker.io/apache/spark:4.0.5-scala2.13-java17-python3-ubuntu...
+Getting image source signatures
+Copying blob sha256:e9c78f6cbacd92e67099c81acb92471948cc7a6aae026427e084e0dc6842db53
+Copying blob sha256:0237bf66e43634ab7f2292a893b95dbe2926c6f561de46bea12574c7bb1162c1
+Copying blob sha256:771eed73ee82c7916df197c0fd7ef3ac4eedcb9a6318b10d2652948c6c4ca08f
+Copying blob sha256:b84d3639d38d3c8cc744a1b9453d94f60d82faa3c507b3b9949671fd49e8c91c
+Copying blob sha256:debb15cfa1b3ae5062aa5895a64a4f265b53e85976a85328311c8ebb06ab8f4a
+Copying blob sha256:2ed4039f6a81f0c43ef51e6eb6e7ce46134ebf672714968c493ad0d547ae68e1
+Copying blob sha256:429eb20b11a0c7bff1f6c4899d2c3631dd002b907c8939c6896bb6297a3ef40f
+Copying blob sha256:5e12ecb10b7395fe88a532e68496ccff62829e8826509e8322433a1a09728b18
+Copying blob sha256:197faedf609fe92586fca17c84e95f39e2d00a2d0b42aabe5a541318459d2cb0
+Copying blob sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1
+Copying blob sha256:f45d96ad3543b92d930d7d91d20c242f84d75f746630acb7b690a4818e5e5399
+Copying config sha256:1ef5cd59f55e8f0e1ac3d3dae546795e4f4398161682dae56421c4bf0df50193
+Writing manifest to image destination
+STEP 2/7: ARG MAVEN=https://repo1.maven.org/maven2
+--> fd7958b2603f
+STEP 3/7: ARG ICEBERG_VERSION=1.12.0
+--> b7a9d2476f1b
+STEP 4/7: USER root
+--> b89d3da850db
+STEP 5/7: RUN set -eux;     fetch() {       url="$1"; out="/opt/spark/jars/$(basename "$url")";       curl -fsSL "$url" -o "$out";       echo "$(curl -fsSL "$url.sha1")  $out" | sha1sum -c -;     };     fetch "$MAVEN/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/$ICEBERG_VERSION/iceberg-spark-runtime-4.0_2.13-$ICEBERG_VERSION.jar";     fetch "$MAVEN/org/apache/iceberg/iceberg-aws-bundle/$ICEBERG_VERSION/iceberg-aws-bundle-$ICEBERG_VERSION.jar"
++ fetch https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/1.12.0/iceberg-spark-runtime-4.0_2.13-1.12.0.jar
++ url=https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/1.12.0/iceberg-spark-runtime-4.0_2.13-1.12.0.jar
++ basename https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/1.12.0/iceberg-spark-runtime-4.0_2.13-1.12.0.jar
++ out=/opt/spark/jars/iceberg-spark-runtime-4.0_2.13-1.12.0.jar
++ curl -fsSL https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/1.12.0/iceberg-spark-runtime-4.0_2.13-1.12.0.jar -o /opt/spark/jars/iceberg-spark-runtime-4.0_2.13-1.12.0.jar
++ curl -fsSL https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.0_2.13/1.12.0/iceberg-spark-runtime-4.0_2.13-1.12.0.jar.sha1
++ sha1sum -c -
++ echo 72ff4d5759385c282113dc36235ad8b0e4d007cc  /opt/spark/jars/iceberg-spark-runtime-4.0_2.13-1.12.0.jar
+/opt/spark/jars/iceberg-spark-runtime-4.0_2.13-1.12.0.jar: OK
++ fetch https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.12.0/iceberg-aws-bundle-1.12.0.jar
++ url=https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.12.0/iceberg-aws-bundle-1.12.0.jar
++ basename https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.12.0/iceberg-aws-bundle-1.12.0.jar
++ out=/opt/spark/jars/iceberg-aws-bundle-1.12.0.jar
++ curl -fsSL https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.12.0/iceberg-aws-bundle-1.12.0.jar -o /opt/spark/jars/iceberg-aws-bundle-1.12.0.jar
++ sha1sum -c -
++ curl -fsSL https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.12.0/iceberg-aws-bundle-1.12.0.jar.sha1
++ echo 64d5012217035a60924feb633636b744d318eb0a  /opt/spark/jars/iceberg-aws-bundle-1.12.0.jar
+/opt/spark/jars/iceberg-aws-bundle-1.12.0.jar: OK
+--> 838741cfdfa8
+STEP 6/7: USER spark
+--> c3a24b7c7806
+STEP 7/7: LABEL "com.docker.compose.image.builder"="classic"
+COMMIT docker.io/library/pib-spark:local
+--> 4860f524166f
+Successfully tagged docker.io/library/pib-spark:local
+4860f524166f68440a9308ef516b00b8435c69fbce9faa4d027700037da4d905
+Successfully built 4860f524166f
+Successfully tagged pib-spark:local
+ Image pib-spark:local Built 
+ Image pib-spark:local Built 

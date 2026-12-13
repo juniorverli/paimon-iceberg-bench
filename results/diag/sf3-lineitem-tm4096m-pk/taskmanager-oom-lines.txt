@@ -1,0 +1,39 @@
+2026-12-12 10:12:33,898 INFO  org.apache.flink.runtime.taskmanager.Task                    [] - IcebergStreamWriter (2/2)#0 (1af7cf7e91e67df5b023f350187ef3f7_9dd63673dd41ea021b896d5203f3ba7c_1_0) switched from INITIALIZING to RUNNING.
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "Log4j2-TF-5-Scheduled-2"
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "Log4j2-TF-3-Scheduled-1"
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "System Time Trigger for IcebergStreamWriter (2/2)#0"
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "IOManager reader thread #1"
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "flink-metrics-scheduler-1"
+
+Exception: java.lang.OutOfMemoryError thrown from the UncaughtExceptionHandler in thread "idle-connection-reaper"
+2026-12-12 10:21:02,253 ERROR org.apache.flink.runtime.util.ClusterUncaughtExceptionHandler [] - WARNING: Thread 'IcebergStreamWriter (2/2)#0' produced an uncaught exception. If you want to fail on uncaught exceptions, then configure cluster.uncaught-exception-handling accordingly
+java.lang.OutOfMemoryError: Java heap space
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by org.apache.flink.core.security.FlinkSecurityManager (file:/opt/flink/lib/flink-dist-2.2.2.jar)
+WARNING: Please consider reporting this to the maintainers of org.apache.flink.core.security.FlinkSecurityManager
+WARNING: System::setSecurityManager will be removed in a future release
+2026-12-12 10:21:02,252 ERROR org.apache.flink.util.FatalExitExceptionHandler              [] - FATAL: Thread 'flink-pekko.actor.default-dispatcher-19' produced an uncaught exception. Stopping the process...
+java.lang.OutOfMemoryError: Java heap space
+2026-12-12 10:21:02,253 ERROR org.apache.flink.util.FatalExitExceptionHandler              [] - FATAL: Thread 'flink-pekko.remote.default-remote-dispatcher-6' produced an uncaught exception. Stopping the process...
+java.lang.OutOfMemoryError: Java heap space
+2026-12-12 10:21:02,252 ERROR org.apache.flink.util.FatalExitExceptionHandler              [] - FATAL: Thread 'flink-pekko.remote.default-remote-dispatcher-15' produced an uncaught exception. Stopping the process...
+java.lang.NoClassDefFoundError: Could not initialize class java.util.concurrent.ForkJoinTask$Aux
+	at java.base/java.util.concurrent.ForkJoinTask.trySetThrown(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinTask.trySetException(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(Unknown Source)
+--
+2026-12-12 10:21:19,772 INFO  org.apache.flink.runtime.state.TaskExecutorLocalStateStoresManager [] - Shutting down TaskExecutorLocalStateStoresManager.
+2026-12-12 10:21:02,252 ERROR org.apache.flink.util.FatalExitExceptionHandler              [] - FATAL: Thread 'flink-12' produced an uncaught exception. Stopping the process...
+java.lang.OutOfMemoryError: Java heap space
+Starting Task Manager
+Starting taskexecutor as a console application on host f3f0b19c5c0a.
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports
+WARNING: Unknown module: jdk.compiler specified to --add-exports

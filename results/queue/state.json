@@ -1,0 +1,175 @@
+{
+ "attempts": [
+  {
+   "step": "decisive",
+   "config": "C@10",
+   "rep": 1,
+   "started": "2026-12-12T22:56:38",
+   "finished": "2026-12-12T23:16:46",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "A:default@10",
+   "rep": 2,
+   "started": "2026-12-12T23:16:46",
+   "finished": "2026-12-12T23:24:35",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "A:default@10",
+   "rep": 3,
+   "started": "2026-12-12T23:24:35",
+   "finished": "2026-12-12T23:32:16",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "B:fc1@10",
+   "rep": 3,
+   "started": "2026-12-12T23:32:16",
+   "finished": "2026-12-12T23:40:39",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "C@10",
+   "rep": 3,
+   "started": "2026-12-12T23:40:39",
+   "finished": "2026-12-13T00:00:11",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "C@10",
+   "rep": 4,
+   "started": "2026-12-13T00:00:11",
+   "finished": "2026-12-13T00:19:49",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "B:fc1@10",
+   "rep": 4,
+   "started": "2026-12-13T00:19:49",
+   "finished": "2026-12-13T00:28:11",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "B:fc1@10",
+   "rep": 5,
+   "started": "2026-12-13T00:28:11",
+   "finished": "2026-12-13T00:36:31",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "decisive",
+   "config": "C@10",
+   "rep": 5,
+   "started": "2026-12-13T00:36:31",
+   "finished": "2026-12-13T01:16:16",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "A:default@10",
+   "rep": 1,
+   "started": "2026-12-13T01:16:16",
+   "finished": "2026-12-13T01:19:43",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "B:fc1@10",
+   "rep": 1,
+   "started": "2026-12-13T01:19:43",
+   "finished": "2026-12-13T01:24:03",
+   "outcome": "failed",
+   "reason": "ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=8081): Max retries exceeded with url: /jobs/overview (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8081): Failed to establish a new connection: [Errno 111] Connection refused\"))"
+  },
+  {
+   "step": "catchup",
+   "config": "C@10",
+   "rep": 1,
+   "started": "2026-12-13T01:24:03",
+   "finished": "2026-12-13T01:38:27",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "B:fc1@10",
+   "rep": 1,
+   "started": "2026-12-13T01:38:27",
+   "finished": "2026-12-13T01:43:02",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "B:fc1@10",
+   "rep": 2,
+   "started": "2026-12-13T01:43:02",
+   "finished": "2026-12-13T01:47:27",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "C@10",
+   "rep": 2,
+   "started": "2026-12-13T01:47:27",
+   "finished": "2026-12-13T02:01:49",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "A:default@10",
+   "rep": 2,
+   "started": "2026-12-13T02:01:49",
+   "finished": "2026-12-13T02:05:20",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "C@10",
+   "rep": 3,
+   "started": "2026-12-13T02:05:20",
+   "finished": "2026-12-13T02:19:38",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "A:default@10",
+   "rep": 3,
+   "started": "2026-12-13T02:19:38",
+   "finished": "2026-12-13T02:23:13",
+   "outcome": "valid",
+   "reason": ""
+  },
+  {
+   "step": "catchup",
+   "config": "B:fc1@10",
+   "rep": 3,
+   "started": "2026-12-13T02:23:13",
+   "finished": "2026-12-13T02:27:40",
+   "outcome": "valid",
+   "reason": ""
+  }
+ ]
+}

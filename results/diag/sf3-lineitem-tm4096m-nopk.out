@@ -1,0 +1,3 @@
+[10:10:00] == bulk C sf=3.0 rep=1
+[10:10:00] [host] waiting: {'available_mb': 4692, 'swap_free_mb': 4162, 'psi_memory_some_avg60': 1.49, 'need_mb': 1252}
+[10:11:13]   insert wall 36.2s, job sum 29.2s, makespan 29.2s, 12 files / 466 MB, interference=False

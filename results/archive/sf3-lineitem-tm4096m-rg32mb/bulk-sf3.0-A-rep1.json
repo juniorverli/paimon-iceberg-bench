@@ -1,0 +1,329 @@
+{
+ "phase": "bulk",
+ "spec": {
+  "variant": "A",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 3.0,
+  "paimon_buckets": 2
+ },
+ "run_id": "a-c10-fc0",
+ "rep": 1,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 48.1
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    7.55126953125,
+    11.041015625,
+    10.216796875
+   ],
+   "thermal_power": {
+    "max_temp_c": 67.0,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "77"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [
+    {
+     "name": "runnel-floci-gcp-14483-14834",
+     "cpu_percent": 0.02,
+     "mem": "6.656MB / 805.3MB"
+    }
+   ],
+   "mem_available_mb": 8495
+  },
+  "end": {
+   "load_avg": [
+    5.720703125,
+    9.63818359375,
+    9.78515625
+   ],
+   "thermal_power": {
+    "max_temp_c": 68.2,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "77"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [
+    {
+     "name": "runnel-floci-gcp-14483-14834",
+     "cpu_percent": 0.02,
+     "mem": "5.616MB / 805.3MB"
+    }
+   ],
+   "mem_available_mb": 5079
+  }
+ },
+ "started": "2026-12-11T18:59:19",
+ "ddl_wall_s": 5.193189859390259,
+ "cpu": {
+  "wall_s": 68.72375679016113,
+  "host_cores": 3.838847180685121,
+  "pib_cores": 2.1777138793062347,
+  "foreign_cores": 1.661133301378886,
+  "busy": false
+ },
+ "insert_wall_s": 68.72327923774719,
+ "tables": {
+  "lineitem": {
+   "job_id": "9c8d2c3378f529b85dc73bf01bcbef69",
+   "name": "insert-into_tgt.r_a_c10_fc0_sf3_0.lineitem",
+   "state": "FINISHED",
+   "duration_ms": 61720,
+   "start_ms": 1797015570048,
+   "end_ms": 1797015631768,
+   "vertices": [
+    {
+     "name": "Source: src_lineitem[1] -> ConstraintEnforcer[2] -> Map",
+     "role": "source",
+     "start_ms": 1797015570172,
+     "end_ms": 1797015596413,
+     "duration_ms": 26241,
+     "parallelism": 1,
+     "read_records": 17996609,
+     "write_records": 17996609,
+     "read_bytes": 0,
+     "write_bytes": 3403489493
+    },
+    {
+     "name": "Writer : lineitem",
+     "role": "writer",
+     "start_ms": 1797015596420,
+     "end_ms": 1797015631225,
+     "duration_ms": 34805,
+     "parallelism": 2,
+     "read_records": 17996609,
+     "write_records": 2,
+     "read_bytes": 3403489493,
+     "write_bytes": 4026
+    },
+    {
+     "name": "Global Committer : lineitem -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797015631235,
+     "end_ms": 1797015631767,
+     "duration_ms": 532,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 4026,
+     "write_bytes": 0
+    }
+   ]
+  }
+ },
+ "job_seconds_sum": 61.72,
+ "makespan_s": 61.72,
+ "commits": [
+  {
+   "type": "paimon_commit",
+   "t": 1797015631.71,
+   "table": "lineitem",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 368.9999580383301
+  }
+ ],
+ "polaris": [],
+ "layout": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 8000
+   },
+   "data": {
+    "files": 4,
+    "bytes": 515552104
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2602
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2422
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 686
+   }
+  }
+ },
+ "layout_by_table": {
+  "part": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1072
+   }
+  },
+  "partsupp": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 837
+   }
+  },
+  "region": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 662
+   }
+  },
+  "nation": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 733
+   }
+  },
+  "supplier": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 942
+   }
+  },
+  "customer": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1014
+   }
+  },
+  "orders": {
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1098
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 4,
+    "bytes": 515552104
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2602
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2422
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1642
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 686
+   }
+  }
+ },
+ "layout_total": {
+  "files": 19,
+  "bytes": 515565814
+ },
+ "interference": false,
+ "verify": {
+  "flink-paimon": {
+   "part": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 600000",
+    "count": "0"
+   },
+   "partsupp": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 2400000",
+    "count": "0"
+   },
+   "region": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 5",
+    "count": "0"
+   },
+   "nation": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 25",
+    "count": "0"
+   },
+   "supplier": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 30000",
+    "count": "0"
+   },
+   "customer": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 450000",
+    "count": "0"
+   },
+   "orders": {
+    "ok": false,
+    "detail": "row 0 col 0: 0 != 4500000",
+    "count": "0"
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "17996609"
+   },
+   "all_ok": false
+  },
+  "all_ok": false
+ },
+ "finished": "2026-12-11T19:00:56"
+}

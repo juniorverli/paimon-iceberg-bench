@@ -1,0 +1,60 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run pytest -q
+
+  # End-to-end smoke test at a tiny scale: builds the Flink image, brings up RustFS, Polaris, Kafka and Flink, writes
+  # TPC-H SF 0.01 with variants A, B and C, replays a short change stream into each, and checks every table against
+  # the DuckDB oracle and across variants. Numbers from a CI runner are meaningless; this only proves the pipeline.
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - run: echo "PIB_RESULTS_DIR=$RUNNER_TEMP/results" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run pib up
+      - run: uv run pib bulk --sf 0.01 --reps 1 --no-retry
+      - run: uv run pib stream catchup --sf 0.01 --events 2000 --reps 1 --configs A:default@10 B:fc1@10 C@10
+      - run: uv run pib report
+      # Correctness only. The validity rule judges the host, and on a shared CI runner it rejects most runs (they are
+      # moved to invalid/ and repeated), so every attempt of every run counts here, valid or not.
+      - name: every run verified
+        run: |
+          uv run python - <<'PY'
+          import json, os, pathlib, re
+          d = pathlib.Path(os.environ["PIB_RESULTS_DIR"])
+          seen = {}
+          for p in sorted([*d.glob("runs/*.json"), *d.glob("invalid/*.json")]):
+              r = json.loads(p.read_text())
+              if "verify" in r:
+                  seen.setdefault(re.match(r"(.+?-rep\d+)", p.stem).group(1), []).append(r["verify"]["all_ok"])
+          assert len(seen) == 6, sorted(seen)
+          assert all(all(v) for v in seen.values()), seen
+          print({k: len(v) for k, v in seen.items()})
+          PY
+      - if: failure()
+        run: docker compose logs --tail 200 || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-results
+          path: ${{ runner.temp }}/results

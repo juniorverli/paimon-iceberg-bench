@@ -1,0 +1,29 @@
+[14:05:36] == bulk A sf=0.01 rep=0
+[14:07:26]   insert wall 13.9s, job sum 6.0s, makespan 7.9s, 69 files / 3 MB, interference=False
+[14:07:27] == bulk B sf=0.01 rep=0
+[14:07:50]   insert wall 14.7s, job sum 5.6s, makespan 8.6s, 117 files / 3 MB, interference=False
+[14:07:51] == bulk C sf=0.01 rep=0
+[14:08:09]   insert wall 10.8s, job sum 4.5s, makespan 6.1s, 48 files / 3 MB, interference=False
+[14:08:10] == stream a-c10-fc0 sf=0.1 mode=live events=150000 rate=500.0
+[14:08:40] [host] waiting: {'available_mb': 4431, 'psi_memory_some_avg60': 0.86, 'paging_per_s': {'pswpin': 48.6, 'pswpout': 689.9}, 'disk_free_gb': 72.3, 'swap_free_mb': 4735, 'need_mb': 1237}
+[14:09:10] [host] waiting: {'available_mb': 4895, 'psi_memory_some_avg60': 1.43, 'paging_per_s': {'pswpin': 419.8, 'pswpout': 2494.9}, 'disk_free_gb': 72.3, 'swap_free_mb': 4512, 'need_mb': 1237}
+[14:09:40] [host] waiting: {'available_mb': 5875, 'psi_memory_some_avg60': 2.54, 'paging_per_s': {'pswpin': 1090.1, 'pswpout': 5758.3}, 'disk_free_gb': 67.2, 'swap_free_mb': 3986, 'need_mb': 1237}
+[14:10:10] [host] waiting: {'available_mb': 5572, 'psi_memory_some_avg60': 2.09, 'paging_per_s': {'pswpin': 399.3, 'pswpout': 3676.1}, 'disk_free_gb': 72.3, 'swap_free_mb': 3569, 'need_mb': 1237}
+[14:10:40] [host] waiting: {'available_mb': 4907, 'psi_memory_some_avg60': 2.92, 'paging_per_s': {'pswpin': 404.6, 'pswpout': 5389.2}, 'disk_free_gb': 71.0, 'swap_free_mb': 2965, 'need_mb': 1237}
+[14:11:10] [host] waiting: {'available_mb': 4342, 'psi_memory_some_avg60': 11.96, 'paging_per_s': {'pswpin': 4945.5, 'pswpout': 12181.0}, 'disk_free_gb': 68.5, 'swap_free_mb': 2485, 'need_mb': 1237}
+[14:11:40] [host] waiting: {'available_mb': 5958, 'psi_memory_some_avg60': 10.6, 'paging_per_s': {'pswpin': 2018.8, 'pswpout': 6346.9}, 'disk_free_gb': 66.4, 'swap_free_mb': 3329, 'need_mb': 1237}
+[14:12:10] [host] waiting: {'available_mb': 4216, 'psi_memory_some_avg60': 21.25, 'paging_per_s': {'pswpin': 3649.7, 'pswpout': 11003.9}, 'disk_free_gb': 64.9, 'swap_free_mb': 2499, 'need_mb': 1237}
+[14:12:40] [host] waiting: {'available_mb': 5908, 'psi_memory_some_avg60': 14.19, 'paging_per_s': {'pswpin': 915.2, 'pswpout': 2390.0}, 'disk_free_gb': 64.5, 'swap_free_mb': 3298, 'need_mb': 1237}
+[14:13:10] [host] waiting: {'available_mb': 5227, 'psi_memory_some_avg60': 9.72, 'paging_per_s': {'pswpin': 1188.5, 'pswpout': 4494.3}, 'disk_free_gb': 64.8, 'swap_free_mb': 2915, 'need_mb': 1237}
+[14:13:40] [host] waiting: {'available_mb': 4746, 'psi_memory_some_avg60': 10.0, 'paging_per_s': {'pswpin': 1406.4, 'pswpout': 1203.7}, 'disk_free_gb': 64.7, 'swap_free_mb': 3220, 'need_mb': 1237}
+[14:14:11] [host] waiting: {'available_mb': 5189, 'psi_memory_some_avg60': 13.76, 'paging_per_s': {'pswpin': 1167.3, 'pswpout': 7724.1}, 'disk_free_gb': 64.5, 'swap_free_mb': 3233, 'need_mb': 1237}
+[14:14:41] [host] waiting: {'available_mb': 6112, 'psi_memory_some_avg60': 9.04, 'paging_per_s': {'pswpin': 657.8, 'pswpout': 25.9}, 'disk_free_gb': 64.5, 'swap_free_mb': 3315, 'need_mb': 1237}
+[14:15:11] [host] waiting: {'available_mb': 6231, 'psi_memory_some_avg60': 5.48, 'paging_per_s': {'pswpin': 190.0, 'pswpout': 0.0}, 'disk_free_gb': 64.5, 'swap_free_mb': 3342, 'need_mb': 1237}
+[14:16:02]   initial load 15s
+%4|1797084970.780|GETPID|rdkafka#producer-2| [thrd:main]: Failed to acquire idempotence PID from broker localhost:9094/1: Broker: Coordinator load in progress: retrying
+[14:21:10]   replay done (150000 events, 151 markers)
+[14:21:13]   stream job {'job_duration_s': 301.888, 'events': 150000, 'events_per_s': 496.87301250795, 'drain_after_replay_s': 3.039454698562622}
+[14:21:18] verify
+[14:21:32]   verify via flink-paimon: ok
+INVALID (repeating): stream-live-sf0.1-a-c10-fc0-rep1.json host disturbed during the measured window: foreign CPU 2.50 cores, stall shares {'memory_some': 0.0611, 'memory_full': 0.0559, 'io_some': 0.1272, 'io_full': 0.1036, 'cpu_some': 0.1106, 'cpu_full': 0.0}, foreign containers busy at start/end: [] / []
+[14:21:34] == stream b-c10-fc1 sf=0.1 mode=live events=150000 rate=500.0

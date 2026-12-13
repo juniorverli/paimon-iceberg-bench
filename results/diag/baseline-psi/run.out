@@ -1,0 +1,21 @@
+[14:47:23] == bulk A sf=0.01 rep=0
+[14:47:40]   insert wall 9.0s, job sum 2.2s, makespan 3.4s, 69 files / 3 MB, interference=False
+[14:47:41] == bulk C sf=0.01 rep=0
+[14:47:57]   insert wall 9.4s, job sum 2.6s, makespan 4.1s, 48 files / 3 MB, interference=False
+[14:47:58] == stream a-c10-fc0 sf=0.1 mode=live events=60000 rate=500.0
+[14:48:48]   initial load 14s
+[14:50:55]   replay done (60000 events, 61 markers)
+[14:50:58]   stream job {'job_duration_s': 121.678, 'events': 60000, 'events_per_s': 493.1047518861257, 'drain_after_replay_s': 3.012441635131836}
+[14:51:03] verify
+[14:51:13]   verify via flink-paimon: ok
+[14:51:15] == stream c-c10 sf=0.1 mode=live events=60000 rate=500.0
+[14:52:04]   initial load 14s
+[14:54:11]   replay done (60000 events, 61 markers)
+[14:54:18]   stream job {'job_duration_s': 121.722, 'events': 60000, 'events_per_s': 492.92650465815547, 'drain_after_replay_s': 3.0111677646636963}
+[14:54:22] verify
+[14:54:33]   verify via flink-iceberg: ok
+[14:55:03] [host] waiting: {'available_mb': 5094, 'psi_memory_some_avg60': 0.62, 'paging_per_s': {'pswpin': 43.1, 'pswpout': 88.1}, 'disk_free_gb': 59.4, 'swap_free_mb': 3935, 'need_mb': 3000}
+[14:55:33] [host] waiting: {'available_mb': 4291, 'psi_memory_some_avg60': 0.47, 'paging_per_s': {'pswpin': 116.1, 'pswpout': 136.1}, 'disk_free_gb': 59.6, 'swap_free_mb': 3928, 'need_mb': 3000}
+100% ▕██████████████████████████████████████▏ (00:04:11.69 elapsed)     
+[15:00:17]   verify via duckdb: ok
+exit 0

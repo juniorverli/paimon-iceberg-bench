@@ -1,0 +1,7 @@
+REJECTED (did not complete): stream-live-sf0.1-a-c10-fc0-rep1, attempt started 2026-12-12 15:01:49.
+pib-kafka-1 exited 137 at 15:03:03: kernel "Memory cgroup out of memory: Killed process (java) anon-rss 422900kB",
+constraint CONSTRAINT_MEMCG, i.e. its own 512 MB container limit (not earlyoom, not the host). The producer then
+got "Connection refused" until 15:09:45 ("replay done" with 89925 messages still queued) and the run waited on the
+Flink job until it was stopped at 15:21. Found by the coordinator from outside.
+Fixes: Kafka limit 1024 MB (stack total 5 GiB); runs now abort at once when a stack container stops or the
+producer cannot deliver, every wait has a timeout, and container stops and OOM kills are recorded with the run.

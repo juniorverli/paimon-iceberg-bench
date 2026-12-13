@@ -1,0 +1,1053 @@
+{
+ "phase": "bulk",
+ "spec": {
+  "variant": "B",
+  "checkpoint_s": 10,
+  "fc_delta_commits": null,
+  "sf": 1.0,
+  "paimon_buckets": 2
+ },
+ "run_id": "b-c10-fc0",
+ "rep": 2,
+ "env": {
+  "hardware": {
+   "cpu_model": "Oryon",
+   "cores": 10,
+   "mem_mb": 14781,
+   "kernel": "7.3.0-31-qcom-x1e",
+   "arch": "aarch64",
+   "python": "3.12.16",
+   "cpu_governor": null,
+   "podman": "podman version 5.8.6"
+  },
+  "storage": {
+   "data_dir_mount": "/dev/nvme0n1p5 ext4 rw,relatime",
+   "podman_graph_root": "/home/verlokz/.local/share/containers/storage",
+   "device_model": null,
+   "rotational": null,
+   "free_gb": 47.2
+  },
+  "versions": {
+   "flink": "2.2.2",
+   "paimon": "2.1.1",
+   "iceberg_flink_runtime": "1.12.0",
+   "flink_kafka_connector": "5.1.0-2.2",
+   "hadoop_client": "3.4.3",
+   "polaris": "1.9.1",
+   "kafka": "4.2.2",
+   "rustfs": "1.0.7",
+   "duckdb": "1.5.6"
+  },
+  "start": {
+   "load_avg": [
+    5.18603515625,
+    7.322265625,
+    6.787109375
+   ],
+   "thermal_power": {
+    "max_temp_c": 69.1,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Charging",
+      "capacity": "78"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [
+    {
+     "name": "runnel-floci-gcp-14483-14834",
+     "cpu_percent": 0.02,
+     "mem": "6.16MB / 805.3MB"
+    }
+   ],
+   "mem_available_mb": 4740
+  },
+  "end": {
+   "load_avg": [
+    5.28955078125,
+    7.05712890625,
+    6.73486328125
+   ],
+   "thermal_power": {
+    "max_temp_c": 65.4,
+    "power_supply": {
+     "ucsi-source-psy-pmic_glink.ucsi.01": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "BAT1": {
+      "status": "Unknown",
+      "capacity": "78"
+     },
+     "ucsi-source-psy-pmic_glink.ucsi.02": {
+      "status": "Not charging",
+      "online": "0"
+     },
+     "ADP1": {
+      "online": "1"
+     }
+    }
+   },
+   "foreign_containers": [
+    {
+     "name": "runnel-floci-gcp-14483-14834",
+     "cpu_percent": 0.02,
+     "mem": "6.337MB / 805.3MB"
+    }
+   ],
+   "mem_available_mb": 5946
+  }
+ },
+ "started": "2026-12-11T18:06:22",
+ "ddl_wall_s": 5.527608633041382,
+ "cpu": {
+  "wall_s": 51.9211049079895,
+  "host_cores": 2.4375444286919485,
+  "pib_cores": 1.5510079599174365,
+  "foreign_cores": 0.8865364687745122,
+  "busy": false
+ },
+ "insert_wall_s": 51.92060995101929,
+ "tables": {
+  "part": {
+   "job_id": "eda8e152a95cf054249e13297d9b1428",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.part",
+   "state": "FINISHED",
+   "duration_ms": 1031,
+   "start_ms": 1797012393403,
+   "end_ms": 1797012394434,
+   "vertices": [
+    {
+     "name": "Source: src_part[1] -> ConstraintEnforcer[2] -> Map",
+     "role": "source",
+     "start_ms": 1797012393490,
+     "end_ms": 1797012393700,
+     "duration_ms": 210,
+     "parallelism": 1,
+     "read_records": 200000,
+     "write_records": 200000,
+     "read_bytes": 0,
+     "write_bytes": 38947964
+    },
+    {
+     "name": "Writer : part",
+     "role": "writer",
+     "start_ms": 1797012393703,
+     "end_ms": 1797012394126,
+     "duration_ms": 423,
+     "parallelism": 2,
+     "read_records": 200000,
+     "write_records": 2,
+     "read_bytes": 38947964,
+     "write_bytes": 1898
+    },
+    {
+     "name": "Global Committer : part -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012394133,
+     "end_ms": 1797012394433,
+     "duration_ms": 300,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 1898,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "partsupp": {
+   "job_id": "5d07b06d0c0086294b684c81c3416205",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.partsupp",
+   "state": "FINISHED",
+   "duration_ms": 2684,
+   "start_ms": 1797012400524,
+   "end_ms": 1797012403208,
+   "vertices": [
+    {
+     "name": "Source: src_partsupp[3] -> ConstraintEnforcer[4] -> Map",
+     "role": "source",
+     "start_ms": 1797012400607,
+     "end_ms": 1797012401374,
+     "duration_ms": 767,
+     "parallelism": 1,
+     "read_records": 800000,
+     "write_records": 800000,
+     "read_bytes": 0,
+     "write_bytes": 147325972
+    },
+    {
+     "name": "Writer : partsupp",
+     "role": "writer",
+     "start_ms": 1797012401378,
+     "end_ms": 1797012402918,
+     "duration_ms": 1540,
+     "parallelism": 2,
+     "read_records": 800000,
+     "write_records": 2,
+     "read_bytes": 147325972,
+     "write_bytes": 1538
+    },
+    {
+     "name": "Global Committer : partsupp -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012402923,
+     "end_ms": 1797012403208,
+     "duration_ms": 285,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 1538,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "region": {
+   "job_id": "7aae3c803eb493e5c8930789d07155c7",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.region",
+   "state": "FINISHED",
+   "duration_ms": 413,
+   "start_ms": 1797012405306,
+   "end_ms": 1797012405719,
+   "vertices": [
+    {
+     "name": "Source: src_region[5] -> ConstraintEnforcer[6] -> Map",
+     "role": "source",
+     "start_ms": 1797012405388,
+     "end_ms": 1797012405402,
+     "duration_ms": 14,
+     "parallelism": 1,
+     "read_records": 5,
+     "write_records": 5,
+     "read_bytes": 0,
+     "write_bytes": 591
+    },
+    {
+     "name": "Writer : region -> Global Committer : region -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012405407,
+     "end_ms": 1797012405719,
+     "duration_ms": 312,
+     "parallelism": 1,
+     "read_records": 5,
+     "write_records": 0,
+     "read_bytes": 591,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "nation": {
+   "job_id": "8a0c715ae2afb9cc27d50084de10344c",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.nation",
+   "state": "FINISHED",
+   "duration_ms": 421,
+   "start_ms": 1797012406128,
+   "end_ms": 1797012406549,
+   "vertices": [
+    {
+     "name": "Source: src_nation[7] -> ConstraintEnforcer[8] -> Map",
+     "role": "source",
+     "start_ms": 1797012406210,
+     "end_ms": 1797012406222,
+     "duration_ms": 12,
+     "parallelism": 1,
+     "read_records": 25,
+     "write_records": 25,
+     "read_bytes": 0,
+     "write_bytes": 3307
+    },
+    {
+     "name": "Writer : nation -> Global Committer : nation -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012406228,
+     "end_ms": 1797012406549,
+     "duration_ms": 321,
+     "parallelism": 1,
+     "read_records": 25,
+     "write_records": 0,
+     "read_bytes": 3307,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "supplier": {
+   "job_id": "502456a6c9c5419ff877fc4dc94e2ff3",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.supplier",
+   "state": "FINISHED",
+   "duration_ms": 433,
+   "start_ms": 1797012406958,
+   "end_ms": 1797012407391,
+   "vertices": [
+    {
+     "name": "Source: src_supplier[9] -> ConstraintEnforcer[10] -> Map",
+     "role": "source",
+     "start_ms": 1797012407037,
+     "end_ms": 1797012407060,
+     "duration_ms": 23,
+     "parallelism": 1,
+     "read_records": 10000,
+     "write_records": 10000,
+     "read_bytes": 0,
+     "write_bytes": 2075298
+    },
+    {
+     "name": "Writer : supplier -> Global Committer : supplier -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012407066,
+     "end_ms": 1797012407391,
+     "duration_ms": 325,
+     "parallelism": 1,
+     "read_records": 10000,
+     "write_records": 0,
+     "read_bytes": 2075298,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "customer": {
+   "job_id": "d735f1a4d3d428989014638376c71abe",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.customer",
+   "state": "FINISHED",
+   "duration_ms": 904,
+   "start_ms": 1797012407783,
+   "end_ms": 1797012408687,
+   "vertices": [
+    {
+     "name": "Source: src_customer[11] -> ConstraintEnforcer[12] -> Map",
+     "role": "source",
+     "start_ms": 1797012407858,
+     "end_ms": 1797012408047,
+     "duration_ms": 189,
+     "parallelism": 1,
+     "read_records": 150000,
+     "write_records": 150000,
+     "read_bytes": 0,
+     "write_bytes": 35977762
+    },
+    {
+     "name": "Writer : customer -> Global Committer : customer -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012408053,
+     "end_ms": 1797012408687,
+     "duration_ms": 634,
+     "parallelism": 1,
+     "read_records": 150000,
+     "write_records": 0,
+     "read_bytes": 35977762,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "orders": {
+   "job_id": "438e3dacf8edde89615f22cac9b04b9e",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.orders",
+   "state": "FINISHED",
+   "duration_ms": 3249,
+   "start_ms": 1797012409313,
+   "end_ms": 1797012412562,
+   "vertices": [
+    {
+     "name": "Source: src_orders[13] -> ConstraintEnforcer[14] -> Map",
+     "role": "source",
+     "start_ms": 1797012409401,
+     "end_ms": 1797012410721,
+     "duration_ms": 1320,
+     "parallelism": 1,
+     "read_records": 1500000,
+     "write_records": 1500000,
+     "read_bytes": 0,
+     "write_bytes": 245121716
+    },
+    {
+     "name": "Writer : orders",
+     "role": "writer",
+     "start_ms": 1797012410725,
+     "end_ms": 1797012412360,
+     "duration_ms": 1635,
+     "parallelism": 2,
+     "read_records": 1500000,
+     "write_records": 2,
+     "read_bytes": 245121716,
+     "write_bytes": 1730
+    },
+    {
+     "name": "Global Committer : orders -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012412365,
+     "end_ms": 1797012412562,
+     "duration_ms": 197,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 1730,
+     "write_bytes": 0
+    }
+   ]
+  },
+  "lineitem": {
+   "job_id": "686f3bf5de4e6c62b45c062485bad26e",
+   "name": "insert-into_tgt.r_b_c10_fc0_sf1_0.lineitem",
+   "state": "FINISHED",
+   "duration_ms": 23206,
+   "start_ms": 1797012414105,
+   "end_ms": 1797012437311,
+   "vertices": [
+    {
+     "name": "Source: src_lineitem[15] -> ConstraintEnforcer[16] -> Map",
+     "role": "source",
+     "start_ms": 1797012414188,
+     "end_ms": 1797012425406,
+     "duration_ms": 11218,
+     "parallelism": 1,
+     "read_records": 6001215,
+     "write_records": 6001215,
+     "read_bytes": 0,
+     "write_bytes": 1134887755
+    },
+    {
+     "name": "Writer : lineitem",
+     "role": "writer",
+     "start_ms": 1797012425409,
+     "end_ms": 1797012437087,
+     "duration_ms": 11678,
+     "parallelism": 2,
+     "read_records": 6001215,
+     "write_records": 2,
+     "read_bytes": 1134887755,
+     "write_bytes": 2130
+    },
+    {
+     "name": "Global Committer : lineitem -> end: Writer",
+     "role": "committer",
+     "start_ms": 1797012437092,
+     "end_ms": 1797012437311,
+     "duration_ms": 219,
+     "parallelism": 1,
+     "read_records": 2,
+     "write_records": 0,
+     "read_bytes": 2130,
+     "write_bytes": 0
+    }
+   ]
+  }
+ },
+ "job_seconds_sum": 32.341,
+ "makespan_s": 43.908,
+ "commits": [
+  {
+   "type": "paimon_commit",
+   "t": 1797012394.268,
+   "table": "part",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 97.99981117248535,
+   "publish_ms": 127.00009346008301,
+   "polaris_ms": 14.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012403.055,
+   "table": "partsupp",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 98.00004959106445,
+   "publish_ms": 113.99984359741211,
+   "polaris_ms": 9.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012405.557,
+   "table": "region",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 85.00003814697266,
+   "publish_ms": 114.00008201599121,
+   "polaris_ms": 9.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012406.387,
+   "table": "nation",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 88.00005912780762,
+   "publish_ms": 120.99981307983398,
+   "polaris_ms": 9.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012407.252,
+   "table": "supplier",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 78.00006866455078,
+   "publish_ms": 108.99996757507324,
+   "polaris_ms": 10.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012408.571,
+   "table": "customer",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 55.00006675720215,
+   "publish_ms": 85.99996566772461,
+   "polaris_ms": 10.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012412.453,
+   "table": "orders",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 54.000139236450195,
+   "publish_ms": 80.99985122680664,
+   "polaris_ms": 10.0
+  },
+  {
+   "type": "paimon_commit",
+   "t": 1797012437.19,
+   "table": "lineitem",
+   "snapshot": 1,
+   "kind": "APPEND",
+   "duration_ms": 61.00010871887207,
+   "publish_ms": 86.99989318847656,
+   "polaris_ms": 9.0
+  }
+ ],
+ "polaris": [
+  {
+   "type": "polaris_create",
+   "t": 1797012394.378,
+   "table": null,
+   "status": 200,
+   "duration_ms": 20.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012394.395,
+   "table": "part",
+   "status": 200,
+   "duration_ms": 14.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012403.158,
+   "table": null,
+   "status": 200,
+   "duration_ms": 19.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012403.169,
+   "table": "partsupp",
+   "status": 200,
+   "duration_ms": 9.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012405.659,
+   "table": null,
+   "status": 200,
+   "duration_ms": 8.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012405.671,
+   "table": "region",
+   "status": 200,
+   "duration_ms": 9.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012406.496,
+   "table": null,
+   "status": 200,
+   "duration_ms": 7.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012406.508,
+   "table": "nation",
+   "status": 200,
+   "duration_ms": 9.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012407.348,
+   "table": null,
+   "status": 200,
+   "duration_ms": 18.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012407.361,
+   "table": "supplier",
+   "status": 200,
+   "duration_ms": 10.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012408.644,
+   "table": null,
+   "status": 200,
+   "duration_ms": 7.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012408.657,
+   "table": "customer",
+   "status": 200,
+   "duration_ms": 10.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012412.522,
+   "table": null,
+   "status": 200,
+   "duration_ms": 9.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012412.534,
+   "table": "orders",
+   "status": 200,
+   "duration_ms": 10.0
+  },
+  {
+   "type": "polaris_create",
+   "t": 1797012437.266,
+   "table": null,
+   "status": 200,
+   "duration_ms": 13.0
+  },
+  {
+   "type": "polaris_commit",
+   "t": 1797012437.277,
+   "table": "lineitem",
+   "status": 200,
+   "duration_ms": 9.0
+  }
+ ],
+ "layout": {
+  "paimon": {
+   "other": {
+    "files": 1,
+    "bytes": 0
+   },
+   "data": {
+    "files": 12,
+    "bytes": 255377033
+   },
+   "paimon_manifest": {
+    "files": 8,
+    "bytes": 19041
+   },
+   "paimon_manifest_list": {
+    "files": 16,
+    "bytes": 19361
+   },
+   "paimon_schema": {
+    "files": 8,
+    "bytes": 10064
+   },
+   "paimon_snapshot": {
+    "files": 24,
+    "bytes": 5440
+   }
+  },
+  "iceberg_view": {
+   "iceberg_metadata_json": {
+    "files": 32,
+    "bytes": 41284
+   },
+   "iceberg_manifest": {
+    "files": 8,
+    "bytes": 17658
+   },
+   "iceberg_manifest_list": {
+    "files": 8,
+    "bytes": 11744
+   }
+  }
+ },
+ "layout_by_table": {
+  "part": {
+   "data": {
+    "files": 2,
+    "bytes": 5082722
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2512
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2419
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1330
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 682
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 5347
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2335
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1465
+   }
+  },
+  "partsupp": {
+   "data": {
+    "files": 2,
+    "bytes": 34783656
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2349
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2423
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1095
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 682
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 4747
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2180
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1470
+   }
+  },
+  "region": {
+   "data": {
+    "files": 1,
+    "bytes": 1931
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2264
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2418
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 920
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 672
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 4347
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2069
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1465
+   }
+  },
+  "nation": {
+   "data": {
+    "files": 1,
+    "bytes": 3048
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2256
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2421
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 991
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 674
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 4515
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2077
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1465
+   }
+  },
+  "supplier": {
+   "data": {
+    "files": 1,
+    "bytes": 552594
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2361
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2421
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1200
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 680
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 5047
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2175
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1470
+   }
+  },
+  "customer": {
+   "data": {
+    "files": 1,
+    "bytes": 8566533
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2391
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2418
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1272
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 682
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 5225
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2202
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1470
+   }
+  },
+  "orders": {
+   "data": {
+    "files": 2,
+    "bytes": 40748538
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2438
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2419
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1356
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 684
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 5413
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2270
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1468
+   }
+  },
+  "lineitem": {
+   "data": {
+    "files": 2,
+    "bytes": 165638011
+   },
+   "paimon_manifest": {
+    "files": 1,
+    "bytes": 2470
+   },
+   "paimon_manifest_list": {
+    "files": 2,
+    "bytes": 2422
+   },
+   "paimon_schema": {
+    "files": 1,
+    "bytes": 1900
+   },
+   "paimon_snapshot": {
+    "files": 3,
+    "bytes": 684
+   },
+   "iceberg_metadata_json": {
+    "files": 4,
+    "bytes": 6643
+   },
+   "iceberg_manifest": {
+    "files": 1,
+    "bytes": 2350
+   },
+   "iceberg_manifest_list": {
+    "files": 1,
+    "bytes": 1471
+   }
+  }
+ },
+ "layout_total": {
+  "files": 117,
+  "bytes": 255501625
+ },
+ "interference": false,
+ "verify": {
+  "duckdb": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "200000"
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "800000"
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5"
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25"
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "10000"
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "150000"
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "1500000"
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "6001215"
+   },
+   "all_ok": true
+  },
+  "flink-paimon": {
+   "part": {
+    "ok": true,
+    "detail": "",
+    "count": "200000"
+   },
+   "partsupp": {
+    "ok": true,
+    "detail": "",
+    "count": "800000"
+   },
+   "region": {
+    "ok": true,
+    "detail": "",
+    "count": "5"
+   },
+   "nation": {
+    "ok": true,
+    "detail": "",
+    "count": "25"
+   },
+   "supplier": {
+    "ok": true,
+    "detail": "",
+    "count": "10000"
+   },
+   "customer": {
+    "ok": true,
+    "detail": "",
+    "count": "150000"
+   },
+   "orders": {
+    "ok": true,
+    "detail": "",
+    "count": "1500000"
+   },
+   "lineitem": {
+    "ok": true,
+    "detail": "",
+    "count": "6001215"
+   },
+   "all_ok": true
+  },
+  "all_ok": true
+ },
+ "finished": "2026-12-11T18:07:37"
+}

@@ -1,0 +1,27 @@
+[09:42:26] == bulk A sf=3.0 rep=1
+[09:44:02] verify
+[09:44:29]   verify via flink-paimon: ok
+[09:44:29]   insert wall 89.4s, job sum 78.9s, makespan 82.4s, 71 files / 771 MB, interference=False
+[09:44:31] == bulk B sf=3.0 rep=1
+[09:46:13] verify
+[09:46:16]   verify via duckdb: ok
+[09:46:40]   verify via flink-paimon: ok
+[09:46:40]   insert wall 94.8s, job sum 83.0s, makespan 87.7s, 119 files / 771 MB, interference=False
+[09:46:42] == bulk C sf=3.0 rep=1
+[09:48:30] verify
+[09:48:34]   verify via duckdb: ok
+[09:48:57]   verify via flink-iceberg: ok
+[09:48:58]   insert wall 101.0s, job sum 89.8s, makespan 95.6s, 48 files / 723 MB, interference=False
+[09:48:59] == bulk B sf=3.0 rep=2
+[09:51:30] verify
+[09:51:35]   verify via duckdb: ok
+[09:52:44]   verify via flink-paimon: ok
+[09:52:44]   insert wall 143.2s, job sum 132.7s, makespan 136.9s, 119 files / 771 MB, interference=True
+foreign containers were busy during the run; repeating once
+[09:52:46] == bulk B sf=3.0 rep=2
+[09:55:24] verify
+[09:55:31]   verify via duckdb: ok
+[09:56:03]   verify via flink-paimon: ok
+[09:56:03]   insert wall 149.5s, job sum 132.0s, makespan 142.3s, 119 files / 771 MB, interference=True
+foreign containers were busy during the run; repeating once
+[09:56:06] == bulk C sf=3.0 rep=2
